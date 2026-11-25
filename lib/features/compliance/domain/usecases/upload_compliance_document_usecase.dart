@@ -16,10 +16,19 @@ class UploadComplianceDocumentUseCase {
     String? expiryDate,
     ValueChanged<double>? onUploadProgress,
     VoidCallback? onRecordUploadStarted,
+    bool Function()? canUpload,
   }) async {
+    void checkScope() {
+      if (canUpload?.call() == false) {
+        throw StateError('Document upload scope changed');
+      }
+    }
+
+    checkScope();
     final presignedUpload = await _repository
         .generateComplianceDocumentUploadUrl(fileName: fileName);
 
+    checkScope();
     await _repository.uploadComplianceDocumentFile(
       uploadUrl: presignedUpload.uploadUrl,
       fileName: fileName,
@@ -28,6 +37,7 @@ class UploadComplianceDocumentUseCase {
       onProgress: onUploadProgress,
     );
 
+    checkScope();
     onRecordUploadStarted?.call();
     await _repository.uploadComplianceDocumentRecord(
       complianceDocumentId: complianceDocumentId,

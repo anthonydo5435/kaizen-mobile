@@ -26,9 +26,16 @@ class ComplianceDocumentMediaRepositoryImpl
             type: source == ComplianceDocumentFileSource.gallery
                 ? FileType.image
                 : FileType.custom,
-            allowedExtensions: source == ComplianceDocumentFileSource.pdf
-                ? const ['pdf']
-                : null,
+            allowedExtensions: switch (source) {
+              ComplianceDocumentFileSource.pdf => const ['pdf'],
+              ComplianceDocumentFileSource.files => const [
+                'jpeg',
+                'jpg',
+                'png',
+                'pdf',
+              ],
+              _ => null,
+            },
           );
       final path = result?.path;
       return path == null

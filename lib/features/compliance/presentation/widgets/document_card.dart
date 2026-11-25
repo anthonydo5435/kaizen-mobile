@@ -9,14 +9,30 @@ import '../../../../core/widgets/app_text_view.dart';
 import '../../domain/entities/compliance_document.dart';
 import '../../domain/usecases/upload_compliance_document_usecase.dart';
 import '../../domain/usecases/pick_compliance_document_file_usecase.dart';
+import '../document_center_strings.dart';
 import '../pages/document/compliance_document_upload_sheet.dart';
 import '../pages/document/full_screen_doc.dart';
 import '../providers/compliance_document_controller.dart';
 
 class DocumentCard extends StatelessWidget {
-  const DocumentCard({super.key, required this.document});
+  const DocumentCard({
+    super.key,
+    required this.document,
+    this.onUploaded,
+    this.onView,
+    this.showUpload = true,
+    this.uploadForTeamMember = false,
+    this.dateLabel,
+    this.canUpload,
+  });
 
   final ComplianceDocument document;
+  final Future<void> Function()? onUploaded;
+  final VoidCallback? onView;
+  final bool showUpload;
+  final bool uploadForTeamMember;
+  final String? dateLabel;
+  final bool Function()? canUpload;
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +42,13 @@ class DocumentCard extends StatelessWidget {
     final statusStyle = _resolveStatusStyle(document);
     final normalizedStatus = _normalizedDocumentStatus(document);
     final isUploadDisabled =
+        document.id.isEmpty ||
+        canUpload?.call() == false ||
         CustomFunctions.isNoLongerNeededStatus(normalizedStatus) ||
         CustomFunctions.isPendingApprovalStatus(normalizedStatus);
-    final uploadButtonText = normalizedStatus == 'compliant'
+    final uploadButtonText = uploadForTeamMember
+        ? DocumentCenterStrings.upload
+        : normalizedStatus == 'compliant'
         ? AppStrings.reUpload
         : AppStrings.uploadDoc;
     final uploadButtonColor = isUploadDisabled
@@ -78,16 +98,18 @@ class DocumentCard extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              if (viewableDocumentUrl != null) ...[
+              if (onView != null || viewableDocumentUrl != null) ...[
                 const SizedBox(width: 8),
                 InkWell(
-                  onTap: () => _openDocumentPreview(
-                    context,
-                    title: document.title,
-                    imageUrl: viewableDocumentUrl,
-                  ),
+                  onTap:
+                      onView ??
+                      () => _openDocumentPreview(
+                        context,
+                        title: document.title,
+                        imageUrl: viewableDocumentUrl!,
+                      ),
                   child: const Text(
-                    'View',
+                    DocumentCenterStrings.view,
                     style: TextStyle(
                       color: AppColors.green1,
                       fontSize: 13,
@@ -101,88 +123,116 @@ class DocumentCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          Row(
-            children: [
-              if (document.hasExpiry)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: statusStyle.backgroundColor,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: statusStyle.borderColor,
-                      width: 1,
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                if (document.hasExpiry)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 2,
                     ),
-                  ),
-                  child: AppTextView.body3(
-                    statusStyle.label,
-                    color: statusStyle.textColor,
-                    fontWeight: FontWeight.w700,
+                    decoration: BoxDecoration(
+                      color: statusStyle.backgroundColor,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: statusStyle.borderColor,
+                        width: 1,
+                      ),
+                    ),
+                    child: AppTextView.body3(
+                      statusStyle.label,
+                      color: statusStyle.textColor,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12,
+                    ),
+                  )
+                else
+                  AppTextView.body3(
+                    AppStrings.complianceDocumentStatusPlaceholder,
+                    color: AppColors.grey1,
                     fontSize: 12,
                   ),
-                )
-              else
-                AppTextView.body3(
-                  AppStrings.complianceDocumentStatusPlaceholder,
-                  color: AppColors.grey1,
-                  fontSize: 12,
-                ),
-              const Spacer(),
-              AppTextView.body2(
-                document.hasExpiry ? 'Expires on ' : '',
-                color: AppColors.grey1,
-                fontSize: 11,
-              ),
-              AppTextView.body2(
-                expiryText,
-                color: AppColors.textPrimary,
-                fontSize: 11,
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Container(
-            height: 1,
-            color: AppColors.fieldBorder.withValues(alpha: 0.20),
-          ),
-          const SizedBox(height: 4),
-          FilledButton(
-            onPressed: isUploadDisabled
-                ? null
-                : () => _showUploadSheet(context),
-            style: FilledButton.styleFrom(
-              backgroundColor: uploadButtonColor,
-              disabledBackgroundColor: uploadButtonColor,
-              minimumSize: Size.fromHeight(30),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  '${AppStrings.imagePath}upload.svg',
-                  width: 24,
-                  height: 15,
-                  colorFilter: ColorFilter.mode(
-                    uploadContentColor,
-                    BlendMode.srcIn,
+                if (dateLabel case final label?)
+                  AppTextView.body2(
+                    label,
+                    color: AppColors.textPrimary,
+                    fontSize: 11,
+                  )
+                else
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (document.hasExpiry)
+                        const Flexible(
+                          child: AppTextView.body2(
+                            'Expires on ',
+                            color: AppColors.grey1,
+                            fontSize: 11,
+                          ),
+                        ),
+                      Flexible(
+                        child: AppTextView.body2(
+                          expiryText,
+                          color: AppColors.textPrimary,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                const SizedBox(width: 9),
-                AppTextView.body(
-                  uploadButtonText,
-                  color: uploadContentColor,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 12,
-                ),
               ],
             ),
           ),
+          if (showUpload) ...[
+            const SizedBox(height: 16),
+            Container(
+              height: 1,
+              color: AppColors.fieldBorder.withValues(alpha: 0.20),
+            ),
+            const SizedBox(height: 4),
+            FilledButton(
+              onPressed: isUploadDisabled
+                  ? null
+                  : () => _showUploadSheet(context),
+              style: FilledButton.styleFrom(
+                backgroundColor: uploadButtonColor,
+                disabledBackgroundColor: uploadButtonColor,
+                minimumSize: Size.fromHeight(30),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SvgPicture.asset(
+                    '${AppStrings.imagePath}upload.svg',
+                    width: 24,
+                    height: 15,
+                    colorFilter: ColorFilter.mode(
+                      uploadContentColor,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  const SizedBox(width: 9),
+                  Flexible(
+                    child: AppTextView.body(
+                      uploadButtonText,
+                      color: uploadContentColor,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -260,20 +310,26 @@ class DocumentCard extends StatelessWidget {
     final didUpload = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
+      isDismissible: !uploadForTeamMember,
+      enableDrag: !uploadForTeamMember,
       backgroundColor: Colors.transparent,
       builder: (_) => ComplianceDocumentUploadSheet(
         document: document,
         uploadComplianceDocumentUseCase: uploadUseCase,
         pickComplianceDocumentFileUseCase: pickFileUseCase,
+        canUpload: canUpload,
+        uploadForTeamMember: uploadForTeamMember,
       ),
     );
     if (!context.mounted || didUpload != true) {
       return;
     }
 
-    await context.read<ComplianceDocumentController>().initialize(
-      forceRefresh: true,
-    );
+    if (onUploaded case final callback?) {
+      await callback();
+    } else {
+      await context.read<ComplianceDocumentController>().refresh();
+    }
   }
 
   Future<void> _openDocumentPreview(

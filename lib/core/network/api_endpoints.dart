@@ -24,8 +24,11 @@ class ApiEndPoints {
   static const String companyDetail = 'company_detail/';
   static const String myLearningTracks = 'learning_compliance/track_assignments/my_tracks/';
   static const String complianceDocumentTypes = 'compliance/document_type/';
+  static const String documentComplianceAssignments = 'compliance/document_compliance_assignments/';
+  static const String documentComplianceStatus =
+      '${documentComplianceAssignments}document_compliance_status/';
   static const String myDocumentCompliances =
-      'compliance/document_compliance_assignments/my_document_compliances/';
+      '${documentComplianceAssignments}my_document_compliances/';
   static const String jobs = 'job/';
   static const String payGrade = 'pay_grade/';
   static const String organizations = 'organizations/';
@@ -303,6 +306,17 @@ class ApiEndPoints {
   static String uploadComplianceDocument(String complianceDocumentId) {
     return 'compliance/document_compliance_assignments/$complianceDocumentId/upload_document/';
   }
+
+  static String memberDocumentCompliances(String profileId) =>
+      'profiles/$profileId/doc_compliances/';
+
+  static String memberProfileWithJobs(String profileId) => 'profiles/$profileId/get_jobs/';
+
+  static String complianceDocumentVersions(String assignmentId) =>
+      '$documentComplianceAssignments$assignmentId/documents/';
+
+  static String reviewComplianceDocument(String assignmentId) =>
+      '$documentComplianceAssignments$assignmentId/update_status/';
 
   static String learningTrackAssignmentDetail(String uuid) {
     return 'learning_compliance/track_assignments/$uuid/';

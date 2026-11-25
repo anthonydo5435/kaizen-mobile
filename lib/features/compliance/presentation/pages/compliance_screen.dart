@@ -15,10 +15,9 @@ import '../../domain/usecases/get_compliance_overview_usecase.dart';
 import '../../domain/usecases/pick_compliance_document_file_usecase.dart';
 import '../../domain/usecases/upload_compliance_document_usecase.dart';
 import '../providers/compliance_controller.dart';
-import '../providers/compliance_document_controller.dart';
 import '../providers/compliance_learning_track_controller.dart';
 import 'compliance_learning_track_tab_screen.dart';
-import 'document/compliance_document_tab_screen.dart';
+import 'document/document_center_tabs.dart';
 
 class ComplianceScreen extends StatelessWidget {
   const ComplianceScreen({super.key, required this.module});
@@ -62,10 +61,6 @@ class ComplianceScreen extends StatelessWidget {
             controller.setTracks(complianceController.state.overview?.learningTracks ?? const []);
             return controller;
           },
-        ),
-        ChangeNotifierProvider<ComplianceDocumentController>(
-          create: (context) =>
-              ComplianceDocumentController(context.read<GetComplianceDocumentsUseCase>()),
         ),
       ],
       child: _ComplianceScreenView(module: module),
@@ -123,7 +118,7 @@ class _ComplianceScreenViewState extends State<_ComplianceScreenView> {
       padding: const EdgeInsets.fromLTRB(6, 8, 6, 1),
       child: widget.module == ComplianceTabType.learningTrack
           ? const ComplianceLearningTrackTabScreen()
-          : const ComplianceDocumentTabScreen(),
+          : const DocumentCenterTabs(),
     );
   }
 }

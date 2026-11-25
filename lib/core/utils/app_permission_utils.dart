@@ -41,6 +41,25 @@ class AppPermissionUtils {
         (!hasOwnerOverrideAccess(user) && canAccessAuditTeamMembers(user));
   }
 
+  static bool canViewDocumentCenterTeam(User? user) {
+    return hasOwnerManagementAccess(user) ||
+        user?.normalizedRoles.any(
+              const {'dept_lead', 'supervisor', 'team_lead'}.contains,
+            ) ==
+            true ||
+        user?.hierarchyMemberships?.any(
+              (membership) => membership.hasManagedSeatProfiles,
+            ) ==
+            true;
+  }
+
+  static Set<String> documentManagementDepartments(User? user) => {
+    for (final membership in user?.hierarchyMemberships ?? const [])
+      if (membership.normalizedRole == 'dept_lead' &&
+          membership.hasDepartmentScope)
+        membership.departmentUuid!.trim(),
+  };
+
   static bool isChildOrganization(Organization? organization) {
     return organization?.type.trim().toLowerCase() == 'child';
   }

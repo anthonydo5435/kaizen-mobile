@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
@@ -8,6 +9,7 @@ import 'package:sparrowkaizen/core/constants/app_strings.dart';
 import 'package:sparrowkaizen/features/compliance/data/repositories/compliance_document_media_repository_impl.dart';
 import 'package:sparrowkaizen/features/compliance/domain/repositories/compliance_document_media_repository.dart';
 import 'package:sparrowkaizen/features/compliance/domain/usecases/pick_compliance_document_file_usecase.dart';
+import 'package:sparrowkaizen/features/compliance/presentation/document_center_strings.dart';
 import 'package:sparrowkaizen/features/compliance/presentation/providers/compliance_document_media_controller.dart';
 
 void main() {
@@ -79,6 +81,48 @@ void main() {
     expect(controller.selectedFile!.path, '/tmp/retry.png');
     expect(controller.errorMessage, isNull);
   });
+
+  test(
+    'document selection keeps the previous file after an invalid pick',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('document-size-');
+      addTearDown(() => directory.delete(recursive: true));
+      final file = await File(
+        '${directory.path}/upload-cache',
+      ).open(mode: FileMode.write);
+      addTearDown(file.close);
+      const sizeLimit = 20 * 1024 * 1024;
+      await file.truncate(sizeLimit);
+      final selection = _PickedFile(file.path, 'Original PDF.pdf');
+      filePicker.file = selection;
+      await controller.pickFile(ComplianceDocumentFileSource.files);
+      expect(controller.selectedFileName, 'Original PDF.pdf');
+      expect(controller.selectedFileSize, sizeLimit);
+      expect(controller.isSelectedFileImage, isFalse);
+
+      filePicker.file = _PickedFile(file.path, 'Text file.txt');
+      await controller.pickFile(ComplianceDocumentFileSource.files);
+      expect(
+        controller.errorMessage,
+        DocumentCenterStrings.uploadFileTypeError,
+      );
+      expect(controller.selectedFileName, 'Original PDF.pdf');
+
+      await file.truncate(sizeLimit + 1);
+      filePicker.file = _PickedFile(file.path, 'Large file.PNG');
+      await controller.pickFile(ComplianceDocumentFileSource.files);
+      expect(
+        controller.errorMessage,
+        DocumentCenterStrings.uploadFileSizeError,
+      );
+      expect(controller.selectedFileName, 'Original PDF.pdf');
+
+      await file.truncate(200);
+      await controller.pickFile(ComplianceDocumentFileSource.files);
+      expect(controller.selectedFileName, 'Large file.PNG');
+      expect(controller.isSelectedFileImage, isTrue);
+    },
+  );
 
   test(
     'duplicate camera launches are blocked and late results after disposal are ignored',

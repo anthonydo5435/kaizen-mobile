@@ -4,6 +4,7 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/utils/custom_functions.dart';
 import '../../domain/entities/compliance_document.dart';
 import '../../domain/usecases/upload_compliance_document_usecase.dart';
+import '../document_center_strings.dart';
 import 'compliance_document_expiry_controller.dart';
 import 'compliance_document_media_controller.dart';
 
@@ -17,10 +18,13 @@ class ComplianceDocumentUploadController extends ChangeNotifier {
     required UploadComplianceDocumentUseCase uploadUseCase,
     required ComplianceDocumentMediaController mediaController,
     required ComplianceDocumentExpiryController expiryController,
+    bool Function()? canUpload,
+    this.uploadForTeamMember = false,
   }) : _document = document,
        _uploadUseCase = uploadUseCase,
        _mediaController = mediaController,
-       _expiryController = expiryController {
+       _expiryController = expiryController,
+       _canUpload = canUpload {
     _mediaController.addListener(_handleMediaChanged);
     nameController.addListener(_handleNameChanged);
     descriptionController.addListener(_handleDescriptionChanged);
@@ -30,6 +34,8 @@ class ComplianceDocumentUploadController extends ChangeNotifier {
   final UploadComplianceDocumentUseCase _uploadUseCase;
   final ComplianceDocumentMediaController _mediaController;
   final ComplianceDocumentExpiryController _expiryController;
+  final bool Function()? _canUpload;
+  final bool uploadForTeamMember;
   final TextEditingController nameController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
   String? _selectedPath;
@@ -48,6 +54,13 @@ class ComplianceDocumentUploadController extends ChangeNotifier {
   bool get isUploading => _isUploading;
   bool get isSubmittingRecord => _isSubmittingRecord;
   double get uploadProgress => _uploadProgress;
+  int get maxNameLength => uploadForTeamMember ? 300 : nameMaxLength;
+  int get maxDescriptionLength =>
+      uploadForTeamMember ? 500 : descriptionMaxLength;
+  bool get hasRequiredDetails =>
+      _validateName() == null &&
+      _validateDescription() == null &&
+      (!_document.hasExpiry || _expiryController.apiExpiryDate != null);
 
   void _handleMediaChanged() {
     final path = _mediaController.selectedFile?.path;
@@ -80,15 +93,20 @@ class ComplianceDocumentUploadController extends ChangeNotifier {
     if (nameController.text.trim().isEmpty) {
       return AppStrings.complianceDocumentNameRequired;
     }
-    return nameController.text.characters.length > nameMaxLength
-        ? AppStrings.complianceDocumentNameTooLong
-        : null;
+    if (nameController.text.characters.length <= maxNameLength) return null;
+    return uploadForTeamMember
+        ? DocumentCenterStrings.uploadNameTooLong
+        : AppStrings.complianceDocumentNameTooLong;
   }
 
-  String? _validateDescription() =>
-      descriptionController.text.characters.length > descriptionMaxLength
-      ? AppStrings.complianceDocumentDescriptionTooLong
-      : null;
+  String? _validateDescription() {
+    if (descriptionController.text.characters.length <= maxDescriptionLength) {
+      return null;
+    }
+    return uploadForTeamMember
+        ? DocumentCenterStrings.uploadDescriptionTooLong
+        : AppStrings.complianceDocumentDescriptionTooLong;
+  }
 
   Future<bool> submit() async {
     final file = _mediaController.selectedFile;
@@ -113,14 +131,15 @@ class ComplianceDocumentUploadController extends ChangeNotifier {
     _uploadProgress = 0;
     notifyListeners();
     try {
+      final fileName =
+          _mediaController.selectedFileName ??
+          CustomFunctions.fileNameFromPath(file.path);
       await _uploadUseCase(
         complianceDocumentId: _document.id,
-        fileName:
-            _mediaController.selectedFileName ??
-            CustomFunctions.fileNameFromPath(file.path),
+        fileName: fileName,
         fileBytes: await file.readAsBytes(),
         contentType: CustomFunctions.contentTypeFromPath(
-          file.path,
+          uploadForTeamMember ? fileName : file.path,
           fallback: 'application/pdf',
         ),
         name: name,
@@ -139,6 +158,7 @@ class ComplianceDocumentUploadController extends ChangeNotifier {
           _isSubmittingRecord = true;
           notifyListeners();
         },
+        canUpload: _canUpload,
       );
       return true;
     } catch (error) {

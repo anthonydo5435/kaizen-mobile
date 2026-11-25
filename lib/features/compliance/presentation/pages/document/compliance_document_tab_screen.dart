@@ -10,7 +10,9 @@ import '../../widgets/document_card.dart';
 import '../compliance_learning_track_filter_sheet.dart';
 
 class ComplianceDocumentTabScreen extends StatefulWidget {
-  const ComplianceDocumentTabScreen({super.key});
+  const ComplianceDocumentTabScreen({super.key, this.onUploaded});
+
+  final Future<void> Function()? onUploaded;
 
   @override
   State<ComplianceDocumentTabScreen> createState() => _ComplianceDocumentTabScreenState();
@@ -68,7 +70,7 @@ class _ComplianceDocumentTabScreenState extends State<ComplianceDocumentTabScree
             SliverList.separated(
               itemCount: documents.length,
               itemBuilder: (context, index) {
-                return DocumentCard(document: documents[index]);
+                return DocumentCard(document: documents[index], onUploaded: widget.onUploaded);
               },
               separatorBuilder: (_, __) => const SizedBox(height: 16),
             ),

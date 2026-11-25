@@ -19,6 +19,7 @@ import '../../../domain/entities/compliance_document.dart';
 import '../../../domain/repositories/compliance_document_media_repository.dart';
 import '../../../domain/usecases/pick_compliance_document_file_usecase.dart';
 import '../../../domain/usecases/upload_compliance_document_usecase.dart';
+import '../../document_center_strings.dart';
 import '../../providers/compliance_document_expiry_controller.dart';
 import '../../providers/compliance_document_media_controller.dart';
 import '../../providers/compliance_document_upload_controller.dart';
@@ -30,11 +31,15 @@ class ComplianceDocumentUploadSheet extends StatefulWidget {
     required this.document,
     required this.uploadComplianceDocumentUseCase,
     required this.pickComplianceDocumentFileUseCase,
+    this.canUpload,
+    this.uploadForTeamMember = false,
   });
 
   final ComplianceDocument document;
   final UploadComplianceDocumentUseCase uploadComplianceDocumentUseCase;
   final PickComplianceDocumentFileUseCase pickComplianceDocumentFileUseCase;
+  final bool Function()? canUpload;
+  final bool uploadForTeamMember;
 
   @override
   State<ComplianceDocumentUploadSheet> createState() =>
@@ -68,6 +73,8 @@ class _ComplianceDocumentUploadSheetState
       uploadUseCase: widget.uploadComplianceDocumentUseCase,
       mediaController: _mediaController,
       expiryController: _expiryController,
+      canUpload: widget.canUpload,
+      uploadForTeamMember: widget.uploadForTeamMember,
     );
   }
 
@@ -107,6 +114,10 @@ class _ComplianceDocumentUploadSheetState
     }
 
     FocusManager.instance.primaryFocus?.unfocus();
+    if (widget.uploadForTeamMember) {
+      await _pickDocument(ComplianceDocumentFileSource.files);
+      return;
+    }
     await showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
@@ -267,7 +278,8 @@ class _ComplianceDocumentUploadSheetState
   }
 
   bool get _hasSelectedFile => _selectedFile != null;
-  bool get _canUploadDocument => !_isPendingApproval;
+  bool get _canUploadDocument =>
+      !_isPendingApproval && widget.canUpload?.call() != false;
   bool get _hasRejectionReason => !_hasSelectedFile && _rejectionReason != null;
   bool get _showExpiryField => widget.document.hasExpiry;
   double get _resolvedUploadPanelHeight {
@@ -321,13 +333,23 @@ class _ComplianceDocumentUploadSheetState
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: _uploadController,
-      builder: (context, _) => _buildSheet(context),
+      listenable: widget.uploadForTeamMember
+          ? Listenable.merge([
+              _uploadController,
+              _uploadController.nameController,
+              _expiryController,
+            ])
+          : _uploadController,
+      builder: (context, _) => PopScope(
+        canPop: !widget.uploadForTeamMember || !_isUploading,
+        child: _buildSheet(context),
+      ),
     );
   }
 
   Widget _buildSheet(BuildContext context) {
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final teamUpload = widget.uploadForTeamMember;
     final uploadContent = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -347,36 +369,46 @@ class _ComplianceDocumentUploadSheetState
           ),
           const SizedBox(height: 16),
         ],
-        SizedBox(
-          height: _resolvedUploadPanelHeight,
-          child: _hasSelectedFile
-              ? _isUploading
-                    ? _UploadProgressPanel(
-                        fileName: _selectedFileName,
-                        fileSizeLabel: CustomFunctions.formatFileSize(
-                          _selectedFile!.lengthSync(),
-                        ),
-                        progress: _uploadProgress,
-                      )
-                    : _SelectedDocumentPreview(
-                        key: const ValueKey(
-                          'compliance-selected-document-preview',
-                        ),
-                        file: _selectedFile!,
-                        fileName: _selectedFileName,
-                        isImage: _isSelectedFileImage,
-                        onTap: _isSelectedFileImage
-                            ? _openFullScreenImage
-                            : null,
-                      )
-              : _UploadDropZone(
-                  enabled: _canUploadDocument,
-                  isPickingMedia: _isPickingMedia,
-                  onTap: _showUploadOptions,
-                ),
-        ),
+        if (teamUpload)
+          _TeamDocumentFilePicker(
+            fileName: _mediaController.selectedFileName,
+            fileSize: _mediaController.selectedFileSize,
+            isPicking: _isPickingMedia,
+            onTap: _canUploadDocument && !_isUploading && !_isPickingMedia
+                ? _showUploadOptions
+                : null,
+          )
+        else
+          SizedBox(
+            height: _resolvedUploadPanelHeight,
+            child: _hasSelectedFile
+                ? _isUploading
+                      ? _UploadProgressPanel(
+                          fileName: _selectedFileName,
+                          fileSizeLabel: CustomFunctions.formatFileSize(
+                            _selectedFile!.lengthSync(),
+                          ),
+                          progress: _uploadProgress,
+                        )
+                      : _SelectedDocumentPreview(
+                          key: const ValueKey(
+                            'compliance-selected-document-preview',
+                          ),
+                          file: _selectedFile!,
+                          fileName: _selectedFileName,
+                          isImage: _isSelectedFileImage,
+                          onTap: _isSelectedFileImage
+                              ? _openFullScreenImage
+                              : null,
+                        )
+                : _UploadDropZone(
+                    enabled: _canUploadDocument,
+                    isPickingMedia: _isPickingMedia,
+                    onTap: _showUploadOptions,
+                  ),
+          ),
         if (_hasSelectedFile) ...[
-          if (_canUploadDocument) ...[
+          if (!teamUpload && _canUploadDocument) ...[
             const SizedBox(height: 4),
             Align(
               alignment: Alignment.centerRight,
@@ -415,6 +447,7 @@ class _ComplianceDocumentUploadSheetState
             controller: _expiryController,
             enabled: !_isUploading && _canUploadDocument,
             onPickDate: _pickExpiryDate,
+            showRequiredLabel: teamUpload,
           ),
         ],
       ],
@@ -432,8 +465,11 @@ class _ComplianceDocumentUploadSheetState
           child: ConstrainedBox(
             constraints: BoxConstraints(maxHeight: constraints.maxHeight * 0.9),
             child: SizedBox(
-              height: _hasSelectedFile ? constraints.maxHeight * 0.9 : null,
+              height: _hasSelectedFile && !teamUpload
+                  ? constraints.maxHeight * 0.9
+                  : null,
               child: _UploadSheetSurface(
+                border: teamUpload ? AppDialogStyle.border : null,
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(22, 10, 22, 24),
                   child: Column(
@@ -441,11 +477,18 @@ class _ComplianceDocumentUploadSheetState
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const SizedBox(height: 12),
-                      const _SheetHeader(),
+                      _SheetHeader(
+                        showInstructions: teamUpload,
+                        onClose: teamUpload && _isUploading
+                            ? null
+                            : () => Navigator.of(context).pop(),
+                      ),
                       const SizedBox(height: 16),
                       const AppDotDivider(),
                       Flexible(
-                        fit: _hasSelectedFile ? FlexFit.tight : FlexFit.loose,
+                        fit: _hasSelectedFile && !teamUpload
+                            ? FlexFit.tight
+                            : FlexFit.loose,
                         child: SingleChildScrollView(child: uploadContent),
                       ),
                       if (_showExpiryField && !keyboardOpen) ...[
@@ -455,30 +498,11 @@ class _ComplianceDocumentUploadSheetState
                           controller: _expiryController,
                           enabled: !_isUploading && _canUploadDocument,
                           onPickDate: _pickExpiryDate,
+                          showRequiredLabel: teamUpload,
                         ),
                       ],
                       const SizedBox(height: 20),
-                      AppButton(
-                        text: _hasSelectedFile
-                            ? AppStrings.submit
-                            : AppStrings.cancelUpload,
-                        onPressed:
-                            _hasSelectedFile &&
-                                !_isUploading &&
-                                !_isPickingMedia &&
-                                _canUploadDocument
-                            ? _submitUpload
-                            : null,
-                        isLoading: _isUploading,
-                        backgroundColor: _hasSelectedFile
-                            ? AppColors.secondaryColor
-                            : AppColors.grey1,
-                        textColor: _hasSelectedFile
-                            ? AppColors.textPrimary
-                            : AppColors.grey2,
-                        minimumHeight: 40,
-                        textSize: 16,
-                      ),
+                      _buildActions(context),
                     ],
                   ),
                 ),
@@ -489,18 +513,72 @@ class _ComplianceDocumentUploadSheetState
       ),
     );
   }
+
+  Widget _buildActions(BuildContext context) {
+    final teamUpload = widget.uploadForTeamMember;
+    final ready =
+        _hasSelectedFile &&
+        _canUploadDocument &&
+        (!teamUpload || _uploadController.hasRequiredDetails);
+    final hasActiveStyle = teamUpload
+        ? ready || _isUploading
+        : _hasSelectedFile;
+    final upload = AppButton(
+      text: teamUpload
+          ? DocumentCenterStrings.upload
+          : _hasSelectedFile
+          ? AppStrings.submit
+          : AppStrings.cancelUpload,
+      onPressed: ready && !_isUploading && !_isPickingMedia
+          ? _submitUpload
+          : null,
+      isLoading: _isUploading,
+      backgroundColor: hasActiveStyle
+          ? AppColors.secondaryColor
+          : AppColors.grey1,
+      textColor: hasActiveStyle ? AppColors.textPrimary : AppColors.grey2,
+    );
+    if (!teamUpload) return upload;
+
+    return Row(
+      spacing: 12,
+      children: [
+        Expanded(
+          child: OutlinedButton(
+            onPressed: _isUploading ? null : () => Navigator.of(context).pop(),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.secondaryColor,
+              minimumSize: const Size(0, 40),
+              side: BorderSide(
+                color: _isUploading
+                    ? AppColors.grey1
+                    : AppColors.secondaryColor,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            child: const Text(AppStrings.actionCancel),
+          ),
+        ),
+        Expanded(child: upload),
+      ],
+    );
+  }
 }
 
 class _UploadSheetSurface extends StatelessWidget {
-  const _UploadSheetSurface({required this.child});
+  const _UploadSheetSurface({required this.child, this.border});
 
   final Widget child;
+  final BoxBorder? border;
 
   @override
   Widget build(BuildContext context) {
     return AppKeyboardBottomSheetSurface(
       color: AppColors.mainBg,
       borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+      border: border,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
@@ -522,13 +600,17 @@ class _DocumentMetadataFields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final compactDescription = keyboardOpen || controller.uploadForTeamMember;
     return Column(
       children: [
         _DocumentMetadataField(
           fieldKey: const ValueKey('compliance-document-name'),
           controller: controller.nameController,
           label: AppStrings.complianceDocumentName,
-          maxLength: ComplianceDocumentUploadController.nameMaxLength,
+          maxLength: controller.maxNameLength,
+          hintText: controller.uploadForTeamMember
+              ? DocumentCenterStrings.documentNameHint
+              : null,
           errorText: controller.nameError,
           enabled: enabled,
         ),
@@ -537,12 +619,12 @@ class _DocumentMetadataFields extends StatelessWidget {
           fieldKey: const ValueKey('compliance-document-description'),
           controller: controller.descriptionController,
           label: AppStrings.complianceDocumentDescription,
-          maxLength: ComplianceDocumentUploadController.descriptionMaxLength,
+          maxLength: controller.maxDescriptionLength,
           errorText: controller.descriptionError,
           hintText: AppStrings.complianceDocumentDescriptionHint,
           enabled: enabled,
-          minLines: keyboardOpen ? 2 : 5,
-          maxLines: keyboardOpen ? 3 : 5,
+          minLines: compactDescription ? 2 : 5,
+          maxLines: compactDescription ? 3 : 5,
         ),
       ],
     );
@@ -645,25 +727,47 @@ class _DocumentMetadataField extends StatelessWidget {
 }
 
 class _SheetHeader extends StatelessWidget {
-  const _SheetHeader();
+  const _SheetHeader({required this.showInstructions, required this.onClose});
+
+  final bool showInstructions;
+  final VoidCallback? onClose;
 
   @override
   Widget build(BuildContext context) {
+    const title = AppTextView.title1(
+      AppStrings.uploadDocumentTitle,
+      color: AppColors.secondaryColor,
+      fontWeight: FontWeight.w500,
+      fontSize: 20,
+    );
+    final close = AppOverlayCloseButton(onTap: onClose);
+    if (showInstructions) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 12,
+        children: [
+          const Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 4,
+              children: [
+                title,
+                AppTextView.body2(
+                  DocumentCenterStrings.uploadInstructions,
+                  color: AppColors.textSecondary,
+                ),
+              ],
+            ),
+          ),
+          close,
+        ],
+      );
+    }
     return Stack(
       alignment: Alignment.center,
       children: [
-        Align(
-          alignment: Alignment.centerRight,
-          child: AppOverlayCloseButton(
-            onTap: () => Navigator.of(context).pop(),
-          ),
-        ),
-        const AppTextView.title1(
-          AppStrings.uploadDocumentTitle,
-          color: AppColors.secondaryColor,
-          fontWeight: FontWeight.w500,
-          fontSize: 20,
-        ),
+        Align(alignment: Alignment.centerRight, child: close),
+        title,
       ],
     );
   }
@@ -862,6 +966,72 @@ class _RejectionReasonDialog extends StatelessWidget {
               .toDouble(),
         ),
       ],
+    );
+  }
+}
+
+class _TeamDocumentFilePicker extends StatelessWidget {
+  const _TeamDocumentFilePicker({
+    required this.fileName,
+    required this.fileSize,
+    required this.isPicking,
+    required this.onTap,
+  });
+
+  final String? fileName;
+  final int? fileSize;
+  final bool isPicking;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    const radius = BorderRadius.all(Radius.circular(12));
+    return Material(
+      color: AppColors.surfaceDark,
+      borderRadius: radius,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: radius,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 6,
+            children: [
+              SizedBox.square(
+                dimension: 24,
+                child: isPicking
+                    ? const FastCircularProgressIndicator(width: 24, height: 24)
+                    : Icon(
+                        fileName == null
+                            ? Icons.cloud_upload_outlined
+                            : Icons.description_outlined,
+                        color: AppColors.secondaryColor,
+                      ),
+              ),
+              AppTextView.body(
+                fileName ?? DocumentCenterStrings.chooseDocument,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              AppTextView.body2(
+                fileSize == null
+                    ? DocumentCenterStrings.uploadFileRequirements
+                    : CustomFunctions.formatFileSize(fileSize!),
+                color: AppColors.textSecondary,
+                textAlign: TextAlign.center,
+              ),
+              if (fileName != null)
+                const AppTextView.body2(
+                  AppStrings.complianceChangeFile,
+                  color: AppColors.secondaryColor,
+                  textAlign: TextAlign.center,
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -1185,11 +1355,13 @@ class _ExpiryDateField extends StatelessWidget {
     required this.controller,
     required this.enabled,
     required this.onPickDate,
+    this.showRequiredLabel = false,
   });
 
   final ComplianceDocumentExpiryController controller;
   final bool enabled;
   final VoidCallback onPickDate;
+  final bool showRequiredLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -1212,9 +1384,10 @@ class _ExpiryDateField extends StatelessWidget {
         style: const TextStyle(color: AppColors.textPrimary, fontSize: 15),
         decoration: InputDecoration(
           hintText: AppStrings.enterExpiryDate,
-          labelText:
-              controller.focusNode.hasFocus ||
-                  controller.textController.text.isNotEmpty
+          labelText: showRequiredLabel
+              ? DocumentCenterStrings.requiredExpirationDate
+              : controller.focusNode.hasFocus ||
+                    controller.textController.text.isNotEmpty
               ? AppStrings.enterExpirationDate
               : AppStrings.expirationDateWithFormat,
           floatingLabelStyle: const TextStyle(color: AppColors.secondaryColor),
