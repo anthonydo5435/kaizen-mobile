@@ -106,7 +106,9 @@ void main() {
   test(
     'an overlong original filename must be shortened before upload',
     () async {
-      final originalName = '${List.filled(51, 'a').join()}.png';
+      const extension = '.png';
+      final originalName =
+          '${List.filled(151 - extension.length, 'a').join()}$extension';
       repository.path = '/tmp/$originalName';
       await media.pickFile(ComplianceDocumentFileSource.gallery);
       expect(upload.nameController.text, originalName);
