@@ -194,8 +194,13 @@ class _GlassNavItem extends StatelessWidget {
       child: InkWell(
         onTap: item.onTap,
         borderRadius: BorderRadius.circular(24),
-        splashColor: AppColors.textPrimary.withValues(alpha: 0.12),
-        highlightColor: AppColors.textPrimary.withValues(alpha: 0.06),
+        splashFactory: item.showTapHighlight ? null : NoSplash.splashFactory,
+        splashColor: item.showTapHighlight
+            ? AppColors.textPrimary.withValues(alpha: 0.12)
+            : Colors.transparent,
+        highlightColor: item.showTapHighlight
+            ? AppColors.textPrimary.withValues(alpha: 0.06)
+            : Colors.transparent,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 50),
           child: Padding(
