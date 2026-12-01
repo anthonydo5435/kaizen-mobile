@@ -1203,6 +1203,7 @@ class TrainingModuleController extends ChangeNotifier {
         job.canRetry &&
         job.uuid.isNotEmpty;
   }
+
   bool get isRetryingSelectedVideoProcessing =>
       _retryingVideoIds.contains(_videoProcessingId);
   bool get _hasSelectedModuleSummaryEditAccess =>
@@ -1215,12 +1216,15 @@ class TrainingModuleController extends ChangeNotifier {
           _hasSelectedModuleSummaryEditAccess);
   String? get selectedSummaryProcessingError {
     final job = _selectedVideoProcessingJob;
-    if (job == null || job.isCompleted || !showSelectedModuleSummary) return null;
+    if (job == null || job.isCompleted || !showSelectedModuleSummary) {
+      return null;
+    }
     final message = job.errorMessage;
     return message == null || message.isEmpty
         ? AppStrings.trainingSummaryRetryError
         : message;
   }
+
   bool get showSelectedModuleSummaryAction =>
       canManageTrainingGeneration &&
       !isCheckingSelectedVideoProcessing &&
@@ -1500,10 +1504,19 @@ class TrainingModuleController extends ChangeNotifier {
     }
   }
 
-  Future<void> initializeSharedLesson(String lessonId) async {
+  Future<void> initializeSharedLesson(String lessonId) =>
+      initializeStandaloneLesson(
+        lessonId,
+        unavailableMessage: AppStrings.trainingSharedLessonUnavailable,
+      );
+
+  Future<void> initializeStandaloneLesson(
+    String lessonId, {
+    String unavailableMessage = AppStrings.trainingNoModulesAvailable,
+  }) async {
     final resolvedLessonId = lessonId.trim();
     if (resolvedLessonId.isEmpty) {
-      _errorMessage = AppStrings.trainingSharedLessonUnavailable;
+      _errorMessage = unavailableMessage;
       notifyListeners();
       return;
     }
@@ -1526,7 +1539,7 @@ class TrainingModuleController extends ChangeNotifier {
 
     final detail = _selectedModuleDetail;
     if (detail == null) {
-      _errorMessage = AppStrings.trainingSharedLessonUnavailable;
+      _errorMessage = unavailableMessage;
       notifyListeners();
       return;
     }
@@ -3584,7 +3597,9 @@ class TrainingModuleController extends ChangeNotifier {
       }
 
       // Only merge the transcript; preserve local video previews and editor drafts.
-      _applySelectedModuleVideo(video.withTranscript(refreshedVideo!.transcript!));
+      _applySelectedModuleVideo(
+        video.withTranscript(refreshedVideo!.transcript!),
+      );
     } catch (error) {
       if (!_isDisposed) {
         debugPrint(
