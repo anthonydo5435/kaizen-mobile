@@ -12,8 +12,8 @@ import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/utils/custom_functions.dart';
 import '../../../../../core/widgets/app_back_button.dart';
-import '../../../../../core/widgets/app_button.dart';
 import '../../../../../core/widgets/app_confirmation_dialog.dart';
+import '../../../../../core/widgets/app_gradient_action_button.dart';
 import '../../../../../core/widgets/app_text_view.dart';
 import '../../../data/datasources/compliance_remote_data_source.dart';
 import '../../../data/repositories/compliance_repository_impl.dart';
@@ -29,6 +29,7 @@ import '../../../domain/usecases/get_compliance_tracks_usecase.dart';
 import '../../../domain/usecases/pause_compliance_quiz_usecase.dart';
 import '../../../domain/usecases/start_compliance_quiz_usecase.dart';
 import '../../../domain/usecases/submit_compliance_quiz_usecase.dart';
+import '../../compliance_interaction_theme.dart';
 import '../../providers/compliance_controller.dart';
 import '../../providers/compliance_quiz_controller.dart';
 import '../../providers/compliance_training_controller.dart';
@@ -321,22 +322,25 @@ class _ComplianceTrainingScreenViewState
     required String trainingModuleUuid,
     bool clearAnswers = false,
   }) async {
+    final theme = Theme.of(context);
     final action = await showGeneralDialog<String>(
       context: context,
       barrierDismissible: true,
       barrierLabel: 'Welcome Quiz',
       barrierColor: Colors.black.withValues(alpha: 0.65),
       transitionDuration: const Duration(milliseconds: 220),
-      pageBuilder: (_, __, ___) =>
-          ChangeNotifierProvider<ComplianceQuizController>.value(
-            value: _quizController,
-            child: WelcomeQuizScreen(
-              track: track,
-              trackAssignmentUuid: widget.trackAssignmentUuid,
-              trainingModuleUuid: trainingModuleUuid,
-              clearAnswersOnStart: clearAnswers,
-            ),
+      pageBuilder: (_, __, ___) => Theme(
+        data: theme,
+        child: ChangeNotifierProvider<ComplianceQuizController>.value(
+          value: _quizController,
+          child: WelcomeQuizScreen(
+            track: track,
+            trackAssignmentUuid: widget.trackAssignmentUuid,
+            trainingModuleUuid: trainingModuleUuid,
+            clearAnswersOnStart: clearAnswers,
           ),
+        ),
+      ),
       transitionBuilder: (context, animation, secondaryAnimation, child) {
         final curvedAnimation = CurvedAnimation(
           parent: animation,
@@ -754,26 +758,31 @@ class _ComplianceTrainingScreenViewState
       return;
     }
 
+    final theme = Theme.of(context);
     final shouldOpenTrackModules = await showGeneralDialog<bool>(
       context: context,
       barrierDismissible: true,
       barrierLabel: 'Certificate',
       barrierColor: Colors.black.withValues(alpha: 0.65),
       transitionDuration: const Duration(milliseconds: 220),
-      pageBuilder: (_, __, ___) => CertificateScreen(
-        title: AppStrings.complianceCertificateTitle,
-        description:
-            resolvedCertificate?.trackName ??
-            detail?.title ??
-            _currentTrack?.displayName ??
-            '',
-        score:
-            resolvedCertificate?.displayPercentage ??
-            result?.displayScore ??
-            '${detail?.quizCompletionPercentage ?? 100}%',
-        status:
-            result?.displayStatus ?? AppStrings.complianceCertificatePassStatus,
-        certificateUrl: resolvedCertificate?.certificate,
+      pageBuilder: (_, __, ___) => Theme(
+        data: theme,
+        child: CertificateScreen(
+          title: AppStrings.complianceCertificateTitle,
+          description:
+              resolvedCertificate?.trackName ??
+              detail?.title ??
+              _currentTrack?.displayName ??
+              '',
+          score:
+              resolvedCertificate?.displayPercentage ??
+              result?.displayScore ??
+              '${detail?.quizCompletionPercentage ?? 100}%',
+          status:
+              result?.displayStatus ??
+              AppStrings.complianceCertificatePassStatus,
+          certificateUrl: resolvedCertificate?.certificate,
+        ),
       ),
       transitionBuilder: (context, animation, secondaryAnimation, child) {
         final curvedAnimation = CurvedAnimation(
@@ -1182,6 +1191,13 @@ class _BottomActions extends StatelessWidget {
     required this.isTakeQuizLoading,
   });
 
+  static const _buttonHeight = 44.0;
+  static const _buttonRadius = 12.0;
+  static const _buttonPadding = EdgeInsets.symmetric(
+    horizontal: 8,
+    vertical: 8,
+  );
+
   final VoidCallback onTrackModulesPressed;
   final VoidCallback onTakeQuizPressed;
   final bool isTakeQuizEnabled;
@@ -1190,32 +1206,48 @@ class _BottomActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Padding(
       padding: const EdgeInsets.fromLTRB(10, 1, 10, 0),
       child: SafeArea(
         top: false,
         child: Row(
+          spacing: 12,
           children: [
             Expanded(
-              child: AppButton(
-                text: AppStrings.trainingTrackModules,
+              child: OutlinedButton(
                 onPressed: isTakeQuizLoading ? null : onTrackModulesPressed,
-                backgroundColor: AppColors.lightPurple1,
-                textColor: AppColors.grey2,
+                style: complianceButtonStyle(
+                  OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.secondaryColor,
+                    backgroundColor: Colors.transparent,
+                    side: const BorderSide(color: AppColors.secondaryColor),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(_buttonRadius),
+                    ),
+                    minimumSize: const Size(0, _buttonHeight),
+                    padding: _buttonPadding,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    textStyle: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                child: const Text(
+                  AppStrings.trainingTrackModules,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ),
-            const SizedBox(width: 12),
             Expanded(
-              child: AppButton(
-                text: takeQuizLabel,
-                onPressed: isTakeQuizEnabled ? onTakeQuizPressed : null,
+              child: AppGradientActionButton(
+                label: takeQuizLabel,
+                onTap: isTakeQuizEnabled ? onTakeQuizPressed : null,
                 isLoading: isTakeQuizLoading,
-                backgroundColor: isTakeQuizEnabled
-                    ? AppColors.secondaryColor
-                    : AppColors.grey1,
-                textColor: isTakeQuizEnabled
-                    ? AppColors.textPrimary
-                    : AppColors.grey2,
+                minHeight: _buttonHeight,
+                borderRadius: _buttonRadius,
+                padding: _buttonPadding,
               ),
             ),
           ],
