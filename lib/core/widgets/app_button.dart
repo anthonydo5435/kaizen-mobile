@@ -29,17 +29,29 @@ class AppButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final resolvedTextColor = textColor ?? AppColors.textPrimary;
+    final themeOverlay = FilledButtonTheme.of(context).style?.overlayColor;
+    final style = FilledButton.styleFrom(
+      backgroundColor: backgroundColor ?? AppColors.secondaryColor,
+      foregroundColor: resolvedTextColor,
+      disabledBackgroundColor: backgroundColor ?? AppColors.grey1,
+      disabledForegroundColor: resolvedTextColor,
+      minimumSize: Size.fromHeight(minimumHeight),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(borderRadius),
+      ),
+    );
 
     return FilledButton(
       onPressed: isLoading ? null : onPressed,
-      style: FilledButton.styleFrom(
-        backgroundColor: backgroundColor ?? AppColors.secondaryColor,
-        foregroundColor: resolvedTextColor,
-        disabledBackgroundColor: backgroundColor ?? AppColors.grey1,
-        disabledForegroundColor: resolvedTextColor,
-        minimumSize: Size.fromHeight(minimumHeight),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(borderRadius)),
-      ),
+      style: themeOverlay == null
+          ? style
+          : style.copyWith(
+              overlayColor: WidgetStateProperty.resolveWith(
+                (states) =>
+                    themeOverlay.resolve(states) ??
+                    style.overlayColor?.resolve(states),
+              ),
+            ),
       child: SizedBox(
         height: minimumHeight,
         child: Center(
