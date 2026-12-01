@@ -6,25 +6,43 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/utils/custom_functions.dart';
 import '../../../../core/widgets/fast_circular_progress.dart';
 import '../../../../routes/app_router.dart';
+import '../learning_track_strings.dart';
 import '../providers/compliance_controller.dart';
 import '../providers/compliance_learning_track_controller.dart';
 import '../widgets/compliance_empty_state.dart';
 import '../widgets/compliance_search_bar.dart';
+import '../widgets/document_center_widgets.dart';
 import '../widgets/learning_track_card.dart';
 import 'compliance_learning_track_filter_sheet.dart';
 
-class ComplianceLearningTrackTabScreen extends StatelessWidget {
+class ComplianceLearningTrackTabScreen extends StatefulWidget {
   const ComplianceLearningTrackTabScreen({super.key});
+
+  @override
+  State<ComplianceLearningTrackTabScreen> createState() =>
+      _ComplianceLearningTrackTabScreenState();
+}
+
+class _ComplianceLearningTrackTabScreenState
+    extends State<ComplianceLearningTrackTabScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.read<ComplianceController>().initialize();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final controller = context.watch<ComplianceLearningTrackController>();
+    final overview = context.watch<ComplianceController>();
     final tracks = controller.filteredTracks;
 
     return RefreshIndicator(
       color: AppColors.purple2,
       onRefresh: () async {
-        await context.read<ComplianceController>().refreshCurrentTab();
+        await overview.refreshCurrentTab();
         await controller.refreshSearch(forceRefresh: true);
       },
       child: CustomScrollView(
@@ -42,7 +60,7 @@ class ComplianceLearningTrackTabScreen extends StatelessWidget {
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 20)),
-          if (controller.isSearchLoading)
+          if (overview.state.isLoading || controller.isSearchLoading)
             const SliverFillRemaining(
               hasScrollBody: false,
               child: Center(child: FastCircularProgressIndicator()),
@@ -51,6 +69,15 @@ class ComplianceLearningTrackTabScreen extends StatelessWidget {
             SliverFillRemaining(
               hasScrollBody: false,
               child: ComplianceEmptyState(message: controller.searchError!),
+            )
+          else if (overview.initialLoadError case final error?
+              when tracks.isEmpty)
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: DocumentCenterMessage(
+                error,
+                retry: overview.refreshCurrentTab,
+              ),
             )
           else if (tracks.isEmpty)
             const SliverFillRemaining(
@@ -75,19 +102,19 @@ class ComplianceLearningTrackTabScreen extends StatelessWidget {
                     final isOverdue = CustomFunctions.isDeadlineOverdue(
                       track.deadline,
                     );
-                    if (isOverdue && !isCompliant) {
-                      _showRestrictedSnackBar(context);
-                      return;
-                    }
-
+                    final isNonCompliant =
+                        CustomFunctions.normalizedStatus(track.status) ==
+                        'non compliant';
                     final isCancelled = CustomFunctions.isCancelledStatus(
                       track.displayStatus,
                     );
-                    if (isCancelled) {
-                      CustomFunctions.showCustomAlert(
+                    if (isNonCompliant ||
+                        isCancelled ||
+                        (isOverdue && !isCompliant)) {
+                      await CustomFunctions.showCustomAlert(
                         context,
-                        'Restricted',
-                        'You cannot access this compliance',
+                        LearningTrackStrings.restricted,
+                        LearningTrackStrings.accessRestricted,
                       );
                       return;
                     }
@@ -147,13 +174,5 @@ class ComplianceLearningTrackTabScreen extends StatelessWidget {
     }
 
     controller.updateSelectedSeatProfiles(selectedSeatProfiles);
-  }
-
-  void _showRestrictedSnackBar(BuildContext context) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        const SnackBar(content: Text('You cannot access this compliance')),
-      );
   }
 }
