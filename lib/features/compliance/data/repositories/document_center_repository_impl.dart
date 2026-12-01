@@ -66,6 +66,9 @@ class DocumentCenterRepositoryImpl implements DocumentCenterRepository {
         return (
           name: _optionalText(json['name']),
           role: _optionalText(primary?['role']),
+          roles: List<String>.unmodifiable(
+            roles.map((job) => _text(job['role'])),
+          ),
           imageUrl: _optionalText(json['image']),
         );
       }, parameters: {'basic_data': true});
@@ -140,7 +143,7 @@ class DocumentCenterRepositoryImpl implements DocumentCenterRepository {
             status: _text(row['status']),
             url: _text(row['doc_url']),
             description: _optionalText(row['description']),
-            expiryDate: _optionalText(row['expiry_date']),
+            expiryDate: readComplianceExpiryDate(row),
             createdAt: _optionalText(row['created_at']),
             reason: _optionalText(row['reason']),
           ),
