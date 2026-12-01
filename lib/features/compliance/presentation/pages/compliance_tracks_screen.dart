@@ -14,6 +14,7 @@ import '../../data/repositories/compliance_repository_impl.dart';
 import '../../domain/entities/learning_module_detail_track.dart';
 import '../../domain/usecases/get_compliance_certificate_usecase.dart';
 import '../../domain/usecases/get_compliance_tracks_usecase.dart';
+import '../compliance_interaction_theme.dart';
 import '../providers/compliance_controller.dart';
 import '../providers/compliance_tracks_controller.dart';
 import '../widgets/compliance_tracks_search_bar.dart';
@@ -269,7 +270,8 @@ class _ComplianceTracksScreenViewState
       trackAssignmentUuid: widget.trackAssignmentUuid,
     );
     await Navigator.of(context).push<void>(
-      MaterialPageRoute<void>(
+      complianceThemedRoute<void>(
+        context,
         builder: (_) =>
             CertificateScreen.loading(certificateFuture: certificateFuture),
       ),
