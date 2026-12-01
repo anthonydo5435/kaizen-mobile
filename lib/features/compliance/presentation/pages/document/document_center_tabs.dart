@@ -1,29 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/managers/app_manager.dart';
+import '../../../../../core/navigation/app_menu_type.dart';
 import '../../../../../core/preference/app_preference.dart';
 import '../../../../../core/utils/app_permission_utils.dart';
-import '../../../../../core/widgets/app_button.dart';
+import '../../../../../core/widgets/app_bar_create_action.dart';
+import '../../../../../core/widgets/app_swipe_reveal_action.dart';
 import '../../../../../core/widgets/app_text_view.dart';
+import '../../../../../core/widgets/drawer_main_screen.dart';
 import '../../../../../core/widgets/fast_circular_progress.dart';
 import '../../../../../core/widgets/paid_features_unavailable_dialog.dart';
 import '../../../data/repositories/document_center_repository_impl.dart';
 import '../../../domain/entities/compliance_document.dart';
 import '../../../domain/entities/document_center.dart';
 import '../../../domain/repositories/document_center_repository.dart';
-import '../../../domain/usecases/get_compliance_documents_usecase.dart';
 import '../../../domain/usecases/pick_compliance_document_file_usecase.dart';
 import '../../../domain/usecases/upload_compliance_document_usecase.dart';
 import '../../document_center_strings.dart';
-import '../../providers/compliance_document_controller.dart';
+import '../../document_center_theme.dart';
 import '../../providers/document_center_controller.dart';
 import '../../widgets/document_card.dart';
 import '../../widgets/document_center_widgets.dart';
-import 'compliance_document_tab_screen.dart';
 import 'document_center_member_screen.dart';
+import 'document_center_review_screen.dart';
 import 'document_center_type_sheet.dart';
 
 class DocumentCenterTabs extends StatelessWidget {
@@ -33,7 +36,9 @@ class DocumentCenterTabs extends StatelessWidget {
   Widget build(BuildContext context) {
     final manager = context.watch<AppManager>();
     if (manager.isRefreshingOrganizationContext) {
-      return const Center(child: FastCircularProgressIndicator());
+      return const _DocumentCenterScaffold(
+        child: Center(child: FastCircularProgressIndicator()),
+      );
     }
 
     final organization = manager.currentOrganizationId;
@@ -63,11 +68,6 @@ class DocumentCenterTabs extends StatelessWidget {
       )),
       providers: [
         ChangeNotifierProvider(create: (_) => DocumentCenterChanges()),
-        ChangeNotifierProvider(
-          create: (context) => ComplianceDocumentController(
-            context.read<GetComplianceDocumentsUseCase>(),
-          ),
-        ),
         Provider<DocumentCenterRepository>(
           create: (_) => DocumentCenterRepositoryImpl(isCurrent: isCurrent),
         ),
@@ -77,6 +77,37 @@ class DocumentCenterTabs extends StatelessWidget {
         manageAll: manageAll,
         departments: departments,
         canWrite: canWrite,
+      ),
+    );
+  }
+}
+
+class _DocumentCenterScaffold extends StatelessWidget {
+  const _DocumentCenterScaffold({required this.child, this.onCreate});
+
+  final Widget child;
+  final VoidCallback? onCreate;
+
+  @override
+  Widget build(BuildContext context) {
+    return DrawerMainScreen(
+      title: AppStrings.homeDocumentCenter,
+      selectedMenu: AppMenuType.compliance,
+      centerTitle: true,
+      appBarActions: [
+        if (onCreate case final create?)
+          AppBarCreateAction(
+            label: DocumentCenterStrings.create,
+            onTap: create,
+          ),
+      ],
+      child: SafeArea(
+        top: false,
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(6, 8, 6, 1),
+          child: child,
+        ),
       ),
     );
   }
@@ -95,17 +126,13 @@ class _DocumentCenterPages extends StatelessWidget {
   final Set<String> departments;
   final bool Function() canWrite;
 
+  bool get canManage => manageAll || departments.isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     final repository = context.read<DocumentCenterRepository>();
     final changes = context.read<DocumentCenterChanges>();
     final tabs = <({String label, Widget view})>[
-      (
-        label: DocumentCenterStrings.compliances,
-        view: ComplianceDocumentTabScreen(
-          onUploaded: () => _refreshDocumentCenter(context),
-        ),
-      ),
       if (showTeam)
         (
           label: DocumentCenterStrings.team,
@@ -125,8 +152,9 @@ class _DocumentCenterPages extends StatelessWidget {
           )..load(),
           child: _DocumentsTab(
             manageAll: manageAll,
-            departments: departments,
+            canManage: canManage,
             canWrite: canWrite,
+            onEdit: (document) => _openTypeEditor(context, document: document),
           ),
         ),
       ),
@@ -136,27 +164,46 @@ class _DocumentCenterPages extends StatelessWidget {
           create: (_) =>
               DocumentCenterListController(repository.myDocuments, changes)
                 ..load(),
-          child: _MyDocumentsTab(canWrite: canWrite),
+          child: _MyDocumentsTab(canWrite: canWrite, manageAll: manageAll),
         ),
       ),
     ];
 
-    return DefaultTabController(
-      length: tabs.length,
-      child: Column(
-        children: [
-          DocumentCenterTabBar(labels: tabs.map((tab) => tab.label).toList()),
-          const SizedBox(height: 12),
-          Expanded(
-            child: TabBarView(
-              children: tabs
-                  .map((tab) => _KeepDocumentTab(child: tab.view))
-                  .toList(),
+    return _DocumentCenterScaffold(
+      onCreate: canManage ? () => _openTypeEditor(context) : null,
+      child: DefaultTabController(
+        length: tabs.length,
+        child: Column(
+          children: [
+            DocumentCenterTabBar(labels: tabs.map((tab) => tab.label).toList()),
+            const SizedBox(height: 12),
+            Expanded(
+              child: TabBarView(
+                children: tabs
+                    .map((tab) => _KeepDocumentTab(child: tab.view))
+                    .toList(),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
+  }
+
+  Future<void> _openTypeEditor(
+    BuildContext context, {
+    DocumentCenterType? document,
+  }) async {
+    if (showBillingRestrictionIfNeeded(context) || !canWrite()) return;
+    final saved = await showDocumentCenterTypeSheet(
+      context,
+      repository: context.read<DocumentCenterRepository>(),
+      document: document,
+      manageAll: manageAll,
+      departments: departments,
+      canWrite: canWrite,
+    );
+    if (saved && context.mounted) await _refreshDocumentCenter(context);
   }
 
   Future<_DocumentCatalog> _loadCatalog(
@@ -178,9 +225,7 @@ class _DocumentCenterPages extends StatelessWidget {
 
 Future<void> _refreshDocumentCenter(BuildContext context) async {
   if (!context.mounted) return;
-  final legacy = context.read<ComplianceDocumentController>();
   context.read<DocumentCenterChanges>().refreshLists();
-  await legacy.refresh();
 }
 
 class _KeepDocumentTab extends StatefulWidget {
@@ -275,7 +320,8 @@ class _TeamMembersTab extends StatelessWidget {
     final overview = context
         .read<DocumentCenterListController<DocumentCenterOverview>>();
     await Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      documentCenterRoute<void>(
+        context,
         builder: (_) => MultiProvider(
           providers: [
             Provider.value(value: repository),
@@ -428,9 +474,10 @@ class _TeamMemberCard extends StatelessWidget {
 }
 
 class _MyDocumentsTab extends StatelessWidget {
-  const _MyDocumentsTab({required this.canWrite});
+  const _MyDocumentsTab({required this.canWrite, required this.manageAll});
 
   final bool Function() canWrite;
+  final bool manageAll;
 
   @override
   Widget build(BuildContext context) {
@@ -464,6 +511,20 @@ class _MyDocumentsTab extends StatelessWidget {
           document: document,
           dateLabel: documentCenterDateLabel(context, document),
           canUpload: canWrite,
+          onView: document.hasSubmission
+              ? () => DocumentCenterReviewScreen.open(
+                  context,
+                  assignment: document,
+                  canManage: manageAll,
+                  canWrite: () =>
+                      canWrite() &&
+                      AppPermissionUtils.hasOwnerManagementAccess(
+                        AppManager.instance.currentUser,
+                      ),
+                  onDocumentsChanged: () => _refreshDocumentCenter(context),
+                  isPersonalDocument: true,
+                )
+              : null,
           onUploaded: () => _refreshDocumentCenter(context),
         );
       },
@@ -479,15 +540,15 @@ typedef _DocumentCatalog = ({
 class _DocumentsTab extends StatelessWidget {
   const _DocumentsTab({
     required this.manageAll,
-    required this.departments,
+    required this.canManage,
     required this.canWrite,
+    required this.onEdit,
   });
 
   final bool manageAll;
-  final Set<String> departments;
+  final bool canManage;
   final bool Function() canWrite;
-
-  bool get canManage => manageAll || departments.isNotEmpty;
+  final ValueChanged<DocumentCenterType> onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -512,21 +573,11 @@ class _DocumentsTab extends StatelessWidget {
       ..sort((a, b) => a.value.compareTo(b.value));
     return DocumentCenterListing(
       controller: controller,
-      header: Column(
-        spacing: 12,
-        children: [
-          if (canManage)
-            AppButton(
-              text: DocumentCenterStrings.create,
-              onPressed: () => _edit(context),
-            ),
-          DocumentCenterSearch(
-            controller: controller,
-            hint: DocumentCenterStrings.searchTypes,
-            filterTitle: DocumentCenterStrings.seatProfiles,
-            filters: Map.fromEntries(orderedSeats),
-          ),
-        ],
+      header: DocumentCenterSearch(
+        controller: controller,
+        hint: DocumentCenterStrings.searchTypes,
+        filterTitle: DocumentCenterStrings.seatProfiles,
+        filters: Map.fromEntries(orderedSeats),
       ),
       itemCount: visible.length,
       emptyMessage: DocumentCenterStrings.noTypes,
@@ -540,29 +591,14 @@ class _DocumentsTab extends StatelessWidget {
                   (seat) => catalog!.managedSeatIds.contains(seat.id),
                 ));
         return _DocumentTypeCard(
+          key: document.id.isEmpty ? null : ValueKey(document.id),
           document: document,
           canManage: canManage && canEdit && document.id.isNotEmpty,
-          edit: () => _edit(context, document: document),
+          edit: () => onEdit(document),
           delete: () => _delete(context, controller, document),
         );
       },
     );
-  }
-
-  Future<void> _edit(
-    BuildContext context, {
-    DocumentCenterType? document,
-  }) async {
-    if (showBillingRestrictionIfNeeded(context) || !canWrite()) return;
-    final saved = await showDocumentCenterTypeSheet(
-      context,
-      repository: context.read<DocumentCenterRepository>(),
-      document: document,
-      manageAll: manageAll,
-      departments: departments,
-      canWrite: canWrite,
-    );
-    if (saved && context.mounted) await _refreshDocumentCenter(context);
   }
 
   Future<void> _delete(
@@ -585,10 +621,9 @@ class _DocumentsTab extends StatelessWidget {
   }
 }
 
-enum _DocumentTypeAction { edit, delete }
-
 class _DocumentTypeCard extends StatelessWidget {
   const _DocumentTypeCard({
+    super.key,
     required this.document,
     required this.canManage,
     required this.edit,
@@ -603,12 +638,17 @@ class _DocumentTypeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final seats = document.seats.map((seat) => seat.title).join(', ');
-    return Material(
+    final appliesTo = document.allSeats
+        ? DocumentCenterStrings.allSeats
+        : seats.isEmpty
+        ? DocumentCenterStrings.unassigned
+        : seats;
+    final card = Material(
       color: AppColors.surfaceDark,
       borderRadius: BorderRadius.circular(12),
       child: ListTile(
         title: AppTextView.body2(
-          document.name,
+          DocumentCenterStrings.documentName(document.name),
           color: AppColors.textPrimary,
           fontWeight: FontWeight.w600,
         ),
@@ -619,41 +659,100 @@ class _DocumentTypeCard extends StatelessWidget {
             spacing: 6,
             children: [
               AppTextView.body3(
-                document.allSeats
-                    ? DocumentCenterStrings.allSeats
-                    : seats.isEmpty
-                    ? DocumentCenterStrings.unassigned
-                    : seats,
+                DocumentCenterStrings.appliesTo(appliesTo),
                 color: AppColors.textSecondary,
               ),
               AppTextView.body3(
-                document.hasExpiry
-                    ? DocumentCenterStrings.expiryRequired
-                    : DocumentCenterStrings.noExpiry,
+                DocumentCenterStrings.expirationRequirement(document.hasExpiry),
                 color: AppColors.lightPurple1,
               ),
             ],
           ),
         ),
-        trailing: !canManage
-            ? null
-            : PopupMenuButton<_DocumentTypeAction>(
-                iconColor: AppColors.textSecondary,
-                onSelected: (action) => switch (action) {
-                  _DocumentTypeAction.edit => edit(),
-                  _DocumentTypeAction.delete => delete(),
-                },
-                itemBuilder: (_) => const [
-                  PopupMenuItem(
-                    value: _DocumentTypeAction.edit,
-                    child: Text(DocumentCenterStrings.edit),
-                  ),
-                  PopupMenuItem(
-                    value: _DocumentTypeAction.delete,
-                    child: Text(AppStrings.actionDelete),
-                  ),
-                ],
+      ),
+    );
+    if (!canManage) return card;
+
+    return AppSwipeRevealAction(
+      actionWidth: 138,
+      actionBuilder: (_, close) =>
+          _DocumentTypeSwipeActions(edit: edit, delete: delete, close: close),
+      child: card,
+    );
+  }
+}
+
+class _DocumentTypeSwipeActions extends StatelessWidget {
+  const _DocumentTypeSwipeActions({
+    required this.edit,
+    required this.delete,
+    required this.close,
+  });
+
+  final VoidCallback edit;
+  final VoidCallback delete;
+  final VoidCallback close;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: 10,
+    children: [
+      _action(
+        label: DocumentCenterStrings.edit,
+        color: AppColors.secondaryColor,
+        onTap: edit,
+        child: const AppTextView.body3(
+          DocumentCenterStrings.edit,
+          color: AppColors.textPrimary,
+          textAlign: TextAlign.center,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      _action(
+        label: AppStrings.actionDelete,
+        color: AppColors.red1,
+        onTap: delete,
+        child: SvgPicture.asset(
+          '${AppStrings.imagePath}delete.svg',
+          width: 22,
+          height: 22,
+          colorFilter: const ColorFilter.mode(
+            AppColors.textPrimary,
+            BlendMode.srcIn,
+          ),
+        ),
+      ),
+    ],
+  );
+
+  Widget _action({
+    required String label,
+    required Color color,
+    required VoidCallback onTap,
+    required Widget child,
+  }) {
+    final radius = BorderRadius.circular(12);
+    return Expanded(
+      child: Tooltip(
+        message: label,
+        child: Material(
+          color: color,
+          borderRadius: radius,
+          child: InkWell(
+            borderRadius: radius,
+            onTap: () {
+              close();
+              onTap();
+            },
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: child,
               ),
+            ),
+          ),
+        ),
       ),
     );
   }
