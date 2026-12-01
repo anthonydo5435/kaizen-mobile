@@ -11,7 +11,7 @@ class ComplianceLearningTrackController extends ChangeNotifier {
 
   static const Duration _searchDebounceDuration = Duration(milliseconds: 400);
 
-  GetComplianceOverviewUseCase _getComplianceOverviewUseCase;
+  final GetComplianceOverviewUseCase _getComplianceOverviewUseCase;
   final TextEditingController searchController = TextEditingController();
 
   List<LearningTrackModuleDetail> _tracks = const <LearningTrackModuleDetail>[];
@@ -48,10 +48,6 @@ class ComplianceLearningTrackController extends ChangeNotifier {
 
   Set<String> get selectedSeatProfiles =>
       Set<String>.unmodifiable(_selectedSeatProfiles);
-
-  void updateDependencies(GetComplianceOverviewUseCase useCase) {
-    _getComplianceOverviewUseCase = useCase;
-  }
 
   void setTracks(List<LearningTrackModuleDetail> tracks) {
     _tracks = List<LearningTrackModuleDetail>.unmodifiable(tracks);
