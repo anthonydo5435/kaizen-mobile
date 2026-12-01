@@ -5,6 +5,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/widgets/app_text_view.dart';
 import '../../../../core/widgets/fast_circular_progress.dart';
+import '../compliance_interaction_theme.dart';
 import '../providers/compliance_video_controller.dart';
 import 'compliance_video_player.dart';
 import 'compliance_video_transcript_sheet.dart';
@@ -284,23 +285,26 @@ class _CcToggleButton extends StatelessWidget {
         toggled: isEnabled,
         child: TextButton(
           onPressed: context.read<ComplianceVideoController>().toggleCc,
-          style: TextButton.styleFrom(
-            minimumSize: const Size(30, 22),
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            foregroundColor: isEnabled
-                ? AppColors.textPrimary
-                : AppColors.secondaryColor,
-            backgroundColor: isEnabled
-                ? AppColors.secondaryColor
-                : Colors.transparent,
-            side: const BorderSide(color: AppColors.secondaryColor),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(4),
-            ),
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            textStyle: const TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
+          style: inheritComplianceButtonStyle(
+            context,
+            TextButton.styleFrom(
+              minimumSize: const Size(30, 22),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              foregroundColor: isEnabled
+                  ? AppColors.textPrimary
+                  : AppColors.secondaryColor,
+              backgroundColor: isEnabled
+                  ? AppColors.secondaryColor
+                  : Colors.transparent,
+              side: const BorderSide(color: AppColors.secondaryColor),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(4),
+              ),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              textStyle: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
           child: const Text(AppStrings.trainingCc),
