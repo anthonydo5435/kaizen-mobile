@@ -1046,8 +1046,9 @@ class AppStrings {
   static const String complianceDocumentDescription = 'Description (Optional)';
   static const String complianceDocumentDescriptionHint = 'Add a short note about this document';
   static const String complianceDocumentNameRequired = 'Please enter a document name.';
+  static const int complianceDocumentNameMaxLength = 150;
   static const String complianceDocumentNameTooLong =
-      'Document Name must be 50 characters or fewer.';
+      'Document Name must be $complianceDocumentNameMaxLength characters or fewer.';
   static const String complianceDocumentDescriptionTooLong =
       'Description must be 300 characters or fewer.';
   static const String complianceDocumentUploadFailedTitle = 'Failed';
