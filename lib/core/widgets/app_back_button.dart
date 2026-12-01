@@ -13,6 +13,10 @@ class AppBackButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       iconSize: iconSize,
+      // Preserve an explicit page overlay when AppBar derives an icon theme.
+      style: ButtonStyle(
+        overlayColor: Theme.of(context).iconButtonTheme.style?.overlayColor,
+      ),
       onPressed: onPressed ?? () => Navigator.of(context).maybePop(),
       icon: SvgPicture.asset(assetPath, width: iconSize, height: iconSize),
     );
