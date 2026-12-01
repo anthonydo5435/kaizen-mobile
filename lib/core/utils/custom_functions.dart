@@ -110,7 +110,7 @@ class CustomFunctions {
     return '$differenceInDays day${differenceInDays == 1 ? '' : 's'}';
   }
 
-  static String formatDate(String? value) {
+  static String formatDate(String? value, {bool monthFirst = false}) {
     final resolved = value?.trim();
     if (resolved == null || resolved.isEmpty) {
       return 'No date';
@@ -138,7 +138,8 @@ class CustomFunctions {
     final day = parsedDate.day.toString().padLeft(2, '0');
     final month = months[parsedDate.month - 1];
 
-    return '$day $month, ${parsedDate.year}';
+    final monthAndDay = monthFirst ? '$month $day' : '$day $month';
+    return '$monthAndDay, ${parsedDate.year}';
   }
 
   static String? resolvedText(String? value) {
@@ -569,8 +570,11 @@ class CustomFunctions {
       );
     }
 
-    return DateTime.tryParse(trimmedValue) ?? _parseFormattedDate(trimmedValue);
+    return parseDate(trimmedValue);
   }
+
+  static DateTime? parseDate(String value) =>
+      DateTime.tryParse(value.trim()) ?? _parseFormattedDate(value);
 
   static DateTime? _parseFormattedDate(String value) {
     final normalized = value.replaceAll(RegExp(r'\s+'), ' ').trim();
