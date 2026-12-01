@@ -18,6 +18,7 @@ import '../features/check_in/presentation/pages/performance_snapshot_screen.dart
 import '../features/check_in/presentation/pages/check_in_descriptions_list_screen.dart';
 import '../features/compliance/domain/entities/compliance_tab_type.dart';
 import '../features/compliance/domain/entities/learning_module_detail_track.dart';
+import '../features/compliance/presentation/compliance_interaction_theme.dart';
 import '../features/compliance/presentation/pages/compliance_screen.dart';
 import '../features/compliance/presentation/pages/compliance_tracks_screen.dart';
 import '../features/compliance/presentation/pages/training/compliance_training_screen.dart';
@@ -451,31 +452,35 @@ class AppRouter {
         final args = settings.arguments;
         return _buildRoute(
           settings: settings,
-          builder: (_) => ComplianceTracksScreen(
-            trackAssignmentUuid: args is ComplianceTracksRouteArgs
-                ? args.trackAssignmentUuid
-                : '',
-            title: args is ComplianceTracksRouteArgs ? args.title : '',
-            showCertificate:
-                args is ComplianceTracksRouteArgs && args.showCertificate,
+          builder: (_) => ComplianceInteractionTheme(
+            child: ComplianceTracksScreen(
+              trackAssignmentUuid: args is ComplianceTracksRouteArgs
+                  ? args.trackAssignmentUuid
+                  : '',
+              title: args is ComplianceTracksRouteArgs ? args.title : '',
+              showCertificate:
+                  args is ComplianceTracksRouteArgs && args.showCertificate,
+            ),
           ),
         );
       case complianceTraining:
         final args = settings.arguments;
         return _buildRoute(
           settings: settings,
-          builder: (_) => ComplianceTrainingScreen(
-            // track: args is ComplianceTrainingRouteArgs ? args.track : null,
-            trackAssignmentUuid: args is ComplianceTrainingRouteArgs
-                ? args.trackAssignmentUuid
-                : '',
-            itemUuid: args is ComplianceTrainingRouteArgs ? args.itemUuid : '',
+          builder: (_) => ComplianceInteractionTheme(
+            child: ComplianceTrainingScreen(
+              trackAssignmentUuid: args is ComplianceTrainingRouteArgs
+                  ? args.trackAssignmentUuid
+                  : '',
+              itemUuid: args is ComplianceTrainingRouteArgs ? args.itemUuid : '',
+            ),
           ),
         );
       case complianceNextVideoQuiz:
         return _buildRoute(
           settings: settings,
-          builder: (_) => NextQuizVideoScreen(),
+          builder: (_) =>
+              const ComplianceInteractionTheme(child: NextQuizVideoScreen()),
         );
       default:
         return _buildRoute(
