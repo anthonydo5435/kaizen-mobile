@@ -4,13 +4,12 @@ import '../../../../core/constants/app_strings.dart';
 import '../../../../core/utils/custom_functions.dart';
 import '../../domain/entities/compliance_document.dart';
 import '../../domain/usecases/upload_compliance_document_usecase.dart';
-import '../document_center_strings.dart';
 import 'compliance_document_expiry_controller.dart';
 import 'compliance_document_media_controller.dart';
 
 /// Owns the upload form and submission while media and expiry keep their controllers.
 class ComplianceDocumentUploadController extends ChangeNotifier {
-  static const int nameMaxLength = 50;
+  static const int nameMaxLength = AppStrings.complianceDocumentNameMaxLength;
   static const int descriptionMaxLength = 300;
 
   ComplianceDocumentUploadController({
@@ -54,13 +53,6 @@ class ComplianceDocumentUploadController extends ChangeNotifier {
   bool get isUploading => _isUploading;
   bool get isSubmittingRecord => _isSubmittingRecord;
   double get uploadProgress => _uploadProgress;
-  int get maxNameLength => uploadForTeamMember ? 300 : nameMaxLength;
-  int get maxDescriptionLength =>
-      uploadForTeamMember ? 500 : descriptionMaxLength;
-  bool get hasRequiredDetails =>
-      _validateName() == null &&
-      _validateDescription() == null &&
-      (!_document.hasExpiry || _expiryController.apiExpiryDate != null);
 
   void _handleMediaChanged() {
     final path = _mediaController.selectedFile?.path;
@@ -93,19 +85,15 @@ class ComplianceDocumentUploadController extends ChangeNotifier {
     if (nameController.text.trim().isEmpty) {
       return AppStrings.complianceDocumentNameRequired;
     }
-    if (nameController.text.characters.length <= maxNameLength) return null;
-    return uploadForTeamMember
-        ? DocumentCenterStrings.uploadNameTooLong
-        : AppStrings.complianceDocumentNameTooLong;
+    if (nameController.text.characters.length <= nameMaxLength) return null;
+    return AppStrings.complianceDocumentNameTooLong;
   }
 
   String? _validateDescription() {
-    if (descriptionController.text.characters.length <= maxDescriptionLength) {
+    if (descriptionController.text.characters.length <= descriptionMaxLength) {
       return null;
     }
-    return uploadForTeamMember
-        ? DocumentCenterStrings.uploadDescriptionTooLong
-        : AppStrings.complianceDocumentDescriptionTooLong;
+    return AppStrings.complianceDocumentDescriptionTooLong;
   }
 
   Future<bool> submit() async {
