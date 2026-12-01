@@ -2,6 +2,7 @@ typedef DocumentCenterSeat = ({String id, String title});
 typedef DocumentCenterMemberProfile = ({
   String? name,
   String? role,
+  List<String> roles,
   String? imageUrl,
 });
 
