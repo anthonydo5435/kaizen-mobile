@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -15,6 +16,10 @@ import '../../support/performance_report_fixtures.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  const timeZoneChannel = MethodChannel('flutter_timezone');
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  String? deviceTimeZone;
   late Future<http.Response> Function(http.Request) requestHandler;
   final client = MockClient((request) => requestHandler(request));
   tearDownAll(client.close);
@@ -23,7 +28,14 @@ void main() {
     await AppPreference.init();
     await AppPreference.setAuthToken('test-token');
     ApiCallExecutor.clearGetCache();
+    deviceTimeZone = 'America/Los_Angeles';
+    messenger.setMockMethodCallHandler(timeZoneChannel, (call) async {
+      expect(call.method, 'getLocalTimezone');
+      final timeZone = deviceTimeZone;
+      return timeZone == null ? null : {'identifier': timeZone};
+    });
   });
+  tearDown(() => messenger.setMockMethodCallHandler(timeZoneChannel, null));
 
   Future<List<CertifiedReportOption>> fetch(
     Future<http.Response> Function(http.Request) handler, {
@@ -73,12 +85,13 @@ void main() {
     },
   );
 
-  test('all pages retain the selected employee and date filters', () async {
+  test('all pages retain the employee, date filters and time zone', () async {
     final requests = <http.Request>[];
     final options = await fetch(
       (request) async {
         requests.add(request);
         final page = request.url.queryParameters['page'];
+        deviceTimeZone = 'Europe/Berlin';
         return http.Response(
           jsonEncode({
             'count': 2,
@@ -108,6 +121,7 @@ void main() {
         endsWith(ApiEndPoints.auditReportCertifiedReports('profile-job')),
       );
       expect(request.url.queryParameters['profile_uuid'], 'employee');
+      expect(request.headers['X-Timezone'], 'America/Los_Angeles');
       expect(request.url.queryParameters['from_date'], '2026-10-01');
       expect(request.url.queryParameters['to_date'], '2026-10-16');
       expect(request.url.queryParameters.containsKey('start'), isFalse);
@@ -183,6 +197,42 @@ void main() {
     expect(reopened.single.uuid, 'report-2');
     expect(nextOpen.single.uuid, 'report-3');
   });
+
+  test('a device time zone change uses a separate GET cache entry', () async {
+    final timeZones = <String?>[];
+    Future<http.Response> respond(http.Request request) async {
+      final timeZone = request.headers['X-Timezone'];
+      timeZones.add(timeZone);
+      return http.Response(
+        jsonEncode([
+          {'uuid': 'report', 'display_name': timeZone},
+        ]),
+        200,
+      );
+    }
+
+    final initial = await fetch(respond);
+    deviceTimeZone = 'Asia/Tokyo';
+    final moved = await fetch(respond);
+    final cached = await fetch(respond);
+
+    expect(timeZones, ['America/Los_Angeles', 'Asia/Tokyo']);
+    expect(initial.single.displayName, 'America/Los_Angeles');
+    expect(moved.single.displayName, 'Asia/Tokyo');
+    expect(cached.single.displayName, 'Asia/Tokyo');
+  });
+
+  test(
+    'history still loads when the device time zone is unavailable',
+    () async {
+      deviceTimeZone = null;
+      final options = await fetch((request) async {
+        expect(request.headers['X-Timezone'], isNull);
+        return http.Response('[]', 200);
+      });
+      expect(options, isEmpty);
+    },
+  );
 }
 
 const _reportedReport = {
