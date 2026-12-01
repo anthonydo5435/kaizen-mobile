@@ -8,6 +8,7 @@ class ApiHttpClient extends http.BaseClient {
   ApiHttpClient({http.Client? inner}) : _inner = inner ?? http.Client();
 
   static const String organizationHeader = 'organization-uuid';
+  static const String timeZoneHeader = 'X-Timezone';
   static final String _apiOrigin = Uri.parse(ApiEndPoints.baseUrl).origin;
   final http.Client _inner;
 
