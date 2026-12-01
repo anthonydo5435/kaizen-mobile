@@ -19,6 +19,34 @@ class AppPermissionUtils {
     return hasOwnerOverrideAccess(user) || _isTopOperatorOrIntegrator(user);
   }
 
+  static bool canManageLearningTrackSeats(User? user) =>
+      hasOwnerManagementAccess(user) ||
+      user?.normalizedRoles.contains('csuite') == true;
+
+  static bool canCreateLearningTracks(User? user) =>
+      canManageLearningTrackSeats(user) ||
+      user?.normalizedRoles.any(_scopedManagerRoles.contains) == true;
+
+  static bool canViewLearningTrackTeam(User? user) =>
+      canCreateLearningTracks(user) || canViewDocumentCenterTeam(user);
+
+  static bool canManageLearningTrackForSeat(
+    User? user, {
+    required String seatId,
+    required String departmentId,
+  }) =>
+      canManageLearningTrackSeats(user) ||
+      canManageTrainingForSeatProfile(
+        user: user,
+        currentOrganization: null,
+        seatProfileId: seatId,
+      ) ||
+      documentManagementDepartments(user).contains(departmentId);
+
+  static bool canExtendLearningTrackDeadline(User? user) =>
+      canManageLearningTrackSeats(user) ||
+      user?.normalizedRoles.contains('dept_lead') == true;
+
   static bool hasReadOnlyPersonalCheckIns(User? user) {
     return user?.isOwner != true && _isTopOperatorOrIntegrator(user);
   }
