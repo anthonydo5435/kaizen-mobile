@@ -3,6 +3,7 @@ import 'package:sparrowkaizen/core/preference/app_preference.dart';
 
 import '../../../../core/network/api_endpoints.dart';
 import '../../../../core/network/api_error.dart';
+import '../../../../core/network/api_http_client.dart';
 import '../../../../core/network/api_processor.dart';
 import '../../../../core/services/file_uploader.dart';
 import '../../domain/entities/compliance_certificate.dart';
@@ -28,11 +29,14 @@ class ComplianceRemoteDataSource {
     bool forceRefresh = false,
     bool requireSuccess = false,
     String? name,
+    bool loadAllTracks = false,
   }) async {
     final learningTracks = await _getComplianceOverviewLearningTracks(
       forceRefresh: forceRefresh,
-      requireSuccess: requireSuccess || (name?.trim().isNotEmpty ?? false),
+      requireSuccess:
+          requireSuccess || loadAllTracks || (name?.trim().isNotEmpty ?? false),
       name: name,
+      loadAllTracks: loadAllTracks,
     );
 
     return ComplianceOverviewModel(
@@ -45,23 +49,55 @@ class ComplianceRemoteDataSource {
     bool forceRefresh = false,
     bool requireSuccess = false,
     String? name,
+    required bool loadAllTracks,
   }) async {
     final searchName = name?.trim();
     try {
-      return await _apiCallExecutor.processApi<List<LearningTrackModuleDetail>>(
-        apiCallType: ApiCallType.get,
-        endpoint: ApiEndPoints.myLearningTracks,
-        parameters: searchName != null && searchName.isNotEmpty
-            ? {'page': 1, 'name': searchName, 'page_size': 10}
-            : null,
-        authToken: AppPreference.getAuthToken(),
-        invalidateCacheBeforeRequest: forceRefresh,
-        decoder: (json) {
-          return _extractTrackList(json)
-              .map((item) => LearningTrackModuleDetail.fromJson(item))
-              .toList(growable: false);
-        },
-      );
+      final tracks = <LearningTrackModuleDetail>[];
+      var page = 1;
+      final isSearch = searchName != null && searchName.isNotEmpty;
+      final session = AppPreference.sessionVersion;
+      final organization = ApiHttpClient.organizationUuid;
+      while (true) {
+        final result = await _apiCallExecutor.processApi(
+          apiCallType: ApiCallType.get,
+          endpoint: ApiEndPoints.myLearningTracks,
+          parameters: isSearch || page > 1
+              ? {
+                  'page': page,
+                  if (isSearch) 'name': searchName,
+                  'page_size': 10,
+                }
+              : null,
+          authToken: AppPreference.getAuthToken(),
+          invalidateCacheBeforeRequest: forceRefresh,
+          decoder: (json) {
+            final next = _readResultMap(json)?['next']?.toString();
+            final nextPage = int.tryParse(
+              (next == null
+                      ? null
+                      : Uri.tryParse(next)?.queryParameters['page']) ??
+                  '',
+            );
+            return (
+              tracks: _extractTrackList(
+                json,
+              ).map(LearningTrackModuleDetail.fromJson),
+              nextPage: nextPage,
+            );
+          },
+        );
+        tracks.addAll(result.tracks);
+        final next = result.nextPage;
+        if (!loadAllTracks ||
+            next == null ||
+            next <= page ||
+            session != AppPreference.sessionVersion ||
+            organization != ApiHttpClient.organizationUuid) {
+          return tracks;
+        }
+        page = next;
+      }
     } catch (error) {
       if (requireSuccess) {
         rethrow;
@@ -146,7 +182,9 @@ class ComplianceRemoteDataSource {
       endpoint: ApiEndPoints.uploadComplianceDocument(complianceDocumentId),
       authToken: AppPreference.getAuthToken(),
       parameters: {
-        'name': documentName == null || documentName.isEmpty ? fileName : documentName,
+        'name': documentName == null || documentName.isEmpty
+            ? fileName
+            : documentName,
         'description': description.trim(),
         'doc_url': documentUrl,
         if (trimmedExpiryDate != null && trimmedExpiryDate.isNotEmpty)
