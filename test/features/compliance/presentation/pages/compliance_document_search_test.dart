@@ -14,9 +14,8 @@ import 'package:sparrowkaizen/core/preference/app_preference.dart';
 import 'package:sparrowkaizen/core/widgets/fast_circular_progress.dart';
 import 'package:sparrowkaizen/features/compliance/data/datasources/compliance_remote_data_source.dart';
 import 'package:sparrowkaizen/features/compliance/data/repositories/compliance_repository_impl.dart';
-import 'package:sparrowkaizen/features/compliance/domain/entities/compliance_tab_type.dart';
 import 'package:sparrowkaizen/features/compliance/domain/usecases/get_compliance_documents_usecase.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/pages/compliance_screen.dart';
+import 'package:sparrowkaizen/features/compliance/presentation/pages/document/compliance_document_tab_screen.dart';
 import 'package:sparrowkaizen/features/compliance/presentation/providers/compliance_document_controller.dart';
 import 'package:sparrowkaizen/features/compliance/presentation/widgets/document_card.dart';
 import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
@@ -341,10 +340,14 @@ Future<void> _pumpScreen(WidgetTester tester) async {
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
   await tester.pumpWidget(
-    ChangeNotifierProvider<AppManager>.value(
-      value: AppManager.instance,
+    ChangeNotifierProvider(
+      create: (_) => ComplianceDocumentController(
+        GetComplianceDocumentsUseCase(
+          ComplianceRepositoryImpl(ComplianceRemoteDataSource()),
+        ),
+      ),
       child: const MaterialApp(
-        home: ComplianceScreen(module: ComplianceTabType.document),
+        home: Scaffold(body: ComplianceDocumentTabScreen()),
       ),
     ),
   );
