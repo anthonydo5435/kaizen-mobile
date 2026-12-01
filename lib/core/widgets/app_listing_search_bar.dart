@@ -17,6 +17,7 @@ class AppListingSearchBar extends StatelessWidget {
     this.showClearButton = true,
     this.isSearchLoading = false,
     this.trailing,
+    this.focusedBorderColor,
   });
 
   final TextEditingController controller;
@@ -28,80 +29,26 @@ class AppListingSearchBar extends StatelessWidget {
   final bool showClearButton;
   final bool isSearchLoading;
   final Widget? trailing;
+  final Color? focusedBorderColor;
 
   @override
   Widget build(BuildContext context) {
-    final height = (MediaQuery.textScalerOf(context).scale(14) * 1.2 + 18).clamp(
-      40.0,
-      double.infinity,
-    );
-
     return Row(
       children: [
         Expanded(
-          child: Container(
-            height: height,
-            padding: const EdgeInsets.only(left: 12, right: 4),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.fieldBorder.withValues(alpha: 0.2)),
-            ),
-            child: Row(
-              children: [
-                const Icon(Icons.search_rounded, color: AppColors.grey1, size: 20),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: TextField(
-                    controller: controller,
-                    onChanged: onChanged,
-                    textInputAction: TextInputAction.search,
-                    textAlignVertical: TextAlignVertical.center,
-                    cursorColor: AppColors.textPrimary,
-                    cursorHeight: 15,
-                    style: const TextStyle(color: AppColors.textPrimary, fontSize: 14, height: 1.2),
-                    decoration: InputDecoration(
-                      hintText: hintText,
-                      hintMaxLines: 1,
-                      hintStyle: const TextStyle(color: AppColors.grey1),
-                      border: InputBorder.none,
-                      isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(vertical: 8),
+          child: focusedBorderColor == null
+              ? _buildField(context)
+              : Focus(
+                  canRequestFocus: false,
+                  child: Builder(
+                    builder: (context) => _buildField(
+                      context,
+                      focusColor: Focus.of(context).hasFocus
+                          ? focusedBorderColor
+                          : null,
                     ),
                   ),
                 ),
-                if (showClearButton)
-                  ValueListenableBuilder<TextEditingValue>(
-                    valueListenable: controller,
-                    builder: (context, value, _) {
-                      if (value.text.trim().isEmpty) {
-                        return const SizedBox.shrink();
-                      }
-                      if (isSearchLoading) {
-                        return SizedBox(
-                          width: 32,
-                          height: 38,
-                          child: Center(
-                            child: FastCircularProgressIndicator(width: 18, height: 18),
-                          ),
-                        );
-                      }
-                      return IconButton(
-                        tooltip: AppStrings.clearSearch,
-                        onPressed: _clearSearch,
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints.tightFor(width: 32, height: 38),
-                        icon: const Icon(
-                          Icons.close_rounded,
-                          color: AppColors.textSecondary,
-                          size: 18,
-                        ),
-                      );
-                    },
-                  ),
-                if (trailing != null) trailing!,
-              ],
-            ),
-          ),
         ),
         if (onFilterTap != null) ...[
           const SizedBox(width: 8),
@@ -116,13 +63,98 @@ class AppListingSearchBar extends StatelessWidget {
                 child: const SizedBox(
                   width: 40,
                   height: 40,
-                  child: Icon(Icons.tune_rounded, color: AppColors.textPrimary, size: 23),
+                  child: Icon(
+                    Icons.tune_rounded,
+                    color: AppColors.textPrimary,
+                    size: 23,
+                  ),
                 ),
               ),
             ),
           ),
         ],
       ],
+    );
+  }
+
+  Widget _buildField(BuildContext context, {Color? focusColor}) {
+    final height = (MediaQuery.textScalerOf(context).scale(14) * 1.2 + 18)
+        .clamp(40.0, double.infinity);
+
+    return Container(
+      height: height,
+      padding: const EdgeInsets.only(left: 12, right: 4),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: focusColor ?? AppColors.fieldBorder.withValues(alpha: 0.2),
+        ),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.search_rounded, color: AppColors.grey1, size: 20),
+          const SizedBox(width: 8),
+          Expanded(
+            child: TextField(
+              controller: controller,
+              onChanged: onChanged,
+              textInputAction: TextInputAction.search,
+              textAlignVertical: TextAlignVertical.center,
+              cursorColor: AppColors.textPrimary,
+              cursorHeight: 15,
+              style: const TextStyle(
+                color: AppColors.textPrimary,
+                fontSize: 14,
+                height: 1.2,
+              ),
+              decoration: InputDecoration(
+                hintText: hintText,
+                hintMaxLines: 1,
+                hintStyle: const TextStyle(color: AppColors.grey1),
+                border: InputBorder.none,
+                isDense: true,
+                contentPadding: const EdgeInsets.symmetric(vertical: 8),
+              ),
+            ),
+          ),
+          if (showClearButton)
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: controller,
+              builder: (context, value, _) {
+                if (value.text.trim().isEmpty) {
+                  return const SizedBox.shrink();
+                }
+                if (isSearchLoading) {
+                  return SizedBox(
+                    width: 32,
+                    height: 38,
+                    child: Center(
+                      child: FastCircularProgressIndicator(
+                        width: 18,
+                        height: 18,
+                      ),
+                    ),
+                  );
+                }
+                return IconButton(
+                  tooltip: AppStrings.clearSearch,
+                  onPressed: _clearSearch,
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints.tightFor(
+                    width: 32,
+                    height: 38,
+                  ),
+                  icon: const Icon(
+                    Icons.close_rounded,
+                    color: AppColors.textSecondary,
+                    size: 18,
+                  ),
+                );
+              },
+            ),
+          if (trailing != null) trailing!,
+        ],
+      ),
     );
   }
 
