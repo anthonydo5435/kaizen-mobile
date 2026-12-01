@@ -9,7 +9,11 @@ import '../../../../../core/widgets/app_button.dart';
 import '../../../../../core/widgets/app_text_view.dart';
 
 class ComplianceDocumentFullScreenImage extends StatelessWidget {
-  const ComplianceDocumentFullScreenImage({super.key, required this.title, required this.image});
+  const ComplianceDocumentFullScreenImage({
+    super.key,
+    required this.title,
+    required this.image,
+  });
 
   final String title;
   final File image;
@@ -35,13 +39,17 @@ class ComplianceDocumentFullScreenImage extends StatelessWidget {
                       height: 24,
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 4),
-                    child: AppTextView.title1(
-                      title,
-                      color: AppColors.secondaryColor,
-                      fontWeight: FontWeight.w500,
-                      fontSize: 24,
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 4),
+                      child: AppTextView.title1(
+                        title,
+                        color: AppColors.secondaryColor,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 24,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
                 ],
@@ -52,11 +60,19 @@ class ComplianceDocumentFullScreenImage extends StatelessWidget {
                 padding: EdgeInsets.only(left: 8, right: 8),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: Image.file(image, width: double.infinity, height: 250, fit: BoxFit.cover),
+                  child: Image.file(
+                    image,
+                    width: double.infinity,
+                    height: 250,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
               const SizedBox(height: 12),
-              Container(height: 1, color: AppColors.fieldBorder.withValues(alpha: 0.16)),
+              Container(
+                height: 1,
+                color: AppColors.fieldBorder.withValues(alpha: 0.16),
+              ),
               const SizedBox(height: 6),
 
               Padding(
