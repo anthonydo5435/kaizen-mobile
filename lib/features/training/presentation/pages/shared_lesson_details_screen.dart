@@ -57,17 +57,20 @@ class TrainingLessonViewerScreen extends StatelessWidget {
     required this.trainingRoute,
     this.trainingRepository,
     this.trainingLibraryRepository,
+    this.previewHeader,
   });
 
   final SeatDescriptionTrainingRoute trainingRoute;
   final TrainingLibraryRepository? trainingRepository;
   final TrainingLibraryRepository? trainingLibraryRepository;
+  final Widget? previewHeader;
 
   @override
   Widget build(BuildContext context) => _LessonViewerScope.training(
     trainingRoute: trainingRoute,
     trainingRepository: trainingRepository,
     trainingLibraryRepository: trainingLibraryRepository,
+    previewHeader: previewHeader,
   );
 }
 
@@ -76,6 +79,7 @@ class _LessonViewerScope extends StatelessWidget {
     required this.trainingRoute,
     required this.trainingRepository,
     required this.trainingLibraryRepository,
+    this.previewHeader,
   }) : sharedContentId = null,
        sharedLessonId = null,
        sharedLmsRepository = null;
@@ -86,7 +90,8 @@ class _LessonViewerScope extends StatelessWidget {
     required this.sharedLmsRepository,
   }) : trainingRoute = null,
        trainingRepository = null,
-       trainingLibraryRepository = null;
+       trainingLibraryRepository = null,
+       previewHeader = null;
 
   final SeatDescriptionTrainingRoute? trainingRoute;
   final String? sharedContentId;
@@ -94,6 +99,7 @@ class _LessonViewerScope extends StatelessWidget {
   final SharedLmsRepository? sharedLmsRepository;
   final TrainingLibraryRepository? trainingRepository;
   final TrainingLibraryRepository? trainingLibraryRepository;
+  final Widget? previewHeader;
 
   @override
   Widget build(BuildContext context) {
@@ -107,7 +113,7 @@ class _LessonViewerScope extends StatelessWidget {
                 createTrainingLibraryRemoteDataSource(),
               ),
         ),
-        if (trainingRoute != null)
+        if (trainingRoute != null && previewHeader == null)
           ChangeNotifierProvider<TrainingShareController>(
             lazy: false,
             create: (context) => TrainingShareController(
@@ -152,6 +158,12 @@ class _LessonViewerScope extends StatelessWidget {
               final route = trainingRoute;
               if (route == null) {
                 unawaited(controller.initializeSharedLesson(''));
+              } else if (previewHeader != null) {
+                unawaited(
+                  controller.initializeStandaloneLesson(
+                    route.initialModuleId ?? '',
+                  ),
+                );
               } else {
                 unawaited(
                   controller.initialize(
@@ -169,6 +181,7 @@ class _LessonViewerScope extends StatelessWidget {
       child: _LessonViewerView(
         trainingRoute: trainingRoute,
         isSharedLesson: sharedLessonId != null,
+        previewHeader: previewHeader,
       ),
     );
   }
@@ -178,10 +191,12 @@ class _LessonViewerView extends StatefulWidget {
   const _LessonViewerView({
     required this.trainingRoute,
     required this.isSharedLesson,
+    this.previewHeader,
   });
 
   final SeatDescriptionTrainingRoute? trainingRoute;
   final bool isSharedLesson;
+  final Widget? previewHeader;
 
   @override
   State<_LessonViewerView> createState() => _LessonViewerViewState();
@@ -271,7 +286,7 @@ class _LessonViewerViewState extends State<_LessonViewerView> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 2, 8, 0),
-                child: _buildHeader(context),
+                child: widget.previewHeader ?? _buildHeader(context),
               ),
               const SizedBox(height: 18),
               Expanded(child: _buildBody(controller)),
