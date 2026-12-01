@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../../core/network/api_endpoints.dart';
@@ -10,8 +11,8 @@ import '../../../../core/network/api_http_client.dart';
 import '../../../../core/network/api_processor.dart';
 import '../../../../core/preference/app_preference.dart';
 import '../../../../core/utils/custom_functions.dart';
-import '../../domain/entities/audit_profile.dart';
 import '../../domain/entities/audit_job_option.dart';
+import '../../domain/entities/audit_profile.dart';
 import '../../domain/entities/performance_report.dart';
 import '../../domain/entities/seat_description_final_audit_report.dart';
 import '../models/audit_description_audit_model.dart';
@@ -32,10 +33,6 @@ import '../models/subordinate_profile_job_model.dart';
 class AuditRemoteDataSource {
   AuditRemoteDataSource({ApiCallExecutor? apiCallExecutor})
     : _apiCallExecutor = apiCallExecutor ?? const ApiCallExecutor();
-
-  static const Map<String, String> _karachiTimezoneHeader = <String, String>{
-    'X-Timezone': 'Asia/Karachi',
-  };
 
   final ApiCallExecutor _apiCallExecutor;
 
@@ -114,11 +111,7 @@ class AuditRemoteDataSource {
           throw const ApiError.invalidResponse();
         }
 
-        return AuditMainListModel.fromApiJson(
-          json: json,
-          year: year,
-          quarter: quarter,
-        );
+        return AuditMainListModel.fromApiJson(json: json, year: year, quarter: quarter);
       },
     );
   }
@@ -146,11 +139,7 @@ class AuditRemoteDataSource {
           throw const ApiError.invalidResponse();
         }
 
-        return AuditMainListModel.fromApiJson(
-          json: json,
-          year: year ?? 0,
-          quarter: quarter ?? 0,
-        );
+        return AuditMainListModel.fromApiJson(json: json, year: year ?? 0, quarter: quarter ?? 0);
       },
     );
   }
@@ -180,11 +169,7 @@ class AuditRemoteDataSource {
           throw const ApiError.invalidResponse();
         }
 
-        return AuditMainListModel.fromApiJson(
-          json: json,
-          year: year ?? 0,
-          quarter: quarter ?? 0,
-        );
+        return AuditMainListModel.fromApiJson(json: json, year: year ?? 0, quarter: quarter ?? 0);
       },
     );
   }
@@ -233,8 +218,7 @@ class AuditRemoteDataSource {
 
   Future<List<String>> getSubordinateJobTitles() {
     return getSubordinateJobOptions().then(
-      (options) =>
-          options.map((option) => option.title).toList(growable: false),
+      (options) => options.map((option) => option.title).toList(growable: false),
     );
   }
 
@@ -266,9 +250,7 @@ class AuditRemoteDataSource {
                       '';
                   return AuditJobOption(uuid: uuid, title: title);
                 })
-                .where(
-                  (option) => option.uuid.isNotEmpty && option.title.isNotEmpty,
-                )
+                .where((option) => option.uuid.isNotEmpty && option.title.isNotEmpty)
                 .toList(growable: false)
               ..sort((left, right) => left.title.compareTo(right.title));
 
@@ -305,10 +287,7 @@ class AuditRemoteDataSource {
           throw const ApiError.invalidResponse();
         }
 
-        return PerformanceReportModel.fromApiJson(
-          json,
-          fallbackProfile: profile,
-        );
+        return PerformanceReportModel.fromApiJson(json, fallbackProfile: profile);
       },
     );
   }
@@ -335,8 +314,7 @@ class AuditRemoteDataSource {
 
     return _apiCallExecutor.processApi<Map<String, String>>(
       apiCallType: ApiCallType.post,
-      endpoint:
-          '${ApiEndPoints.auditReportRemarks(profile.profileJob)}$profileQuery',
+      endpoint: '${ApiEndPoints.auditReportRemarks(profile.profileJob)}$profileQuery',
       authToken: AppPreference.getAuthToken(),
       parameters: parameters,
       decoder: (json) {
@@ -349,9 +327,7 @@ class AuditRemoteDataSource {
           throw const ApiError.invalidResponse();
         }
 
-        return descriptions.map(
-          (key, value) => MapEntry(key.toString(), value?.toString() ?? ''),
-        );
+        return descriptions.map((key, value) => MapEntry(key.toString(), value?.toString() ?? ''));
       },
     );
   }
@@ -374,6 +350,7 @@ class AuditRemoteDataSource {
       if (quarter != null) parameters['quarter'] = quarter;
     }
 
+    final headers = await _certifiedReportHeaders();
     final options = <CertifiedReportOption>[];
     var requestedPage = 1;
     while (true) {
@@ -382,7 +359,7 @@ class AuditRemoteDataSource {
         endpoint: ApiEndPoints.auditReportCertifiedReports(profile.profileJob),
         authToken: AppPreference.getAuthToken(),
         invalidateCacheBeforeRequest: forceRefresh,
-        headers: _karachiTimezoneHeader,
+        headers: headers,
         parameters: {...parameters, 'page': requestedPage},
         decoder: CertifiedReportsPageModel.fromApiJson,
       );
@@ -392,10 +369,22 @@ class AuditRemoteDataSource {
 
       // Keep the endpoint and profile/date filters; use only the next page number.
       final nextPage =
-          int.tryParse(Uri.tryParse(next)?.queryParameters['page'] ?? next) ??
-          page.current + 1;
+          int.tryParse(Uri.tryParse(next)?.queryParameters['page'] ?? next) ?? page.current + 1;
       if (nextPage <= requestedPage) throw const ApiError.invalidResponse();
       requestedPage = nextPage;
+    }
+  }
+
+  Future<Map<String, String>?> _certifiedReportHeaders() async {
+    try {
+      final timeZone = await FlutterTimezone.getLocalTimezone();
+      final identifier = timeZone.identifier.trim();
+      return identifier.isEmpty
+          ? null
+          : {ApiHttpClient.timeZoneHeader: identifier};
+    } catch (_) {
+      // Let the API use its default if the platform cannot supply a time zone.
+      return null;
     }
   }
 
@@ -405,9 +394,7 @@ class AuditRemoteDataSource {
   }) {
     return _apiCallExecutor.processApi<CertifiedReportDetail>(
       apiCallType: ApiCallType.get,
-      endpoint: ApiEndPoints.auditReportCertifiedReportDetail(
-        certifiedReportUuid,
-      ),
+      endpoint: ApiEndPoints.auditReportCertifiedReportDetail(certifiedReportUuid),
       authToken: AppPreference.getAuthToken(),
       decoder: (json) {
         if (json is! Map<String, dynamic>) {
@@ -438,14 +425,10 @@ class AuditRemoteDataSource {
             isCertified: json['is_certified'] == true,
             certifiedAt: json['certified_at']?.toString().trim(),
             employeeSignatureName: baseReport.profile.name,
-            selectedProfileSignatureUuid:
-                baseReport.selectedProfileSignatureUuid,
+            selectedProfileSignatureUuid: baseReport.selectedProfileSignatureUuid,
             selectedProfileSignatureUrl: baseReport.selectedProfileSignatureUrl,
-            facilitatorSignatureUrl: json['facilitator_signature']
-                ?.toString()
-                .trim(),
-            facilitatorName:
-                json['facilatator_name']?.toString().trim().isNotEmpty == true
+            facilitatorSignatureUrl: json['facilitator_signature']?.toString().trim(),
+            facilitatorName: json['facilatator_name']?.toString().trim().isNotEmpty == true
                 ? json['facilatator_name']?.toString().trim()
                 : json['facilitator_name']?.toString().trim(),
             reportSnapshot: baseReport.reportSnapshot,
@@ -465,21 +448,16 @@ class AuditRemoteDataSource {
             coreValues: baseReport.coreValues,
             remarkVersion: baseReport.remarkVersion,
           ),
-          commitmentComment:
-              json['commitment_comment']?.toString().trim() ?? '',
+          commitmentComment: json['commitment_comment']?.toString().trim() ?? '',
         );
       },
     );
   }
 
-  Future<String> getCertifiedReportPdfUrl({
-    required String certifiedReportUuid,
-  }) {
+  Future<String> getCertifiedReportPdfUrl({required String certifiedReportUuid}) {
     return _apiCallExecutor.processApi<String>(
       apiCallType: ApiCallType.put,
-      endpoint: ApiEndPoints.auditReportCertifiedReportDownloadPdf(
-        certifiedReportUuid,
-      ),
+      endpoint: ApiEndPoints.auditReportCertifiedReportDownloadPdf(certifiedReportUuid),
       authToken: AppPreference.getAuthToken(),
       decoder: (json) {
         if (json is! Map<String, dynamic>) {
@@ -569,9 +547,7 @@ class AuditRemoteDataSource {
     final parameters = <String, dynamic>{
       if (!hasCustomRange) 'year': year,
       if (!hasCustomRange) 'quarter': quarter,
-      'start': CustomFunctions.apiDateString(
-        date: startDate ?? dateRange.start,
-      ),
+      'start': CustomFunctions.apiDateString(date: startDate ?? dateRange.start),
       'end': CustomFunctions.apiDateString(date: endDate ?? dateRange.end),
     };
     _appendQuarterlyAuditProfile(parameters, profileUuid);
@@ -648,33 +624,30 @@ class AuditRemoteDataSource {
     );
   }
 
-  Future<List<SingleAuditReportCategoryDetailsModel>>
-  getAuditReportCategoryDetails({
+  Future<List<SingleAuditReportCategoryDetailsModel>> getAuditReportCategoryDetails({
     required String categoryId,
     required int quarter,
     required int year,
   }) {
-    return _apiCallExecutor
-        .processApi<List<SingleAuditReportCategoryDetailsModel>>(
-          apiCallType: ApiCallType.get,
-          endpoint: ApiEndPoints.auditReportJobCategory(categoryId),
-          authToken: AppPreference.getAuthToken(),
-          parameters: {'quarter': quarter, 'year': year},
-          decoder: (json) {
-            if (json is! List) {
-              throw const ApiError.invalidResponse();
-            }
+    return _apiCallExecutor.processApi<List<SingleAuditReportCategoryDetailsModel>>(
+      apiCallType: ApiCallType.get,
+      endpoint: ApiEndPoints.auditReportJobCategory(categoryId),
+      authToken: AppPreference.getAuthToken(),
+      parameters: {'quarter': quarter, 'year': year},
+      decoder: (json) {
+        if (json is! List) {
+          throw const ApiError.invalidResponse();
+        }
 
-            return json
-                .whereType<Map<String, dynamic>>()
-                .map(SingleAuditReportCategoryDetailsModel.fromApiJson)
-                .toList(growable: false);
-          },
-        );
+        return json
+            .whereType<Map<String, dynamic>>()
+            .map(SingleAuditReportCategoryDetailsModel.fromApiJson)
+            .toList(growable: false);
+      },
+    );
   }
 
-  Future<SeatDescriptionFinalAuditReportModel>
-  getSeatDescriptionFinalAuditReport({
+  Future<SeatDescriptionFinalAuditReportModel> getSeatDescriptionFinalAuditReport({
     required String flowFirstId,
     String? profileUuid,
     required String descriptionId,
@@ -709,8 +682,7 @@ class AuditRemoteDataSource {
     );
   }
 
-  Future<SeatDescriptionAuditReportCommentsModel>
-  getSeatDescriptionAuditReportComments({
+  Future<SeatDescriptionAuditReportCommentsModel> getSeatDescriptionAuditReportComments({
     required String flowFirstId,
     String? profileUuid,
     required String descriptionId,
@@ -739,8 +711,7 @@ class AuditRemoteDataSource {
     );
   }
 
-  Future<List<SeatDescriptionFinalAuditProfile>>
-  getSeatDescriptionAuditReportProfiles({
+  Future<List<SeatDescriptionFinalAuditProfile>> getSeatDescriptionAuditReportProfiles({
     required String flowFirstId,
     String? profileUuid,
     required String descriptionId,
@@ -876,9 +847,7 @@ class AuditRemoteDataSource {
     );
   }
 
-  Future<String> generateAuditDescriptionMediaUploadUrl({
-    required String fileName,
-  }) {
+  Future<String> generateAuditDescriptionMediaUploadUrl({required String fileName}) {
     return _apiCallExecutor.processApi<String>(
       apiCallType: ApiCallType.post,
       endpoint: ApiEndPoints.generatePreSignedUrl,
@@ -977,9 +946,7 @@ class AuditRemoteDataSource {
 
     final request = http.MultipartRequest('POST', uri)
       ..headers['Authorization'] = 'Bearer ${AppPreference.getAuthToken()}'
-      ..files.add(
-        http.MultipartFile.fromBytes('image', fileBytes, filename: fileName),
-      );
+      ..files.add(http.MultipartFile.fromBytes('image', fileBytes, filename: fileName));
 
     final client = ApiHttpClient();
     late final http.Response response;
@@ -1007,9 +974,7 @@ class AuditRemoteDataSource {
     return signatureImageId;
   }
 
-  Future<DescriptionCommentsResponseModel> getDescriptionComments({
-    required String auditMediaId,
-  }) {
+  Future<DescriptionCommentsResponseModel> getDescriptionComments({required String auditMediaId}) {
     return _apiCallExecutor.processApi<DescriptionCommentsResponseModel>(
       apiCallType: ApiCallType.get,
       endpoint: ApiEndPoints.auditMedia(auditMediaId),
@@ -1087,26 +1052,16 @@ class AuditRemoteDataSource {
     return null;
   }
 
-  Map<String, dynamic> _buildTimeRangeParameters({
-    int? quarter,
-    int? year,
-    String? timeRange,
-  }) {
+  Map<String, dynamic> _buildTimeRangeParameters({int? quarter, int? year, String? timeRange}) {
     final resolvedTimeRange = timeRange?.trim();
     if (resolvedTimeRange != null && resolvedTimeRange.isNotEmpty) {
       return {'time_range': resolvedTimeRange};
     }
 
-    return {
-      if (quarter != null) 'quarter': quarter,
-      if (year != null) 'year': year,
-    };
+    return {if (quarter != null) 'quarter': quarter, if (year != null) 'year': year};
   }
 
-  void _appendValidProfileUuid(
-    Map<String, dynamic> parameters,
-    String? profileUuid,
-  ) {
+  void _appendValidProfileUuid(Map<String, dynamic> parameters, String? profileUuid) {
     final normalizedProfileUuid = _normalizedProfileUuid(profileUuid);
     if (normalizedProfileUuid == null) {
       return;
@@ -1115,10 +1070,7 @@ class AuditRemoteDataSource {
     parameters['profile_uuid'] = normalizedProfileUuid;
   }
 
-  void _appendQuarterlyAuditProfile(
-    Map<String, dynamic> parameters,
-    String? profileUuid,
-  ) {
+  void _appendQuarterlyAuditProfile(Map<String, dynamic> parameters, String? profileUuid) {
     final normalizedProfileUuid = _normalizedProfileUuid(profileUuid);
     if (normalizedProfileUuid == null) {
       return;
@@ -1129,9 +1081,7 @@ class AuditRemoteDataSource {
 
   String? _normalizedProfileUuid(String? profileUuid) {
     final trimmedValue = profileUuid?.trim();
-    if (trimmedValue == null ||
-        trimmedValue.isEmpty ||
-        trimmedValue.toLowerCase() == 'null') {
+    if (trimmedValue == null || trimmedValue.isEmpty || trimmedValue.toLowerCase() == 'null') {
       return null;
     }
 
