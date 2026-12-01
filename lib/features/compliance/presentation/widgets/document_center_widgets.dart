@@ -13,8 +13,14 @@ import '../../../../core/widgets/app_selection_sheet.dart';
 import '../../../../core/widgets/app_text_view.dart';
 import '../../../../core/widgets/fast_circular_progress.dart';
 import '../../domain/entities/compliance_document.dart';
+import '../../domain/entities/document_center.dart';
 import '../document_center_strings.dart';
 import '../providers/document_center_controller.dart';
+
+const documentCenterFocusedInputBorder = OutlineInputBorder(
+  borderRadius: BorderRadius.all(Radius.circular(12)),
+  borderSide: BorderSide(color: AppColors.secondaryColor, width: 2),
+);
 
 class DocumentCenterMemberAvatar extends StatelessWidget {
   const DocumentCenterMemberAvatar({
@@ -22,18 +28,20 @@ class DocumentCenterMemberAvatar extends StatelessWidget {
     required this.name,
     this.imageUrl,
     this.radius = 20,
+    this.fallbackBackgroundColor = AppColors.surfaceDark2,
   });
 
   final String name;
   final String? imageUrl;
   final double radius;
+  final Color fallbackBackgroundColor;
 
   @override
   Widget build(BuildContext context) {
     final url = CustomFunctions.resolveNetworkUrl(imageUrl);
     return CircleAvatar(
       radius: radius,
-      backgroundColor: AppColors.surfaceDark2,
+      backgroundColor: fallbackBackgroundColor,
       foregroundImage: url == null ? null : NetworkImage(url),
       onForegroundImageError: url == null ? null : (_, _) {},
       child: AppTextView.body2(
@@ -89,6 +97,7 @@ class DocumentCenterSearch<T> extends StatelessWidget {
   Widget build(BuildContext context) => AppListingSearchBar(
     controller: controller.searchController,
     hintText: hint,
+    focusedBorderColor: AppColors.secondaryColor,
     onChanged: controller.search,
     filterTooltip: filterTitle,
     onFilterTap: () async {
@@ -180,49 +189,98 @@ class DocumentCenterListing extends StatelessWidget {
   final Widget? header;
 
   @override
-  Widget build(BuildContext context) => RefreshIndicator(
-    onRefresh: controller.load,
-    color: AppColors.secondaryColor,
-    child: CustomScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      slivers: [
-        if (header case final content?)
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: content,
+  Widget build(BuildContext context) {
+    final hasLoaded = controller.data != null;
+    final isBusy = controller.isLoading || controller.isSaving;
+    final loadError = controller.error;
+
+    return Stack(
+      children: [
+        RefreshIndicator.noSpinner(
+          onRefresh: controller.load,
+          child: IgnorePointer(
+            ignoring: controller.isSaving,
+            child: CustomScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              slivers: [
+                if (header case final content?)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: content,
+                    ),
+                  ),
+                if (controller.writeError case final error?)
+                  SliverToBoxAdapter(child: DocumentCenterMessage(error)),
+                if (hasLoaded && loadError != null)
+                  SliverToBoxAdapter(
+                    child: DocumentCenterMessage(
+                      loadError,
+                      retry: controller.load,
+                    ),
+                  ),
+                if (!hasLoaded && isBusy)
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Center(child: FastCircularProgressIndicator()),
+                  )
+                else if (!hasLoaded && loadError != null)
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: DocumentCenterMessage(
+                      loadError,
+                      retry: controller.load,
+                    ),
+                  )
+                else if (itemCount == 0)
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: DocumentCenterMessage(emptyMessage),
+                  )
+                else
+                  SliverPadding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    sliver: SliverList.separated(
+                      itemCount: itemCount,
+                      itemBuilder: itemBuilder,
+                      separatorBuilder: (_, _) => const SizedBox(height: 10),
+                    ),
+                  ),
+              ],
             ),
           ),
-        if (controller.writeError case final error?)
-          SliverToBoxAdapter(child: DocumentCenterMessage(error)),
-        if (controller.isLoading || controller.isSaving)
-          const SliverFillRemaining(
-            hasScrollBody: false,
-            child: Center(child: FastCircularProgressIndicator()),
-          )
-        else if (controller.error case final error?)
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: DocumentCenterMessage(error, retry: controller.load),
-          )
-        else if (itemCount == 0)
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: DocumentCenterMessage(emptyMessage),
-          )
-        else
-          SliverPadding(
-            padding: const EdgeInsets.only(bottom: 16),
-            sliver: SliverList.separated(
-              itemCount: itemCount,
-              itemBuilder: itemBuilder,
-              separatorBuilder: (_, _) => const SizedBox(height: 10),
+        ),
+        if (hasLoaded && isBusy)
+          Positioned(
+            top: 12,
+            left: 0,
+            right: 0,
+            child: IgnorePointer(
+              child: Semantics(
+                label: MaterialLocalizations.of(
+                  context,
+                ).refreshIndicatorSemanticLabel,
+                liveRegion: true,
+                child: const Center(
+                  child: Material(
+                    shape: CircleBorder(),
+                    elevation: 2,
+                    color: AppColors.surfaceDark2,
+                    child: SizedBox.square(
+                      dimension: 40,
+                      child: FastCircularProgressIndicator(
+                        color: AppColors.secondaryColor,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
       ],
-    ),
-  );
+    );
+  }
 }
 
 class DocumentCenterMessage extends StatelessWidget {
@@ -255,30 +313,57 @@ class DocumentCenterMessage extends StatelessWidget {
 }
 
 class DocumentCenterStatusChip extends StatelessWidget {
-  const DocumentCenterStatusChip(this.status, {super.key});
+  const DocumentCenterStatusChip(
+    this.status, {
+    super.key,
+    this.outlined = false,
+    this.compact = false,
+    this.foregroundColor,
+    this.backgroundColor,
+  });
 
   final String? status;
+  final bool outlined;
+  final bool compact;
+  final Color? foregroundColor;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
-    final color = switch (CustomFunctions.normalizedStatus(status)) {
-      'compliant' || 'approved' => AppColors.green1,
-      'non compliant' || 'rejected' || 'expired' => AppColors.hexff7d7d,
-      'pending approval' ||
-      'pending submission' ||
-      'expiring soon' => AppColors.lightPurple1,
-      _ => AppColors.textSecondary,
-    };
+    final normalized = CustomFunctions.normalizedStatus(status);
+    final color =
+        foregroundColor ??
+        switch (normalized) {
+          'compliant' || 'approved' => AppColors.green1,
+          'non compliant' || 'rejected' || 'expired' => AppColors.hexff7d7d,
+          'expiring soon' => const Color(0xFFA85200),
+          'pending approval' when outlined => AppColors.hex6546cc,
+          'pending approval' || 'pending submission' => AppColors.lightPurple1,
+          _ => AppColors.textSecondary,
+        };
+    final background =
+        backgroundColor ??
+        switch (normalized) {
+          'expiring soon' => const Color(0xFFFFF4D3),
+          'pending approval' when outlined => AppColors.hexd9deff,
+          _ => color.withValues(alpha: 0.12),
+        };
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(10),
+        color: background,
+        borderRadius: BorderRadius.circular(outlined ? 20 : 10),
+        border: outlined || normalized == 'expiring soon'
+            ? Border.all(color: color)
+            : null,
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        padding: compact
+            ? const EdgeInsets.symmetric(horizontal: 6, vertical: 2)
+            : const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         child: AppTextView.body3(
           documentCenterStatusLabel(status),
           color: color,
+          fontSize: compact ? 11 : 12,
         ),
       ),
     );
@@ -309,7 +394,7 @@ String documentCenterDateLabel(
 ) {
   if (!document.hasExpiry) return DocumentCenterStrings.noExpiry;
   final labels = MaterialLocalizations.of(context);
-  final expiry = DateTime.tryParse(document.latestDocumentExpiryDate ?? '');
+  final expiry = document.resolvedExpiryDate;
   if (expiry != null) {
     return DocumentCenterStrings.expiresOn(labels.formatShortDate(expiry));
   }
@@ -322,3 +407,12 @@ String documentCenterDateLabel(
   }
   return DocumentCenterStrings.noDate;
 }
+
+DateTime? documentCenterVersionExpiry(
+  ComplianceDocument assignment,
+  DocumentCenterVersion version,
+) =>
+    DateTime.tryParse(version.expiryDate ?? '') ??
+    (version.id == assignment.latestDocumentUuid
+        ? assignment.resolvedExpiryDate
+        : null);
