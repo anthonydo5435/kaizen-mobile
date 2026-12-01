@@ -19,6 +19,7 @@ class DrawerMainScreen extends StatelessWidget {
     required this.selectedMenu,
     required this.child,
     this.centerTitle = false,
+    this.titleMaxLines,
     this.appBarActions,
     this.navigationBarsVisible,
   });
@@ -29,6 +30,7 @@ class DrawerMainScreen extends StatelessWidget {
   final AppMenuType? selectedMenu;
   final Widget child;
   final bool centerTitle;
+  final int? titleMaxLines;
   final List<Widget>? appBarActions;
   final bool? navigationBarsVisible;
 
@@ -102,6 +104,8 @@ class DrawerMainScreen extends StatelessWidget {
         color: AppColors.secondaryColor,
         fontWeight: FontWeight.w500,
         fontSize: 24,
+        maxLines: titleMaxLines,
+        overflow: titleMaxLines == null ? null : TextOverflow.ellipsis,
       ),
       actions: appBarActions,
     );
