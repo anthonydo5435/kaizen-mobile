@@ -461,18 +461,15 @@ void main() {
       final description = find.byKey(
         const ValueKey('compliance-document-description'),
       );
-      expect(find.text('12/50'), findsOneWidget);
+      expect(find.text('12/150'), findsOneWidget);
       expect(find.text('0/300'), findsOneWidget);
 
+      final maxName = List.filled(150, 'n').join();
       await tester.ensureVisible(name);
-      await tester.enterText(name, List.filled(51, 'n').join());
+      await tester.enterText(name, '${maxName}n');
       await tester.pump();
-      expect(
-        tester.widget<TextField>(name).controller!.text,
-        List.filled(50, 'n').join(),
-      );
-      expect(find.text('50/50'), findsOneWidget);
-      await tester.enterText(name, 'Readable scan.png');
+      expect(tester.widget<TextField>(name).controller!.text, maxName);
+      expect(find.text('150/150'), findsOneWidget);
 
       await tester.ensureVisible(description);
       await tester.tap(description);
@@ -522,7 +519,7 @@ void main() {
       );
       await tester.runAsync(submit.onPressed! as Future<void> Function());
       await tester.pumpAndSettle();
-      expect(upload.name, 'Readable scan.png');
+      expect(upload.name, maxName);
       expect(upload.description, maxDescription);
       expect(find.byType(ComplianceDocumentUploadSheet), findsNothing);
       expect(tester.takeException(), isNull);
