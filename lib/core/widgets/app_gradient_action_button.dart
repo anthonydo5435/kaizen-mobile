@@ -8,7 +8,7 @@ class AppGradientActionButton extends StatelessWidget {
   const AppGradientActionButton({
     super.key,
     required this.label,
-    required this.icon,
+    this.icon,
     required this.onTap,
     this.iconOnly = false,
     this.isLoading = false,
@@ -26,10 +26,10 @@ class AppGradientActionButton extends StatelessWidget {
     ],
     this.borderColor,
     this.boxShadows,
-  });
+  }) : assert(!iconOnly || icon != null);
 
   final String label;
-  final IconData icon;
+  final IconData? icon;
   final VoidCallback? onTap;
   final bool iconOnly;
   final bool isLoading;
@@ -104,9 +104,10 @@ class AppGradientActionButton extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: <Widget>[
-                        Icon(icon, color: foregroundColor, size: iconSize),
+                        if (icon != null)
+                          Icon(icon, color: foregroundColor, size: iconSize),
                         if (!iconOnly) ...[
-                          SizedBox(width: iconSpacing),
+                          if (icon != null) SizedBox(width: iconSpacing),
                           Flexible(
                             child: AppTextView.body(
                               label,
