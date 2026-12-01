@@ -57,6 +57,7 @@ class ApiCallExecutor {
       endpoint: resolvedEndpoint,
       parameters: parameters,
       organizationUuid: organizationUuid,
+      timeZone: headers?[ApiHttpClient.timeZoneHeader],
     );
 
     if (apiCallType == ApiCallType.get &&
@@ -323,6 +324,7 @@ class ApiCallExecutor {
     required String endpoint,
     Map<String, dynamic>? parameters,
     required String organizationUuid,
+    String? timeZone,
   }) {
     if (apiCallType != ApiCallType.get) {
       return null;
@@ -335,7 +337,8 @@ class ApiCallExecutor {
         ? baseUri
         : buildUriWithQueryParameters(uri: baseUri, parameters: parameters);
 
-    return '$organizationUuid ::${resolvedUri.toString()}';
+    final key = '$organizationUuid ::$resolvedUri';
+    return timeZone == null ? key : '$key ::$timeZone';
   }
 
   http.Response? _readCachedGetResponse(String cacheKey) {
