@@ -12,6 +12,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sparrowkaizen/core/constants/app_colors.dart';
 import 'package:sparrowkaizen/core/constants/app_strings.dart';
 import 'package:sparrowkaizen/core/managers/app_manager.dart';
 import 'package:sparrowkaizen/core/managers/models/company_billing_details.dart';
@@ -19,6 +20,7 @@ import 'package:sparrowkaizen/core/network/api_endpoints.dart';
 import 'package:sparrowkaizen/core/network/api_processor.dart';
 import 'package:sparrowkaizen/core/preference/app_preference.dart';
 import 'package:sparrowkaizen/core/widgets/app_back_button.dart';
+import 'package:sparrowkaizen/core/widgets/app_gradient_action_button.dart';
 import 'package:sparrowkaizen/features/compliance/presentation/pages/training/compliance_full_screen_video_view.dart';
 import 'package:sparrowkaizen/features/compliance/presentation/pages/training/compliance_training_screen.dart';
 import 'package:sparrowkaizen/features/compliance/presentation/providers/compliance_training_controller.dart';
@@ -486,11 +488,25 @@ void main() {
     'LTC Document and Quiz stay portrait and preserve the quiz start flow',
     (tester) async {
       await mount(tester);
+      final modules = find.widgetWithText(
+        OutlinedButton,
+        AppStrings.trainingTrackModules,
+      );
+      final quiz = find.widgetWithText(
+        AppGradientActionButton,
+        AppStrings.trainingTakeQuiz,
+      );
+      final style = tester.widget<OutlinedButton>(modules).style!;
+      expect(style.backgroundColor?.resolve({}), Colors.transparent);
+      expect(style.foregroundColor?.resolve({}), AppColors.secondaryColor);
+      expect(style.side?.resolve({})?.color, AppColors.secondaryColor);
+      expect(tester.widget<AppGradientActionButton>(quiz).onTap, isNull);
+      expect(tester.getSize(modules), tester.getSize(quiz));
       await tester.tap(_tab(AppStrings.trainingDocumentTab));
       await tester.pumpAndSettle();
       expect(orientations.last, ['DeviceOrientation.portraitUp']);
       expect(find.text('LTC document'), findsOneWidget);
-      await tester.tap(_tab(AppStrings.trainingQuizTab));
+      await tester.tap(quiz);
       await tester.pumpAndSettle();
       expect(find.text(AppStrings.trainingWelcomeQuizTitle), findsOneWidget);
       expect(orientations.last, ['DeviceOrientation.portraitUp']);
