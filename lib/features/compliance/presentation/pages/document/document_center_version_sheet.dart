@@ -10,7 +10,9 @@ import '../../../domain/entities/compliance_document.dart';
 import '../../../domain/entities/document_center.dart';
 import '../../../domain/repositories/document_center_repository.dart';
 import '../../document_center_strings.dart';
+import '../../document_center_theme.dart';
 import '../../providers/document_center_controller.dart';
+import '../../widgets/document_center_widgets.dart';
 
 enum DocumentVersionAction { edit, approve, reject }
 
@@ -50,7 +52,7 @@ class _DocumentVersionEditor extends ChangeNotifier {
         text: action == DocumentVersionAction.edit ? version.name : '',
       ),
       description = TextEditingController(text: version.description),
-      _expiry = DateTime.tryParse(version.expiryDate ?? '');
+      _expiry = documentCenterVersionExpiry(assignment, version);
 
   final DocumentCenterRepository repository;
   final ComplianceDocument assignment;
@@ -81,6 +83,11 @@ class _DocumentVersionEditor extends ChangeNotifier {
     _error = switch (action) {
       DocumentVersionAction.edit when text.isEmpty =>
         DocumentCenterStrings.nameRequired,
+      DocumentVersionAction.edit
+          when text != version.name.trim() &&
+              text.characters.length >
+                  AppStrings.complianceDocumentNameMaxLength =>
+        AppStrings.complianceDocumentNameTooLong,
       DocumentVersionAction.reject when text.isEmpty =>
         DocumentCenterStrings.reasonRequired,
       _ when showsExpiry && _expiry == null =>
@@ -194,45 +201,59 @@ class _VersionFields extends StatelessWidget {
   final _DocumentVersionEditor editor;
 
   @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-    children: [
-      if (editor.action == DocumentVersionAction.edit) ...[
-        _textField(
-          AppStrings.complianceDocumentName,
-          editor.primary,
-          maxLength: 50,
-        ),
-        const SizedBox(height: 12),
-        _textField(
-          AppStrings.complianceDocumentDescription,
-          editor.description,
-          maxLines: 3,
-          maxLength: 300,
-        ),
+  Widget build(BuildContext context) {
+    final isEditing = editor.action == DocumentVersionAction.edit;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+      children: [
+        if (isEditing) ...[
+          _textField(
+            AppStrings.complianceDocumentName,
+            editor.primary,
+            maxLength: AppStrings.complianceDocumentNameMaxLength,
+          ),
+          const SizedBox(height: 12),
+          _textField(
+            AppStrings.complianceDocumentDescription,
+            editor.description,
+            maxLines: 3,
+            maxLength: 300,
+          ),
+        ],
+        if (editor.action == DocumentVersionAction.reject)
+          _textField(DocumentCenterStrings.reason, editor.primary, maxLines: 3),
+        if (editor.showsExpiry)
+          OutlinedButton.icon(
+            onPressed: editor.saving ? null : () => _pickExpiry(context),
+            style: isEditing
+                ? documentCenterButtonStyle(
+                    OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.lightPurple1,
+                      side: const BorderSide(color: AppColors.lightPurple1),
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(12)),
+                      ),
+                    ),
+                  )
+                : null,
+            icon: const Icon(
+              Icons.calendar_today_outlined,
+              size: 16,
+              color: AppColors.lightPurple1,
+            ),
+            label: Text(
+              editor.expiry == null
+                  ? DocumentCenterStrings.expiryDate
+                  : MaterialLocalizations.of(
+                      context,
+                    ).formatShortDate(editor.expiry!),
+            ),
+          ),
+        if (editor.error case final error?)
+          AppTextView.body3(error, color: AppColors.hexff7d7d),
       ],
-      if (editor.action == DocumentVersionAction.reject)
-        _textField(DocumentCenterStrings.reason, editor.primary, maxLines: 3),
-      if (editor.showsExpiry)
-        OutlinedButton.icon(
-          onPressed: editor.saving ? null : () => _pickExpiry(context),
-          icon: const Icon(
-            Icons.calendar_today_outlined,
-            size: 16,
-            color: AppColors.lightPurple1,
-          ),
-          label: Text(
-            editor.expiry == null
-                ? DocumentCenterStrings.expiryDate
-                : MaterialLocalizations.of(
-                    context,
-                  ).formatMediumDate(editor.expiry!),
-          ),
-        ),
-      if (editor.error case final error?)
-        AppTextView.body3(error, color: AppColors.hexff7d7d),
-    ],
-  );
+    );
+  }
 
   Widget _textField(
     String label,
@@ -246,13 +267,16 @@ class _VersionFields extends StatelessWidget {
     minLines: maxLines,
     maxLines: maxLines,
     maxLength: maxLength,
+    textAlignVertical: maxLines > 1 ? TextAlignVertical.top : null,
     style: const TextStyle(color: AppColors.textPrimary),
     decoration: InputDecoration(
       labelText: label,
       labelStyle: const TextStyle(color: AppColors.textSecondary),
+      alignLabelWithHint: maxLines > 1,
       border: const OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(12)),
       ),
+      focusedBorder: documentCenterFocusedInputBorder,
     ),
   );
 
@@ -261,8 +285,8 @@ class _VersionFields extends StatelessWidget {
     final first = DateTime(1900);
     final last = DateTime(now.year + 100, 12, 31);
     final initial = editor.expiry ?? now;
-    final picked = await showDatePicker(
-      context: context,
+    final picked = await showDocumentCenterExpiryPicker(
+      context,
       initialDate: initial.isBefore(first)
           ? first
           : initial.isAfter(last)
