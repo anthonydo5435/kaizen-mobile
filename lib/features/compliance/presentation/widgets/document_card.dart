@@ -10,9 +10,11 @@ import '../../domain/entities/compliance_document.dart';
 import '../../domain/usecases/upload_compliance_document_usecase.dart';
 import '../../domain/usecases/pick_compliance_document_file_usecase.dart';
 import '../document_center_strings.dart';
+import '../document_center_theme.dart';
 import '../pages/document/compliance_document_upload_sheet.dart';
 import '../pages/document/full_screen_doc.dart';
 import '../providers/compliance_document_controller.dart';
+import 'document_center_widgets.dart';
 
 class DocumentCard extends StatelessWidget {
   const DocumentCard({
@@ -131,7 +133,11 @@ class DocumentCard extends StatelessWidget {
               spacing: 8,
               runSpacing: 6,
               children: [
-                if (document.hasExpiry)
+                if (normalizedStatus == 'expiring soon')
+                  DocumentCenterStatusChip(
+                    document.rawStatus ?? document.status,
+                  )
+                else if (document.hasExpiry)
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 12,
@@ -338,7 +344,8 @@ class DocumentCard extends StatelessWidget {
     required String imageUrl,
   }) {
     return Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      documentCenterRoute<void>(
+        context,
         builder: (_) => ViewFullScreenDoc(title: title, imageUrl: imageUrl),
       ),
     );
