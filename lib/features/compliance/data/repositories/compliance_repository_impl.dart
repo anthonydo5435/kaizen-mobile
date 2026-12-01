@@ -17,8 +17,16 @@ class ComplianceRepositoryImpl implements ComplianceRepository {
   final ComplianceRemoteDataSource _remoteDataSource;
 
   @override
-  Future<ComplianceOverview> getComplianceOverview({bool forceRefresh = false, String? name}) {
-    return _remoteDataSource.getComplianceOverview(forceRefresh: forceRefresh, name: name);
+  Future<ComplianceOverview> getComplianceOverview({
+    bool forceRefresh = false,
+    String? name,
+    bool loadAllTracks = false,
+  }) {
+    return _remoteDataSource.getComplianceOverview(
+      forceRefresh: forceRefresh,
+      name: name,
+      loadAllTracks: loadAllTracks,
+    );
   }
 
   @override
@@ -26,14 +34,19 @@ class ComplianceRepositoryImpl implements ComplianceRepository {
     bool forceRefresh = false,
     String? name,
   }) {
-    return _remoteDataSource.getComplianceDocuments(forceRefresh: forceRefresh, name: name);
+    return _remoteDataSource.getComplianceDocuments(
+      forceRefresh: forceRefresh,
+      name: name,
+    );
   }
 
   @override
   Future<List<LearningTrackModuleDetail>> getComplianceTracks({
     required String trackAssignmentUuid,
   }) {
-    return _remoteDataSource.getComplianceTracks(trackAssignmentUuid: trackAssignmentUuid);
+    return _remoteDataSource.getComplianceTracks(
+      trackAssignmentUuid: trackAssignmentUuid,
+    );
   }
 
   @override
@@ -48,8 +61,12 @@ class ComplianceRepositoryImpl implements ComplianceRepository {
   }
 
   @override
-  Future<ComplianceCertificate> getCertificate({required String trackAssignmentUuid}) {
-    return _remoteDataSource.getCertificate(trackAssignmentUuid: trackAssignmentUuid);
+  Future<ComplianceCertificate> getCertificate({
+    required String trackAssignmentUuid,
+  }) {
+    return _remoteDataSource.getCertificate(
+      trackAssignmentUuid: trackAssignmentUuid,
+    );
   }
 
   @override
@@ -119,7 +136,9 @@ class ComplianceRepositoryImpl implements ComplianceRepository {
   Future<CompliancePresignedUpload> generateComplianceDocumentUploadUrl({
     required String fileName,
   }) {
-    return _remoteDataSource.generateComplianceDocumentUploadUrl(fileName: fileName);
+    return _remoteDataSource.generateComplianceDocumentUploadUrl(
+      fileName: fileName,
+    );
   }
 
   @override
