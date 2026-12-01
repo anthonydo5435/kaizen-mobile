@@ -10,9 +10,13 @@ import '../../domain/usecases/pick_compliance_document_file_usecase.dart';
 import '../document_center_strings.dart';
 
 class ComplianceDocumentMediaController extends ChangeNotifier {
-  ComplianceDocumentMediaController(this._pickFileUseCase);
+  ComplianceDocumentMediaController(
+    this._pickFileUseCase, {
+    this.enforceFileRequirements = false,
+  });
 
   final PickComplianceDocumentFileUseCase _pickFileUseCase;
+  final bool enforceFileRequirements;
   File? _selectedFile;
   String? _selectedFileName;
   int? _selectedFileSize;
@@ -42,7 +46,8 @@ class ComplianceDocumentMediaController extends ChangeNotifier {
       final name = pickedFile.displayName;
       var isImage = source != ComplianceDocumentFileSource.pdf;
       int? fileSize;
-      if (source == ComplianceDocumentFileSource.files) {
+      if (enforceFileRequirements ||
+          source == ComplianceDocumentFileSource.files) {
         final contentType = lookupMimeType(name);
         if (contentType != 'image/jpeg' &&
             contentType != 'image/png' &&
