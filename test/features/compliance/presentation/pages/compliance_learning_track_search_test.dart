@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sparrowkaizen/core/constants/app_colors.dart';
 import 'package:sparrowkaizen/core/constants/app_strings.dart';
 import 'package:sparrowkaizen/core/managers/app_manager.dart';
 import 'package:sparrowkaizen/core/network/api_processor.dart';
@@ -49,10 +50,35 @@ void main() {
   testWidgets('debounces typing and sends the name search to the API', (
     tester,
   ) async {
+    respondToSearch = (request) async => _trackResponse(
+      'Server Result',
+      schedule: request.url.queryParameters['name'] == 'Man'
+          ? 'no_automation'
+          : '30_days_post_hire',
+    );
+
+    void expectStartOn(String value, Color color) {
+      final label = find.text('Start On: $value');
+      final heading = tester.widget<Text>(label);
+      final schedule = (heading.textSpan as TextSpan).children!.single;
+      expect((schedule as TextSpan).style?.color, color);
+      final details = find
+          .ancestor(of: label, matching: find.byType(Column))
+          .first;
+      expect(tester.getTopLeft(label).dx, tester.getTopLeft(details).dx);
+    }
+
     await http.runWithClient(() async {
       await _pumpScreen(tester);
       final field = find.byType(TextField);
       expect(find.text('Original Track'), findsOneWidget);
+      expect(find.text('QA'), findsNothing);
+      expectStartOn('On Hire', AppColors.orange1);
+      final deadline = tester.widget<Text>(find.text('Deadline: No deadline'));
+      final deadlineSpans = (deadline.textSpan as TextSpan).children!
+          .cast<TextSpan>();
+      expect(deadlineSpans.first.style?.color, AppColors.textPrimary);
+      expect(deadlineSpans.last.style?.color, AppColors.textPrimary);
       expect(find.byTooltip(AppStrings.clearSearch), findsNothing);
 
       await tester.enterText(field, 'M');
@@ -78,11 +104,13 @@ void main() {
       });
       expect(find.text('Server Result'), findsOneWidget);
       expect(find.text('Original Track'), findsNothing);
+      expectStartOn('Assign as needed', AppColors.hex3cc4f4);
 
       await tester.enterText(field, ' Man & Safety ');
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pumpAndSettle();
       expect(requests.last.url.queryParameters['name'], 'Man & Safety');
+      expectStartOn('On Day 30', AppColors.green1);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
     }, () => client);
@@ -345,20 +373,22 @@ Future<void> _pumpScreen(
   await tester.pumpAndSettle();
 }
 
-http.Response _trackResponse(String name) => http.Response(
-  jsonEncode({
-    'count': 1,
-    'next': null,
-    'previous': null,
-    'results': [
-      {
-        'uuid': name,
-        'name': name,
-        'job': 'QA',
-        'status': 'pending',
-        'completion_percentage': 0,
-      },
-    ],
-  }),
-  200,
-);
+http.Response _trackResponse(String name, {String schedule = 'on_hire_date'}) =>
+    http.Response(
+      jsonEncode({
+        'count': 1,
+        'next': null,
+        'previous': null,
+        'results': [
+          {
+            'uuid': name,
+            'name': name,
+            'job': 'QA',
+            'schedule': schedule,
+            'status': 'pending',
+            'completion_percentage': 0,
+          },
+        ],
+      }),
+      200,
+    );
