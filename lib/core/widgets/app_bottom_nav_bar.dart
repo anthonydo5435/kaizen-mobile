@@ -69,6 +69,7 @@ class AppBottomNavBar extends StatelessWidget {
       icon: destination.icon,
       selectedIcon: destination.selectedIcon,
       isSelected: selectedMenu == destination.menu,
+      showTapHighlight: selectedMenu != AppMenuType.learningTracks,
       selectionHorizontalPadding: destination.menu == AppMenuType.performanceSnapshot ? 8 : 0,
       onTap: () => onSelected(destination.menu),
     );
