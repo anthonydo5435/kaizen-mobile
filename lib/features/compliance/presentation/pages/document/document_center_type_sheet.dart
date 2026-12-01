@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/widgets/app_button.dart';
+import '../../../../../core/widgets/app_listing_search_bar.dart';
 import '../../../../../core/widgets/app_radio_selection_tile.dart';
 import '../../../../../core/widgets/app_selection_sheet.dart';
 import '../../../../../core/widgets/app_text_view.dart';
@@ -73,15 +74,32 @@ class _DocumentTypeEditor
   final bool manageAll;
   final bool Function() canWrite;
   final TextEditingController nameController;
+  final seatSearchController = TextEditingController();
   final Map<String, DocumentCenterSeat> _selected;
   bool _allSeats;
   bool _hasExpiry;
+  String _seatQuery = '';
   String? _validation;
 
   bool get allSeats => _allSeats;
   bool get hasExpiry => _hasExpiry;
   String? get validation => _validation;
   bool isSelected(String id) => _selected.containsKey(id);
+
+  List<DocumentCenterSeat> get matchingSeats {
+    final seats = data ?? const <DocumentCenterSeat>[];
+    if (_seatQuery.isEmpty) return seats;
+    return seats
+        .where((seat) => seat.title.toLowerCase().contains(_seatQuery))
+        .toList(growable: false);
+  }
+
+  void searchSeats(String value) {
+    final query = value.trim().toLowerCase();
+    if (query == _seatQuery) return;
+    _seatQuery = query;
+    notifyListeners();
+  }
 
   void selectAll() {
     _allSeats = !_allSeats;
@@ -127,6 +145,7 @@ class _DocumentTypeEditor
   @override
   void dispose() {
     nameController.dispose();
+    seatSearchController.dispose();
     super.dispose();
   }
 }
@@ -184,13 +203,17 @@ class _DocumentTypeFields extends StatelessWidget {
     if (editor.error case final error?) {
       return DocumentCenterMessage(error, retry: editor.load);
     }
-    final seats = editor.data ?? const <DocumentCenterSeat>[];
+    final seats = editor.matchingSeats;
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
       itemCount: 1 + (editor.allSeats ? 0 : seats.length),
       itemBuilder: (context, index) {
         if (index == 0) {
-          return _TypeDetailsFields(editor: editor, noSeats: seats.isEmpty);
+          return _TypeDetailsFields(
+            editor: editor,
+            hasSeats: editor.data?.isNotEmpty ?? false,
+            hasMatches: seats.isNotEmpty,
+          );
         }
         final seat = seats[index - 1];
         return AppRadioSelectionTile(
@@ -204,10 +227,15 @@ class _DocumentTypeFields extends StatelessWidget {
 }
 
 class _TypeDetailsFields extends StatelessWidget {
-  const _TypeDetailsFields({required this.editor, required this.noSeats});
+  const _TypeDetailsFields({
+    required this.editor,
+    required this.hasSeats,
+    required this.hasMatches,
+  });
 
   final _DocumentTypeEditor editor;
-  final bool noSeats;
+  final bool hasSeats;
+  final bool hasMatches;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -225,34 +253,66 @@ class _TypeDetailsFields extends StatelessWidget {
           border: OutlineInputBorder(
             borderRadius: BorderRadius.all(Radius.circular(12)),
           ),
+          focusedBorder: documentCenterFocusedInputBorder,
         ),
       ),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const AppTextView.body2(
-          DocumentCenterStrings.requireExpiry,
-          color: AppColors.textPrimary,
-        ),
-        value: editor.hasExpiry,
-        activeThumbColor: AppColors.secondaryColor,
-        onChanged: editor.isSaving || editor.document != null
-            ? null
-            : editor.trackExpiry,
-      ),
+      _buildExpirySwitch(context),
       const AppTextView.body2(
         DocumentCenterStrings.selectSeats,
         color: AppColors.textPrimary,
       ),
+      if (hasSeats && !editor.allSeats)
+        IgnorePointer(
+          ignoring: editor.isSaving,
+          child: AppListingSearchBar(
+            controller: editor.seatSearchController,
+            hintText: AppStrings.seatProfileSearchHint,
+            focusedBorderColor: AppColors.secondaryColor,
+            onChanged: editor.searchSeats,
+          ),
+        ),
       if (editor.manageAll)
         AppRadioSelectionTile(
           title: DocumentCenterStrings.allSeats,
           isSelected: editor.allSeats,
           onTap: editor.isSaving ? null : editor.selectAll,
         ),
-      if (noSeats && !editor.allSeats)
-        const DocumentCenterMessage(DocumentCenterStrings.noSeats),
+      if (!hasMatches && !editor.allSeats)
+        DocumentCenterMessage(
+          hasSeats
+              ? DocumentCenterStrings.noMatchingSeats
+              : DocumentCenterStrings.noSeats,
+        ),
       if ((editor.validation ?? editor.writeError) case final error?)
         AppTextView.body3(error, color: AppColors.hexff7d7d),
     ],
   );
+
+  Widget _buildExpirySwitch(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return SwitchListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      tileColor: AppColors.surfaceDark,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      title: const AppTextView.body2(
+        DocumentCenterStrings.requireExpiry,
+        color: AppColors.textPrimary,
+      ),
+      value: editor.hasExpiry,
+      inactiveThumbColor: AppColors.textPrimary,
+      activeThumbColor: AppColors.textPrimary,
+      inactiveTrackColor: colors.surfaceContainerHighest.withValues(
+        alpha: 0.12,
+      ),
+      activeTrackColor: AppColors.textPrimary.withAlpha(0x80),
+      trackOutlineColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? Colors.transparent
+            : colors.onSurface.withValues(alpha: 0.12),
+      ),
+      onChanged: editor.isSaving || editor.document != null
+          ? null
+          : editor.trackExpiry,
+    );
+  }
 }
