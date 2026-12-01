@@ -10,6 +10,7 @@ class GetComplianceOverviewUseCase {
     return _repository.getComplianceOverview(
       forceRefresh: forceRefresh,
       name: name,
+      loadAllTracks: true,
     );
   }
 }
