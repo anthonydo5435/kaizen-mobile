@@ -13,6 +13,7 @@ import '../../../../core/services/video_playback_service.dart';
 import '../../../../core/utils/custom_functions.dart';
 import '../../../../core/widgets/app_text_view.dart';
 import '../../../../core/widgets/fast_circular_progress.dart';
+import '../compliance_interaction_theme.dart';
 import '../pages/training/compliance_full_screen_video_view.dart';
 import '../providers/compliance_video_controller.dart';
 import 'compliance_video_playback_controls.dart';
@@ -535,7 +536,8 @@ class _ComplianceVideoPlayerState extends State<ComplianceVideoPlayer>
       _pendingPlaybackAction.value = null;
       didOpenFullscreen = true;
       await Navigator.of(context).push<void>(
-        MaterialPageRoute(
+        complianceThemedRoute<void>(
+          context,
           builder: (_) {
             final view = ComplianceFullScreenVideoView(
               controller: controller,
@@ -967,7 +969,10 @@ class _ComplianceVideoPlayerState extends State<ComplianceVideoPlayer>
           ),
           TextButton(
             onPressed: _togglePlayback,
-            style: TextButton.styleFrom(foregroundColor: AppColors.secondaryColor),
+            style: inheritComplianceButtonStyle(
+              context,
+              TextButton.styleFrom(foregroundColor: AppColors.secondaryColor),
+            ),
             child: const Text(AppStrings.actionRetry),
           ),
         ],
