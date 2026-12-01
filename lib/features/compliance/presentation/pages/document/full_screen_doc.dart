@@ -9,49 +9,20 @@ import 'package:sparrowkaizen/core/utils/custom_functions.dart';
 import 'package:sparrowkaizen/core/widgets/fast_circular_progress.dart';
 
 import '../../../../../core/constants/app_strings.dart';
+import '../../document_center_strings.dart';
 
-class ViewFullScreenDoc extends StatefulWidget {
-  const ViewFullScreenDoc({super.key, required this.title, required this.imageUrl});
+class ViewFullScreenDoc extends StatelessWidget {
+  const ViewFullScreenDoc({
+    super.key,
+    required this.title,
+    required this.imageUrl,
+  });
 
   final String title;
   final String imageUrl;
 
   @override
-  State<ViewFullScreenDoc> createState() => _ViewFullScreenDocState();
-}
-
-class _ViewFullScreenDocState extends State<ViewFullScreenDoc> {
-  bool get _isPdfDocument {
-    final resolvedUrl = CustomFunctions.resolveNetworkUrl(widget.imageUrl);
-    final uri = resolvedUrl == null ? null : Uri.tryParse(resolvedUrl);
-    final path = uri?.path.toLowerCase() ?? resolvedUrl?.toLowerCase() ?? '';
-    return path.endsWith('.pdf');
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final content = _isPdfDocument
-        ? _buildPdfPreview()
-        : Padding(
-            padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-            child: SizedBox.expand(
-              child: InteractiveViewer(
-                minScale: 1,
-                maxScale: 4,
-                child: CachedNetworkImage(
-                  imageUrl: widget.imageUrl,
-                  fit: BoxFit.contain,
-                  width: double.infinity,
-                  height: double.infinity,
-                  placeholder: (context, url) =>
-                      SizedBox(width: 36, height: 36, child: FastCircularProgressIndicator()),
-                  errorWidget: (context, url, error) =>
-                      const Icon(Icons.broken_image_outlined, color: Colors.white70, size: 56),
-                ),
-              ),
-            ),
-          );
-
     return Scaffold(
       backgroundColor: AppColors.mainBg,
       body: SafeArea(
@@ -68,13 +39,16 @@ class _ViewFullScreenDocState extends State<ViewFullScreenDoc> {
                       '${AppStrings.imagePath}back.svg',
                       width: 22,
                       height: 22,
-                      colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                      colorFilter: const ColorFilter.mode(
+                        Colors.white,
+                        BlendMode.srcIn,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      widget.title,
+                      title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
@@ -87,58 +61,103 @@ class _ViewFullScreenDocState extends State<ViewFullScreenDoc> {
                 ],
               ),
             ),
-            Expanded(child: content),
+            Expanded(
+              child: DocumentFilePreview(url: imageUrl, fileName: title),
+            ),
           ],
         ),
       ),
     );
   }
+}
 
-  Widget _buildPdfPreview() {
-    final resolvedUrl = CustomFunctions.resolveNetworkUrl(widget.imageUrl);
-    if (resolvedUrl == null) {
-      return const Center(
-        child: Icon(Icons.picture_as_pdf_rounded, color: Colors.white70, size: 56),
-      );
+class DocumentFilePreview extends StatelessWidget {
+  const DocumentFilePreview({
+    super.key,
+    required this.url,
+    required this.fileName,
+    this.fitPdfWidth = false,
+  });
+
+  static const _loading = Center(child: FastCircularProgressIndicator());
+  static const _fitWidthSizing = PdfViewerSizeDelegateProviderSmart(
+    smartMaxScale: double.infinity,
+  );
+
+  final String url;
+  final String fileName;
+  final bool fitPdfWidth;
+
+  bool _isPdfFile(Uri uri) {
+    final path = uri.path.toLowerCase();
+    final isImage = const ['.png', '.jpeg', '.jpg'].any(path.endsWith);
+    return path.endsWith('.pdf') ||
+        (!isImage && fileName.trim().toLowerCase().endsWith('.pdf'));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final resolved = CustomFunctions.resolveNetworkUrl(url);
+    final uri = resolved == null ? null : Uri.tryParse(resolved);
+    if (uri == null) return const _DocumentPreviewError();
+    if (_isPdfFile(uri)) {
+      return _buildPdfPreview(uri);
     }
 
+    final image = InteractiveViewer(
+      minScale: 1,
+      maxScale: 4,
+      child: CachedNetworkImage(
+        imageUrl: uri.toString(),
+        fit: BoxFit.contain,
+        width: double.infinity,
+        height: double.infinity,
+        placeholder: (_, _) => _loading,
+        errorWidget: (_, _, _) => const _DocumentPreviewError(),
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+      child: SizedBox.expand(child: image),
+    );
+  }
+
+  Widget _buildPdfPreview(Uri uri) {
+    final reference = PdfDocumentRefUri(
+      uri,
+      useProgressiveLoading: true,
+      preferRangeAccess: true,
+    );
     return ColoredBox(
       color: AppColors.mainBg,
-      child: PdfViewer.uri(
-        Uri.parse(resolvedUrl),
-        useProgressiveLoading: true,
-        preferRangeAccess: true,
+      child: PdfViewer(
+        reference,
         params: PdfViewerParams(
           margin: 0,
           backgroundColor: AppColors.mainBg,
           pageDropShadow: const BoxShadow(color: Colors.transparent),
-          loadingBannerBuilder: (context, bytesDownloaded, totalBytes) {
-            return ColoredBox(
-              color: AppColors.mainBg,
-              child: Center(
-                child: SizedBox(width: 36, height: 36, child: FastCircularProgressIndicator()),
-              ),
-            );
-          },
-          errorBannerBuilder: (context, error, stackTrace, documentRef) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (!mounted) {
-                return;
-              }
-              ScaffoldMessenger.of(
-                this.context,
-              ).showSnackBar(const SnackBar(content: Text('Unable to load PDF document.')));
-            });
-
-            return const ColoredBox(
-              color: AppColors.mainBg,
-              child: Center(
-                child: Icon(Icons.picture_as_pdf_rounded, color: Colors.white70, size: 56),
-              ),
-            );
-          },
+          sizeDelegateProvider: fitPdfWidth ? _fitWidthSizing : null,
+          loadingBannerBuilder: (_, _, _) => _loading,
+          errorBannerBuilder: (_, _, _, _) => const _DocumentPreviewError(),
         ),
       ),
     );
   }
+}
+
+class _DocumentPreviewError extends StatelessWidget {
+  const _DocumentPreviewError();
+
+  @override
+  Widget build(BuildContext context) => const Center(
+    heightFactor: 1,
+    child: Padding(
+      padding: EdgeInsets.all(8),
+      child: Text(
+        DocumentCenterStrings.previewUnavailable,
+        style: TextStyle(color: AppColors.textSecondary),
+        textAlign: TextAlign.center,
+      ),
+    ),
+  );
 }
