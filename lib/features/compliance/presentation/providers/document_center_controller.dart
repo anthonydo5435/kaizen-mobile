@@ -23,18 +23,22 @@ class DocumentCenterController<T> extends ChangeNotifier {
   bool get isLoading => _isLoading;
   bool get isSaving => _isSaving;
 
-  Future<void> load() async {
+  Future<void> load({bool silent = false}) async {
     if (_disposed) return;
     final request = ++_request;
-    _isLoading = true;
-    _error = null;
-    notifyListeners();
+    final showFeedback = !silent || _data == null || _isLoading;
+    if (showFeedback) {
+      _isLoading = true;
+      _error = null;
+      notifyListeners();
+    }
     try {
       final data = await _fetch();
       if (_disposed || request != _request) return;
       _data = data;
+      _error = null;
     } catch (error) {
-      if (_disposed || request != _request) return;
+      if (_disposed || request != _request || !showFeedback) return;
       _error = documentCenterError(error, DocumentCenterStrings.loadFailed);
     }
     _isLoading = false;
