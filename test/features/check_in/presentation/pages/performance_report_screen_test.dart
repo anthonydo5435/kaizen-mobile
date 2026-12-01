@@ -173,6 +173,15 @@ void main() {
   testWidgets(
     'production history renders the paginated reports response without Current Report',
     (tester) async {
+      const timeZoneChannel = MethodChannel('flutter_timezone');
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(
+        timeZoneChannel,
+        (_) async => 'Asia/Tokyo',
+      );
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(timeZoneChannel, null),
+      );
       final paths = <String>[];
       await http.runWithClient(
         () async {
@@ -219,6 +228,7 @@ void main() {
           if (request.url.path.endsWith(
             ApiEndPoints.auditReportCertifiedReports('profile-job'),
           )) {
+            expect(request.headers['X-Timezone'], 'Asia/Tokyo');
             expect(request.url.queryParameters, {
               'profile_uuid': 'employee',
               'page': '1',
