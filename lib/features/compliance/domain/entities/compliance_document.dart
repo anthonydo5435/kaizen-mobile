@@ -7,9 +7,11 @@ class ComplianceDocument {
     required this.updatedAt,
     this.rawStatus,
     this.hasExpiry = false,
+    this.expiryDate,
     this.hasLatestDocument = false,
     this.latestDocumentUuid,
     this.latestDocumentName,
+    this.latestDocumentDescription,
     this.latestDocumentExpiryDate,
     this.latestDocumentCreatedAt,
     this.latestDocumentUrl,
@@ -26,9 +28,11 @@ class ComplianceDocument {
   final String updatedAt;
   final String? rawStatus;
   final bool hasExpiry;
+  final String? expiryDate;
   final bool hasLatestDocument;
   final String? latestDocumentUuid;
   final String? latestDocumentName;
+  final String? latestDocumentDescription;
   final String? latestDocumentExpiryDate;
   final String? latestDocumentCreatedAt;
   final String? latestDocumentUrl;
@@ -36,4 +40,13 @@ class ComplianceDocument {
   final String? latestDocumentStatus;
   final String? latestDocumentReason;
   final List<String> seatProfiles;
+
+  bool get hasSubmission =>
+      hasLatestDocument ||
+      latestDocumentUrl?.trim().isNotEmpty == true ||
+      latestDocumentThumbnailUrl?.trim().isNotEmpty == true;
+
+  DateTime? get resolvedExpiryDate =>
+      DateTime.tryParse(latestDocumentExpiryDate ?? '') ??
+      DateTime.tryParse(expiryDate ?? '');
 }
