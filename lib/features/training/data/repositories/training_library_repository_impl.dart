@@ -1,7 +1,7 @@
+import '../../domain/entities/lms_public_link.dart';
 import '../../domain/entities/seat_description_training.dart';
 import '../../domain/entities/training_library_module.dart';
 import '../../domain/entities/training_library_page.dart';
-import '../../domain/entities/lms_public_link.dart';
 import '../../domain/repositories/training_library_repository.dart';
 import '../datasources/training_library_remote_data_source.dart';
 
@@ -57,8 +57,7 @@ class TrainingLibraryRepositoryImpl implements TrainingLibraryRepository {
   }
 
   @override
-  Future<List<SeatDescriptionTrainingModule>>
-  getSeatDescriptionTrainingModules({
+  Future<List<SeatDescriptionTrainingModule>> getSeatDescriptionTrainingModules({
     required String descriptionId,
     bool forceRefresh = false,
   }) {
@@ -82,13 +81,11 @@ class TrainingLibraryRepositoryImpl implements TrainingLibraryRepository {
   }
 
   @override
-  Future<SeatDescriptionTrainingModule> createGeneralTrainingModule({
-    required String title,
-  }) => _remoteDataSource.createGeneralTrainingModule(title: title);
+  Future<SeatDescriptionTrainingModule> createGeneralTrainingModule({required String title}) =>
+      _remoteDataSource.createGeneralTrainingModule(title: title);
 
   @override
-  Future<SeatDescriptionTrainingModuleDetail>
-  getSeatDescriptionTrainingModuleDetail({
+  Future<SeatDescriptionTrainingModuleDetail> getSeatDescriptionTrainingModuleDetail({
     required String moduleId,
     bool forceRefresh = false,
   }) {
@@ -99,11 +96,10 @@ class TrainingLibraryRepositoryImpl implements TrainingLibraryRepository {
   }
 
   @override
-  Future<SeatDescriptionTrainingDocument>
-  getSeatDescriptionTrainingModuleDocument({required String moduleId}) {
-    return _remoteDataSource.getSeatDescriptionTrainingModuleDocument(
-      moduleId: moduleId,
-    );
+  Future<SeatDescriptionTrainingDocument> getSeatDescriptionTrainingModuleDocument({
+    required String moduleId,
+  }) {
+    return _remoteDataSource.getSeatDescriptionTrainingModuleDocument(moduleId: moduleId);
   }
 
   @override
@@ -112,19 +108,17 @@ class TrainingLibraryRepositoryImpl implements TrainingLibraryRepository {
   }
 
   @override
-  Future<SeatDescriptionTrainingAssignment>
-  getSeatDescriptionTrainingModuleAssignment({required String moduleId}) {
-    return _remoteDataSource.getSeatDescriptionTrainingModuleAssignment(
-      moduleId: moduleId,
-    );
+  Future<SeatDescriptionTrainingAssignment> getSeatDescriptionTrainingModuleAssignment({
+    required String moduleId,
+  }) {
+    return _remoteDataSource.getSeatDescriptionTrainingModuleAssignment(moduleId: moduleId);
   }
 
   @override
-  Future<List<SeatDescriptionTrainingQuestion>>
-  getSeatDescriptionTrainingModuleQuestions({required String moduleId}) {
-    return _remoteDataSource.getSeatDescriptionTrainingModuleQuestions(
-      moduleId: moduleId,
-    );
+  Future<List<SeatDescriptionTrainingQuestion>> getSeatDescriptionTrainingModuleQuestions({
+    required String moduleId,
+  }) {
+    return _remoteDataSource.getSeatDescriptionTrainingModuleQuestions(moduleId: moduleId);
   }
 
   @override
@@ -177,41 +171,27 @@ class TrainingLibraryRepositoryImpl implements TrainingLibraryRepository {
   }
 
   @override
-  Future<void> generateSeatDescriptionTrainingModuleSop({
-    required String moduleId,
-  }) {
-    return _remoteDataSource.generateSeatDescriptionTrainingModuleSop(
-      moduleId: moduleId,
-    );
+  Future<void> generateSeatDescriptionTrainingModuleSop({required String moduleId}) {
+    return _remoteDataSource.generateSeatDescriptionTrainingModuleSop(moduleId: moduleId);
   }
 
   @override
-  Future<void> generateSeatDescriptionTrainingModuleAssignment({
-    required String moduleId,
-  }) {
-    return _remoteDataSource.generateSeatDescriptionTrainingModuleAssignment(
-      moduleId: moduleId,
-    );
+  Future<void> generateSeatDescriptionTrainingModuleAssignment({required String moduleId}) {
+    return _remoteDataSource.generateSeatDescriptionTrainingModuleAssignment(moduleId: moduleId);
   }
 
   @override
-  Future<String?> generateSeatDescriptionTrainingModuleSummary({
-    required String moduleId,
-  }) {
-    return _remoteDataSource.generateSeatDescriptionTrainingModuleSummary(
-      moduleId: moduleId,
-    );
+  Future<String?> generateSeatDescriptionTrainingModuleSummary({required String moduleId}) {
+    return _remoteDataSource.generateSeatDescriptionTrainingModuleSummary(moduleId: moduleId);
   }
 
   @override
-  Future<TrainingVideoProcessingJob?> getLatestVideoProcessingJob({
-    required String videoId,
-  }) => _remoteDataSource.getLatestVideoProcessingJob(videoId: videoId);
+  Future<TrainingVideoProcessingJob?> getLatestVideoProcessingJob({required String videoId}) =>
+      _remoteDataSource.getLatestVideoProcessingJob(videoId: videoId);
 
   @override
-  Future<TrainingVideoProcessingJob> retryVideoProcessingJob({
-    required String jobId,
-  }) => _remoteDataSource.retryVideoProcessingJob(jobId: jobId);
+  Future<TrainingVideoProcessingJob> retryVideoProcessingJob({required String jobId}) =>
+      _remoteDataSource.retryVideoProcessingJob(jobId: jobId);
 
   @override
   Future<void> updateSeatDescriptionTrainingModule({
@@ -279,13 +259,10 @@ class TrainingLibraryRepositoryImpl implements TrainingLibraryRepository {
   }
 
   @override
-  Future<String> generateSeatDescriptionTrainingModuleVideoUploadUrl({
-    required String fileName,
-  }) {
-    return _remoteDataSource
-        .generateSeatDescriptionTrainingModuleVideoUploadUrl(
-          fileName: fileName,
-        );
+  Future<String> generateSeatDescriptionTrainingModuleVideoUploadUrl({required String fileName}) {
+    return _remoteDataSource.generateSeatDescriptionTrainingModuleVideoUploadUrl(
+      fileName: fileName,
+    );
   }
 
   @override
@@ -321,12 +298,8 @@ class TrainingLibraryRepositoryImpl implements TrainingLibraryRepository {
   }
 
   @override
-  Future<void> deleteSeatDescriptionTrainingModuleVideo({
-    required String videoId,
-  }) {
-    return _remoteDataSource.deleteSeatDescriptionTrainingModuleVideo(
-      videoId: videoId,
-    );
+  Future<void> deleteSeatDescriptionTrainingModuleVideo({required String videoId}) {
+    return _remoteDataSource.deleteSeatDescriptionTrainingModuleVideo(videoId: videoId);
   }
 
   @override
@@ -342,14 +315,11 @@ class TrainingLibraryRepositoryImpl implements TrainingLibraryRepository {
 
   @override
   Future<void> deleteSeatDescriptionTrainingModule({required String moduleId}) {
-    return _remoteDataSource.deleteSeatDescriptionTrainingModule(
-      moduleId: moduleId,
-    );
+    return _remoteDataSource.deleteSeatDescriptionTrainingModule(moduleId: moduleId);
   }
 
   @override
-  Future<SeatDescriptionTrainingQuestion>
-  updateSeatDescriptionTrainingQuestion({
+  Future<SeatDescriptionTrainingQuestion> updateSeatDescriptionTrainingQuestion({
     required String questionId,
     required String questionText,
     required List<SeatDescriptionTrainingQuestionOption> options,
@@ -364,12 +334,8 @@ class TrainingLibraryRepositoryImpl implements TrainingLibraryRepository {
   }
 
   @override
-  Future<void> deleteSeatDescriptionTrainingQuestion({
-    required String questionId,
-  }) {
-    return _remoteDataSource.deleteSeatDescriptionTrainingQuestion(
-      questionId: questionId,
-    );
+  Future<void> deleteSeatDescriptionTrainingQuestion({required String questionId}) {
+    return _remoteDataSource.deleteSeatDescriptionTrainingQuestion(questionId: questionId);
   }
 }
 
