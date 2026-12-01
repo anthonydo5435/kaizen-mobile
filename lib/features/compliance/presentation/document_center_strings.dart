@@ -1,5 +1,6 @@
+import '../../../core/constants/app_strings.dart';
+
 abstract final class DocumentCenterStrings {
-  static const compliances = 'Compliances';
   static const team = 'Team Members';
   static const documents = 'Documents';
   static const mine = 'My Documents';
@@ -20,31 +21,26 @@ abstract final class DocumentCenterStrings {
   static const allDocuments = 'All Documents';
   static const archived = 'Archived';
   static const documentDetails = 'Document Details';
-  static const reviewInstructions =
-      'Review document status and manage uploads.';
+  static const details = 'Details';
+  static const expandDetails = 'Expand details';
+  static const collapseDetails = 'Collapse details';
+  static const description = 'Description';
+  static const noDescription = 'No description added.';
+  static const previewUnavailable = 'Document preview unavailable.';
+  static const reviewInstructions = 'Review document status and manage uploads.';
   static const upload = 'Upload';
-  static const uploadInstructions = 'Choose a file and add its details.';
-  static const chooseDocument = 'Choose a document';
-  static const uploadFileRequirements = 'JPEG, PNG or PDF · Up to 20 MB';
   static const uploadFileTypeError = 'Choose a JPEG, PNG, or PDF file.';
   static const uploadFileSizeError = 'Choose a file that is 20 MB or smaller.';
-  static const pickDocumentError =
-      'Unable to select a document. Please try again.';
-  static const documentNameHint = 'e.g. Professional license';
-  static const requiredExpirationDate = 'Expiration Date *';
-  static const uploadNameTooLong =
-      'Document name must be 300 characters or fewer.';
-  static const uploadDescriptionTooLong =
-      'Description must be 500 characters or fewer.';
+  static const pickDocumentError = 'Unable to select a document. Please try again.';
   static const departmentLead = 'Department Lead';
   static const cSuite = 'C-Suite';
-  static const expiryRequired = 'Expiration required';
   static const noExpiry = 'No expiration date';
   static const noSeats = 'No seat profiles available.';
+  static const noMatchingSeats = 'No matching seat profiles.';
   static const unassigned = 'Unassigned';
   static const noTeam = 'No team members found.';
-  static const noTypes = 'No document types found.';
-  static const noDocuments = 'No documents found.';
+  static const noTypes = 'No document found';
+  static const noDocuments = 'No documents found';
   static const noArchived = 'No archived documents.';
   static const noVersions = 'No uploaded versions.';
   static const loadFailed = 'Document Center couldn’t load this information.';
@@ -56,12 +52,13 @@ abstract final class DocumentCenterStrings {
   static const deleteType = 'Delete Document Type?';
   static const selectSeats = 'Select Seat Profiles';
   static const selectAtLeastOneSeat = 'Select at least one seat profile.';
-  static const requireExpiry = 'Track the expiration date';
+  static const requireExpiry = 'Document will require expiration date';
   static const nameRequired = 'Enter a document name.';
   static const versionHistory = 'Version History';
   static const editVersion = 'Edit Uploaded Document';
   static const deleteVersion = 'Delete Uploaded Document?';
   static const approve = 'Approve';
+  static const accept = 'Accept';
   static const reject = 'Reject';
   static const approveDocument = 'Approve Document';
   static const rejectDocument = 'Reject Document';
@@ -71,14 +68,17 @@ abstract final class DocumentCenterStrings {
   static const expiryRequiredError = 'Select an expiration date.';
   static const noDate = 'Not set';
 
+  static String documentName(String name) => '${AppStrings.complianceDocumentName}: $name';
+  static String appliesTo(String seats) => 'Applies To: $seats';
+  static String expirationRequirement(bool hasExpiry) =>
+      'Expiration: ${hasExpiry ? 'Required' : 'Not Required'}';
   static String countOfTeam(int count, int total) =>
       '$count · ${total == 0 ? 0 : (count * 100 / total).round()}%';
   static String nonComplianceCount(int count) => '$count non-compliant';
   static String overallStatus(String status) => 'Overall status · $status';
   static String deleteTypeDescription(String name) =>
       'Remove "$name" from Document Center? Existing submissions will be archived.';
-  static String deleteVersionDescription(String name) =>
-      'Delete the uploaded file "$name"?';
+  static String deleteVersionDescription(String name) => 'Delete the uploaded file "$name"?';
   static String dueBy(String date) => 'Due by $date';
   static String expiresOn(String date) => 'Expires $date';
   static String uploadedOn(String date) => 'Uploaded $date';
