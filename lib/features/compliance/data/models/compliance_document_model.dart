@@ -13,6 +13,7 @@ class ComplianceDocumentModel extends ComplianceDocument {
     super.hasLatestDocument,
     super.latestDocumentUuid,
     super.latestDocumentName,
+    super.latestDocumentDescription,
     super.latestDocumentExpiryDate,
     super.latestDocumentCreatedAt,
     super.latestDocumentUrl,
@@ -59,9 +60,11 @@ class ComplianceDocumentModal extends ComplianceDocument {
     required super.updatedAt,
     super.rawStatus,
     required super.hasExpiry,
+    super.expiryDate,
     super.hasLatestDocument,
     super.latestDocumentUuid,
     super.latestDocumentName,
+    super.latestDocumentDescription,
     super.latestDocumentExpiryDate,
     super.latestDocumentCreatedAt,
     super.latestDocumentUrl,
@@ -78,9 +81,17 @@ class ComplianceDocumentModal extends ComplianceDocument {
         .whereType<String>()
         .where((title) => title.isNotEmpty)
         .toList(growable: false);
-    final latestDocument = json['latest_document'] is Map<String, dynamic>
-        ? json['latest_document'] as Map<String, dynamic>
-        : null;
+    final latestDocument = [
+      json['latestDocument'],
+      json['latest_document'],
+    ].whereType<Map<String, dynamic>>().firstOrNull;
+    final expiryDate = readComplianceExpiryDate(json);
+    final latestDocumentExpiryDate = readComplianceExpiryDate(latestDocument);
+    final expiryFlag = [
+      json['has_expiry'],
+      json['hasExpiry'],
+      json['expiry'],
+    ].whereType<bool>().firstOrNull;
 
     return ComplianceDocumentModal(
       id: json['uuid']?.toString().trim() ?? '',
@@ -91,13 +102,17 @@ class ComplianceDocumentModal extends ComplianceDocument {
           'Pending',
       rawStatus: json['status']?.toString().trim(),
       updatedAt: json['created_at']?.toString().trim() ?? '',
-      hasExpiry: json['has_expiry'] == true,
+      hasExpiry:
+          expiryFlag ??
+          (expiryDate != null || latestDocumentExpiryDate != null),
+      expiryDate: expiryDate,
       hasLatestDocument: latestDocument != null,
       latestDocumentUuid: latestDocument?['uuid']?.toString().trim(),
       latestDocumentName: latestDocument?['name']?.toString().trim(),
-      latestDocumentExpiryDate: latestDocument?['expiry_date']
-          ?.toString()
-          .trim(),
+      latestDocumentDescription: CustomFunctions.resolvedText(
+        latestDocument?['description']?.toString(),
+      ),
+      latestDocumentExpiryDate: latestDocumentExpiryDate,
       latestDocumentCreatedAt: latestDocument?['created_at']?.toString().trim(),
       latestDocumentUrl: latestDocument?['doc_url']?.toString().trim(),
       latestDocumentThumbnailUrl: latestDocument?['thumbnail_url']
@@ -108,4 +123,25 @@ class ComplianceDocumentModal extends ComplianceDocument {
       seatProfiles: jobs ?? const <String>[],
     );
   }
+}
+
+final _unixTimestampPattern = RegExp(r'^\d{10}(?:\d{3})?$');
+
+String? readComplianceExpiryDate(Map<String, dynamic>? json) {
+  for (final key in const ['expiryDate', 'expiry_date', 'expireyDate']) {
+    final value = json?[key]?.toString().trim();
+    if (value == null) continue;
+    final timestamp = _unixTimestampPattern.hasMatch(value)
+        ? int.parse(value)
+        : null;
+    // Expiration is a calendar date, so keep the timestamp's UTC day.
+    final date = timestamp == null
+        ? CustomFunctions.parseDate(value)
+        : DateTime.fromMillisecondsSinceEpoch(
+            value.length == 13 ? timestamp : timestamp * 1000,
+            isUtc: true,
+          );
+    if (date != null) return date.toIso8601String().split('T').first;
+  }
+  return null;
 }
