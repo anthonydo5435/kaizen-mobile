@@ -80,7 +80,7 @@ void main() {
       await _swipeCard(tester, const Offset(180, 0));
       final showMore = find.text(AppStrings.paygradesShowMoreAction);
       expect(showMore.hitTestable(), findsOneWidget);
-      _expectSecondaryColorAction(tester, showMore);
+      _expectActionColor(tester, showMore, AppColors.secondaryColor);
       expect(find.text('$tab specifics'), findsNothing);
       await tester.tap(showMore);
       await tester.pumpAndSettle();
@@ -136,7 +136,7 @@ void main() {
       await _swipeCard(tester, const Offset(-200, 0));
       final edit = find.text(AppStrings.paygradesEditAction);
       expect(edit.hitTestable(), findsOneWidget);
-      _expectSecondaryColorAction(tester, edit);
+      _expectActionColor(tester, edit, AppColors.blue);
       expect(find.byTooltip(AppStrings.paygradesDeleteAction).hitTestable(), findsOneWidget);
       expect(useCase.updates, isEmpty);
       expect(useCase.deletions, isEmpty);
@@ -222,9 +222,9 @@ Future<void> _swipeCard(WidgetTester tester, Offset offset) async {
   await tester.pumpAndSettle();
 }
 
-void _expectSecondaryColorAction(WidgetTester tester, Finder label) {
+void _expectActionColor(WidgetTester tester, Finder label, Color color) {
   final material = find.ancestor(of: label, matching: find.byType(Material)).first;
-  expect(tester.widget<Material>(material).color, AppColors.secondaryColor);
+  expect(tester.widget<Material>(material).color, color);
 }
 
 class _UseCase extends Fake implements GetPaygradesUseCase {

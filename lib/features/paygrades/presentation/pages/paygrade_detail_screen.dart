@@ -322,6 +322,7 @@ class PaygradeDetailView extends StatelessWidget {
               title: title,
               description: description,
               promotionRequirement: promotionRequirement,
+              payRate: payRate,
             );
           },
     );
