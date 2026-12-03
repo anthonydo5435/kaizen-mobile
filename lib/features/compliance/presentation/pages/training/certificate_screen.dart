@@ -94,14 +94,21 @@ class _CertificateContent extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(8, 32, 8, 24),
           child: Column(
             children: [
-              const SizedBox(height: 30),
-              _CertificateImage(certificateUrl: certificateUrl),
-              const SizedBox(height: 80),
-              _buildScoreSection(),
-              const SizedBox(height: 20),
-              _buildStatistics(),
-
-              Spacer(),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 30),
+                      _CertificateImage(certificateUrl: certificateUrl),
+                      const SizedBox(height: 80),
+                      _buildScoreSection(),
+                      const SizedBox(height: 20),
+                      _buildStatistics(),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
               AppButton(
                 text: AppStrings.backToModules,
                 backgroundColor: AppColors.purple1,
@@ -142,15 +149,32 @@ class _CertificateContent extends StatelessWidget {
   }
 
   Widget _buildStatistics() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 24,
+      runSpacing: 8,
       children: [
-        AppTextView.body3('Your Score: ', color: AppColors.grey1, fontWeight: FontWeight.w400),
-        AppTextView.body3(score, color: AppColors.textPrimary, fontWeight: FontWeight.w400),
-        const SizedBox(width: 24),
-        AppTextView.body3('Status: ', color: AppColors.grey1, fontWeight: FontWeight.w400),
-        AppTextView.body3(status, color: AppColors.textPrimary, fontWeight: FontWeight.w400),
+        _statistic(AppStrings.complianceQuizScoreLabel, score),
+        _statistic(AppStrings.complianceQuizStatusLabel, status),
       ],
+    );
+  }
+
+  Widget _statistic(String label, String value) {
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: label,
+            style: const TextStyle(color: AppColors.grey1),
+          ),
+          TextSpan(
+            text: value,
+            style: const TextStyle(color: AppColors.textPrimary),
+          ),
+        ],
+      ),
+      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
     );
   }
 }

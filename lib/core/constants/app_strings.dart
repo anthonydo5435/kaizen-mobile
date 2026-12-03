@@ -663,6 +663,10 @@ class AppStrings {
   static const String complianceTrackSearchFailed =
       'Unable to search learning tracks. Please try again.';
   static const String complianceCertificateTitle = 'Congratulations!';
+  static const String complianceQuizScoreLabel = 'Your Score: ';
+  static const String complianceQuizCorrectAnswers = 'Correct Answers: ';
+  static const String complianceQuizStatusLabel = 'Status: ';
+  static const String complianceReviewQuiz = 'Review Quiz';
   static const String complianceCertificatePassStatus = 'Pass';
   static const String complianceCertificateLoadFailedTitle = 'Failed';
   static const String complianceCertificateLoadFailedDescription =

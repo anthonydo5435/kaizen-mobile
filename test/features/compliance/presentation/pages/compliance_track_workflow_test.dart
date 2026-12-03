@@ -12,15 +12,11 @@ import 'package:kaizenteams/core/managers/models/company_billing_details.dart';
 import 'package:kaizenteams/core/network/api_endpoints.dart';
 import 'package:kaizenteams/core/network/api_processor.dart';
 import 'package:kaizenteams/core/preference/app_preference.dart';
-import 'package:kaizenteams/core/widgets/app_gradient_action_button.dart';
+import 'package:kaizenteams/core/widgets/app_button.dart';
 import 'package:kaizenteams/features/compliance/presentation/pages/training/certificate_screen.dart';
 import 'package:kaizenteams/features/compliance/presentation/providers/compliance_quiz_controller.dart';
 import 'package:kaizenteams/features/login/domain/entities/user.dart';
-import 'package:kaizenteams/features/training/presentation/controllers/training_module_controller.dart';
-import 'package:kaizenteams/features/training/presentation/widgets/training_assignment_layout.dart';
 import 'package:kaizenteams/routes/app_router.dart';
-
-import '../../../training/fixtures/tiptap_sop_fixture.dart';
 
 void main() {
   setUp(() async {
@@ -31,7 +27,7 @@ void main() {
     AppManager.instance.resetSessionState();
     AppManager.instance.updateCurrentUser(User(uuid: 'learner'));
     AppManager.instance.saveBillingDetails(
-      CompanyBillingDetails.fromApiJson({'status': 'paid'}),
+      CompanyBillingDetails.fromApiJson({'can_use_paid_features': true}),
     );
   });
 
@@ -41,7 +37,6 @@ void main() {
     tester,
   ) async {
     final backend = _TrackBackend();
-    final sop = TiptapSopFixture();
     final client = MockClient(backend.respond);
     addTearDown(client.close);
     tester.view.physicalSize = const Size(390, 844);
@@ -67,12 +62,12 @@ void main() {
     }
 
     Future<void> openQuiz() async {
-      await openTab(AppStrings.trainingSopTab);
+      await openTab(AppStrings.trainingDocumentTab);
       await tapText(AppStrings.trainingTakeQuiz);
     }
 
     final submit = find.widgetWithText(
-      AppGradientActionButton,
+      AppButton,
       AppStrings.trainingSubmitQuiz,
     );
     ComplianceQuizController quiz() =>
@@ -82,42 +77,29 @@ void main() {
       await tester.pumpWidget(
         ChangeNotifierProvider.value(
           value: AppManager.instance,
-          child: Provider<TrainingSopEditorFactory>.value(
-            value: sop.create,
-            child: MaterialApp(
-              initialRoute: AppRouter.learningTracks,
-              onGenerateRoute: AppRouter.onGenerateRoute,
-              onGenerateInitialRoutes: (route) => [
-                AppRouter.onGenerateRoute(RouteSettings(name: route)),
-              ],
-            ),
+          child: MaterialApp(
+            initialRoute: AppRouter.learningTracks,
+            onGenerateRoute: AppRouter.onGenerateRoute,
+            onGenerateInitialRoutes: (route) => [
+              AppRouter.onGenerateRoute(RouteSettings(name: route)),
+            ],
           ),
         ),
       );
       await tester.pumpAndSettle();
       await tapText('Safety Track');
       await tapText('Foundation');
-      await openTab(AppStrings.trainingSopTab);
-      expect(sop.editors.single.editable, isFalse);
-      expect(sop.editors.single.html, _TrackBackend.foundationSop);
-      expect(find.text(AppStrings.trainingCreateWithAi), findsNothing);
-      expect(backend.assignmentRequests, isEmpty);
-
-      await openTab(AppStrings.trainingAssignmentTab);
-      expect(find.byType(TrainingAssignmentReadingPanel), findsOneWidget);
-      expect(find.text('Foundation assignment'), findsOneWidget);
+      await openTab(AppStrings.trainingDocumentTab);
       expect(
-        find.text('Prepare the checklist.', findRichText: true),
+        find.text('Foundation instructions', findRichText: true),
         findsOneWidget,
       );
       expect(find.byType(TextField), findsNothing);
-      expect(find.text(AppStrings.trainingGenerateAssignment), findsNothing);
-      expect(backend.assignmentRequests, ['foundation']);
 
       await openQuiz();
       await tapText(AppStrings.start);
 
-      expect(tester.widget<AppGradientActionButton>(submit).onTap, isNull);
+      expect(tester.widget<AppButton>(submit).onPressed, isNull);
       await tapText('Check the checklist');
       await tester.pump(const Duration(seconds: 2));
       await tapText(AppStrings.trainingTrackModules);
@@ -152,15 +134,20 @@ void main() {
         'foundation-correct',
       );
       await tapText(AppStrings.trainingSubmitQuiz);
-      await tapText('Review Quiz');
+      await tapText(AppStrings.complianceReviewQuiz);
       expect(find.text('Selected: Check the checklist'), findsOneWidget);
       await tapText('Close');
       await tapText('Next Module');
       expect(backend.detailRequests.last, 'practice');
-      await openTab(AppStrings.trainingAssignmentTab);
-      expect(find.text('Practice assignment'), findsOneWidget);
-      expect(find.text('Foundation assignment'), findsNothing);
-      expect(backend.assignmentRequests, ['foundation']);
+      await openTab(AppStrings.trainingDocumentTab);
+      expect(
+        find.text('Practice instructions', findRichText: true),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Foundation instructions', findRichText: true),
+        findsNothing,
+      );
 
       await openQuiz();
       await tapText(AppStrings.start);
@@ -169,7 +156,7 @@ void main() {
       await tapText('Retake Quiz');
       await tapText(AppStrings.start);
       expect(quiz().selectedOptionUuid('practice-question'), isNull);
-      expect(tester.widget<AppGradientActionButton>(submit).onTap, isNull);
+      expect(tester.widget<AppButton>(submit).onPressed, isNull);
       await tapText('Check the checklist');
       await tapText(AppStrings.trainingSubmitQuiz);
       await tapText('View Certificate');
@@ -212,7 +199,6 @@ class _TrackBackend {
   final paused = <String, Object?>{};
   final resultAnswers = <String, String>{};
   final detailRequests = <String>[];
-  final assignmentRequests = <String>[];
   bool _failNextSubmit = true;
   int certificateRequests = 0;
 
@@ -225,11 +211,6 @@ class _TrackBackend {
     'training_document': module == 'foundation'
         ? foundationSop
         : {'text': '<p>Practice instructions</p>'},
-    if (module == 'practice')
-      'training_assignment': {
-        'title': 'Practice assignment',
-        'instructions': '<p>Review the procedure.</p>',
-      },
   };
 
   Map<String, Object?> _question(String module) => {
@@ -271,15 +252,6 @@ class _TrackBackend {
       certificateRequests++;
       expect(_passed('foundation') && _passed('practice'), isTrue);
       return _json({'track_name': 'Safety Track', 'percentage': 100});
-    }
-    if (path == ApiEndPoints.trainingModuleAssignment('foundation')) {
-      expect(request.method, 'GET');
-      assignmentRequests.add('foundation');
-      return _json({
-        'uuid': 'foundation-assignment',
-        'title': 'Foundation assignment',
-        'instructions': '<p>Prepare the checklist.</p>',
-      });
     }
     if (path.startsWith('${assignment}items/')) {
       final module = path.split('/').last;

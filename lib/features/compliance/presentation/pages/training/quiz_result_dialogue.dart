@@ -114,31 +114,28 @@ class _QuizResultDialogState extends State<QuizResultDialog> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _statRow('Your Score: ', widget.result.displayScore),
+        _statRow(
+          AppStrings.complianceQuizScoreLabel,
+          widget.result.displayScore,
+        ),
         const SizedBox(height: 2),
-        Row(
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          runSpacing: 4,
           children: [
-            AppTextView.body2(
-              'Correct Answers: ',
-              color: AppColors.grey1,
-              fontWeight: FontWeight.w400,
-              fontSize: 14,
-            ),
-            AppTextView.body2(
+            _statRow(
+              AppStrings.complianceQuizCorrectAnswers,
               widget.result.displayCorrectAnswers,
-              color: AppColors.textPrimary,
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
             ),
-            const SizedBox(width: 8),
             GestureDetector(
               onTap:
                   widget.result.questionResponses.isEmpty ||
                       _isPrimaryActionLoading
                   ? null
                   : () => _openReviewQuiz(context),
-              child: Text(
-                'Review Quiz',
+              child: const Text(
+                AppStrings.complianceReviewQuiz,
                 style: TextStyle(
                   color: AppColors.secondaryColor,
                   decoration: TextDecoration.underline,
@@ -150,7 +147,10 @@ class _QuizResultDialogState extends State<QuizResultDialog> {
           ],
         ),
         const SizedBox(height: 8),
-        _statRow('Status: ', widget.result.displayStatus),
+        _statRow(
+          AppStrings.complianceQuizStatusLabel,
+          widget.result.displayStatus,
+        ),
       ],
     );
   }
@@ -264,7 +264,7 @@ class _QuizResultDialogState extends State<QuizResultDialog> {
           backgroundColor: AppColors.surfaceDark,
           shape: AppDialogStyle.shape(radius: 12),
           title: const AppTextView.body1(
-            'Review Quiz',
+            AppStrings.complianceReviewQuiz,
             color: AppColors.textPrimary,
             fontWeight: FontWeight.w700,
           ),
