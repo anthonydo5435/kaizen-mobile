@@ -21,15 +21,19 @@ class SocketEventMessage {
 }
 
 class SocketManager extends ChangeNotifier {
-  SocketManager._();
+  SocketManager._(this._assistantUri);
 
-  static const String _assistantBaseUrl =
-      'wss://dev-api.kaizenteams.ai/ws/ai/assistant/';
+  @visibleForTesting
+  SocketManager.withAssistantUri(Uri assistantUri) : this._(assistantUri);
 
-  static final SocketManager instance = SocketManager._();
+  static final SocketManager instance = SocketManager._(
+    Uri.parse('wss://dev-api.kaizenteams.ai/ws/ai/assistant/'),
+  );
 
+  final Uri _assistantUri;
   io.Socket? _socket;
   WebSocket? _assistantSocket;
+  String? _assistantToken;
   StreamSubscription<dynamic>? _assistantSubscription;
   final StreamController<SocketEventMessage> _eventController =
       StreamController<SocketEventMessage>.broadcast();
@@ -68,15 +72,17 @@ class SocketManager extends ChangeNotifier {
     debugPrint('[SocketManager] $message');
   }
 
-  String _redactedUri(Uri uri) {
-    final queryParameters = Map<String, String>.from(uri.queryParameters);
-    final token = queryParameters['token'];
-    if (token != null && token.isNotEmpty) {
-      queryParameters['token'] =
-          '${token.substring(0, token.length.clamp(0, 8))}...';
-    }
-    return uri.replace(queryParameters: queryParameters).toString();
-  }
+  Object _assistantConnectionError(Object error) => switch (error) {
+    WebSocketException() => WebSocketException(
+      'Assistant socket connection failed.',
+      error.httpStatusCode,
+    ),
+    TimeoutException() => TimeoutException(
+      'Assistant socket connection timed out.',
+      error.duration,
+    ),
+    _ => StateError('Assistant socket connection failed.'),
+  };
 
   Future<void> connectAssistantSocket({
     required String token,
@@ -97,13 +103,9 @@ class SocketManager extends ChangeNotifier {
       throw error;
     }
 
-    final nextSocketUrl = Uri.parse(
-      _assistantBaseUrl,
-    ).replace(queryParameters: <String, String>{'token': trimmedToken});
-    final existingAssistantSocket = _assistantSocket;
-    if (existingAssistantSocket != null &&
+    if (_assistantSocket != null &&
         _status == SocketConnectionStatus.connected &&
-        _socketUrl == nextSocketUrl.toString()) {
+        _assistantToken == trimmedToken) {
       _log(
         'connectAssistantSocket skipped: assistant socket already connected',
       );
@@ -113,12 +115,12 @@ class SocketManager extends ChangeNotifier {
     final generation = ++_assistantSocketGeneration;
     await disconnectAssistantSocket(invalidateGeneration: false);
 
-    final uri = nextSocketUrl;
+    final uri = _assistantUri.replace(queryParameters: {'token': trimmedToken});
 
-    _socketUrl = uri.toString();
+    _socketUrl = _assistantUri.toString();
     _lastError = null;
     _timeout = timeout;
-    _log('Connecting assistant socket to ${_redactedUri(uri)}');
+    _log('Connecting assistant socket to $_socketUrl');
     _updateStatus(SocketConnectionStatus.connecting);
 
     try {
@@ -131,6 +133,7 @@ class SocketManager extends ChangeNotifier {
         return;
       }
       _assistantSocket = webSocket;
+      _assistantToken = trimmedToken;
       _log(
         'Assistant socket connected. readyState=${webSocket.readyState}, protocol=${webSocket.protocol}',
       );
@@ -154,13 +157,14 @@ class SocketManager extends ChangeNotifier {
         },
         onError: (Object error, StackTrace stackTrace) {
           if (!_isCurrentAssistantSocket(webSocket, generation)) {
-            _log('Ignoring stale assistant socket error: $error');
+            _log('Ignoring stale assistant socket error');
             return;
           }
-          _log('Assistant socket stream error: $error');
-          _lastError = error;
+          final safeError = _assistantConnectionError(error);
+          _log('Assistant socket stream error: $safeError');
+          _lastError = safeError;
           _updateStatus(SocketConnectionStatus.error);
-          _errorController.add(error);
+          _errorController.add(safeError);
         },
         onDone: () {
           if (!_isCurrentAssistantSocket(webSocket, generation)) {
@@ -174,6 +178,7 @@ class SocketManager extends ChangeNotifier {
           );
           _assistantSubscription = null;
           _assistantSocket = null;
+          _assistantToken = null;
           _updateStatus(SocketConnectionStatus.disconnected);
           _eventController.add(
             SocketEventMessage(
@@ -184,14 +189,18 @@ class SocketManager extends ChangeNotifier {
         },
         cancelOnError: false,
       );
-    } catch (error) {
-      _log('Assistant socket connection failed: $error');
-      _lastError = error;
-      _assistantSocket = null;
-      _assistantSubscription = null;
-      _updateStatus(SocketConnectionStatus.error);
-      _errorController.add(_lastError!);
-      rethrow;
+    } catch (error, stackTrace) {
+      final safeError = _assistantConnectionError(error);
+      if (generation == _assistantSocketGeneration) {
+        _log('Assistant socket connection failed: $safeError');
+        _lastError = safeError;
+        _assistantSocket = null;
+        _assistantToken = null;
+        _assistantSubscription = null;
+        _updateStatus(SocketConnectionStatus.error);
+        _errorController.add(safeError);
+      }
+      Error.throwWithStackTrace(safeError, stackTrace);
     }
   }
 
@@ -397,6 +406,7 @@ class SocketManager extends ChangeNotifier {
     final activeSocket = _assistantSocket;
     final subscription = _assistantSubscription;
     _assistantSocket = null;
+    _assistantToken = null;
     _assistantSubscription = null;
 
     await subscription?.cancel();
