@@ -1,3 +1,5 @@
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -81,7 +83,7 @@ void main() {
       expect(navigatorKey.currentState!.canPop(), isFalse);
       expect(
         tester.getSemantics(find.bySemanticsLabel(destination.$1)).flagsCollection.isSelected,
-        isTrue,
+        Tristate.isTrue,
       );
     }
 
@@ -175,7 +177,7 @@ void main() {
       expect(_tab(destination.$1), findsOneWidget);
       expect(
         tester.getSemantics(find.bySemanticsLabel(destination.$1)).flagsCollection.isEnabled,
-        isTrue,
+        Tristate.isTrue,
       );
       await tester.tap(_tab(destination.$1));
       expect(selections.last, destination.$2);

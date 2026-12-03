@@ -148,19 +148,19 @@ void main() {
     await harness.dispose(tester);
   });
 
-  testWidgets('sandbox drawer pages support system Back without changing tabs', (tester) async {
+  testWidgets('owner drawer pages support system Back without changing tabs', (tester) async {
     AppManager.instance.updateCurrentUser(User(uuid: 'owner', isOwner: true));
     final harness = _NavigationHarness();
     await tester.pumpWidget(harness.build());
     await tester.pumpAndSettle();
     for (final label in [
+      AppStrings.homeDocumentCenter,
       AppStrings.homeSeatProfiles,
       AppStrings.homePaygrades,
       AppStrings.homeDepartments,
     ]) {
       await tester.tap(find.byTooltip('Open navigation menu'));
       await tester.pumpAndSettle();
-      expect(find.text(AppStrings.homeDocumentCenter), findsNothing);
       await tester.tap(find.text(label));
       await tester.pumpAndSettle();
       expect(find.byType(AppBottomNavBar), findsNothing);
@@ -289,9 +289,8 @@ void main() {
     }
   });
 
-  testWidgets('all four tabs switch pages in Sandbox and retain the bar', (tester) async {
+  testWidgets('all four tabs switch pages for an owner without an organisation', (tester) async {
     AppManager.instance.updateCurrentUser(User(uuid: 'owner', isOwner: true));
-    expect(AppManager.instance.usesParentApiEndpoints, isTrue);
     final harness = _NavigationHarness();
     await tester.pumpWidget(harness.build());
     await tester.pumpAndSettle();
@@ -314,9 +313,7 @@ void main() {
     await harness.dispose(tester);
   });
 
-  test('the shell allows all four Sandbox tabs and rejects unsupported menus', () {
-    AppManager.instance.updateCurrentUser(User(uuid: 'owner', isOwner: true));
-    expect(AppManager.instance.usesParentApiEndpoints, isTrue);
+  test('the shell registers the four tabs and ignores standalone routes', () {
     final route =
         AppRouter.onGenerateRoute(const RouteSettings(name: AppRouter.trainingLibrary))
             as MainNavigationRoute;

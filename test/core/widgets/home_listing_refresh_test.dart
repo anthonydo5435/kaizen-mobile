@@ -19,6 +19,7 @@ import 'package:kaizenteams/features/check_in/presentation/providers/check_in_co
 import 'package:kaizenteams/features/check_in/presentation/providers/performance_snapshot_controller.dart';
 import 'package:kaizenteams/features/login/domain/entities/user.dart';
 import 'package:kaizenteams/features/training/presentation/controllers/training_library_controller.dart';
+import 'package:kaizenteams/features/training/presentation/widgets/training_library_content.dart';
 import 'package:kaizenteams/routes/app_router.dart';
 
 import '../../features/training/fixtures/training_library_fixtures.dart';
@@ -107,7 +108,7 @@ void main() {
           }
           final context = tester.element(field);
           if (scenario.route == AppRouter.trainingLibrary) {
-            final controller = context.read<TrainingLibraryController>();
+            final controller = _libraryController(tester);
             if (scenario.grid) {
               await controller.changeViewMode(TrainingLibraryViewMode.grid);
             }
@@ -191,7 +192,7 @@ void main() {
             );
             expect(controller.selectedJobTitle, 'Seat');
           } else {
-            final controller = context.read<TrainingLibraryController>();
+            final controller = _libraryController(tester);
             expect(
               controller.selectedSeatId,
               '2a685b4e-5642-4faa-8201-20e2896b2c5b',
@@ -260,9 +261,7 @@ void main() {
       await tester.drag(scrolling, const Offset(0, 300));
       await tester.pumpAndSettle();
       expect(find.text('Before'), findsOneWidget);
-      final controller = tester
-          .element(scrolling)
-          .read<TrainingLibraryController>();
+      final controller = _libraryController(tester);
       expect(controller.isRefreshing, isFalse);
       respond = (request) async => _response(request, 'After');
       await tester.drag(scrolling, const Offset(0, 300));
@@ -273,6 +272,10 @@ void main() {
     }, () => client);
   });
 }
+
+TrainingLibraryController _libraryController(WidgetTester tester) => tester
+    .widget<TrainingLibraryContent>(find.byType(TrainingLibraryContent))
+    .controller;
 
 Future<void> _pumpHome(WidgetTester tester, String route) async {
   tester.view.physicalSize = const Size(390, 844);
