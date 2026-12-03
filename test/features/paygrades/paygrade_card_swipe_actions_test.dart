@@ -48,6 +48,20 @@ void main() {
     }
   }
 
+  testWidgets('detail cards and back arrow match the listing inset', (tester) async {
+    await openScreen(tester);
+    final screen = tester.getRect(find.byType(Scaffold));
+    final card = tester.getRect(find.byType(AppSwipeRevealAction).first);
+    final backButton = tester.widget<IconButton>(find.byType(IconButton).first);
+    final backArrow = tester.getRect(find.byWidget(backButton.icon));
+    final title = tester.getCenter(find.text(AppStrings.paygradesDetailsTitle));
+
+    expect(card.left, screen.left + 8);
+    expect(card.right, screen.right - 8);
+    expect(backArrow.left, card.left);
+    expect(title.dx, screen.center.dx);
+  });
+
   for (final ancillary in [false, true]) {
     final tab = ancillary ? 'ancillary' : 'primary';
 

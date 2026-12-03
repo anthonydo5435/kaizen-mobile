@@ -25,7 +25,6 @@ import 'paygrade_entry_sheet.dart';
 import 'paygrade_generate_sheet.dart';
 import 'paygrade_share_dialogue.dart';
 
-
 class PaygradeDetailScreen extends StatelessWidget {
   const PaygradeDetailScreen({super.key, required this.paygradeId, this.getPaygradesUseCase});
 
@@ -68,7 +67,7 @@ class PaygradeDetailView extends StatelessWidget {
       body: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: const EdgeInsets.fromLTRB(8, 8, 8, 24),
           child: ListenableBuilder(
             listenable: AppManager.instance,
             builder: (context, _) {
@@ -180,6 +179,11 @@ class PaygradeDetailView extends StatelessWidget {
       children: [
         IconButton(
           onPressed: () => _goBack(context),
+          alignment: Alignment.centerLeft,
+          padding: EdgeInsets.zero,
+          style: const ButtonStyle(
+            minimumSize: WidgetStatePropertyAll(Size.square(kMinInteractiveDimension)),
+          ),
           icon: SvgPicture.asset(
             '${AppStrings.imagePath}back.svg',
             width: 24,
@@ -196,7 +200,7 @@ class PaygradeDetailView extends StatelessWidget {
             fontWeight: FontWeight.w500,
           ),
         ),
-        const SizedBox(width: 48),
+        const SizedBox(width: kMinInteractiveDimension),
       ],
     );
   }
@@ -466,6 +470,10 @@ class _PaygradeEntryCard extends StatefulWidget {
 class _PaygradeEntryCardState extends State<_PaygradeEntryCard> {
   final ValueNotifier<bool> _isExpanded = ValueNotifier(false);
 
+  void _toggleExpansion() {
+    _isExpanded.value = !_isExpanded.value;
+  }
+
   @override
   void dispose() {
     _isExpanded.dispose();
@@ -486,6 +494,7 @@ class _PaygradeEntryCardState extends State<_PaygradeEntryCard> {
     final paygradePrefix = _buildPaygradePrefix(cleanedTitle, widget.rowNumber);
     final cardTitle = '$paygradePrefix: $cleanedTitle';
     final card = Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.surfaceDark,
@@ -545,7 +554,7 @@ class _PaygradeEntryCardState extends State<_PaygradeEntryCard> {
         label: isExpanded ? AppStrings.paygradesShowLessAction : AppStrings.paygradesShowMoreAction,
         color: AppColors.secondaryColor,
       ),
-      onLeadingActionTap: () => _isExpanded.value = !isExpanded,
+      onLeadingActionTap: _toggleExpansion,
       actionBuilder: canEdit || canDelete
           ? (context, close) => Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -582,7 +591,11 @@ class _PaygradeEntryCardState extends State<_PaygradeEntryCard> {
               ],
             )
           : null,
-      child: card,
+      child: InkWell(
+        onTap: widget.isDeleting ? null : _toggleExpansion,
+        borderRadius: BorderRadius.circular(12),
+        child: card,
+      ),
     );
   }
 
@@ -610,11 +623,11 @@ class _PaygradeEntryCardState extends State<_PaygradeEntryCard> {
   }
 
   Widget _buildRow(String label, String value) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Wrap(
+      spacing: 6,
+      runSpacing: 2,
       children: [
         AppTextView.body2(label, color: AppColors.textSecondary),
-        SizedBox(width: 6),
         AppTextView.body2(
           value,
           textAlign: TextAlign.end,
