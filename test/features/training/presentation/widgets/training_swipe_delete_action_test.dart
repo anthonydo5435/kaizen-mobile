@@ -140,7 +140,10 @@ void main() {
       ),
     );
 
-    await tester.drag(find.byType(TrainingSwipeDeleteAction), const Offset(-180, 0));
+    // The text field owns text-selection gestures. Swipe from the row padding.
+    final swipeStart =
+        tester.getTopRight(find.byType(TrainingSwipeDeleteAction)) + const Offset(-8, 8);
+    await tester.dragFrom(swipeStart, const Offset(-180, 0));
     await tester.pumpAndSettle();
     await tester.tap(deleteAction());
     await tester.pumpAndSettle();
@@ -152,7 +155,7 @@ void main() {
     expect(input.text, 'Keep this option');
     expect(removals, 0);
 
-    await tester.drag(find.byType(TrainingSwipeDeleteAction), const Offset(-180, 0));
+    await tester.dragFrom(swipeStart, const Offset(-180, 0));
     await tester.pumpAndSettle();
     await tester.tap(deleteAction());
     await tester.pumpAndSettle();

@@ -66,10 +66,11 @@ void main() {
           final controller = tester
               .element(find.text(AppStrings.trainingCc))
               .read<ComplianceVideoController>();
+          const fullCaption = 'First second\nthird fourth';
           controller.updatePlaybackPosition(Duration.zero);
           await tester.pump();
           expect(_captionText('First'), findsOneWidget);
-          expect(_captionText('First second\nthird fourth'), findsNothing);
+          expect(_captionText(fullCaption), findsNothing);
 
           await tester.pump(const Duration(seconds: 2));
           expect(_captionText('First'), findsOneWidget);
@@ -81,15 +82,24 @@ void main() {
           expect(_captionText('First second'), findsOneWidget);
           controller.updatePlaybackPosition(const Duration(milliseconds: 2500));
           await tester.pump();
-          expect(_captionText('First second\nthird'), findsOneWidget);
+          expect(
+            _captionText(isEditor ? 'third' : 'First second\nthird'),
+            findsOneWidget,
+          );
           controller.updatePlaybackPosition(const Duration(milliseconds: 3750));
           await tester.pump();
-          expect(_captionText('First second\nthird fourth'), findsOneWidget);
+          final revealedCaption = _captionText(
+            isEditor ? 'third fourth' : fullCaption,
+          );
+          expect(revealedCaption, findsOneWidget);
+          if (isEditor) {
+            expect(tester.widget<Text>(revealedCaption).maxLines, 1);
+          }
 
           controller.updatePlaybackPosition(const Duration(seconds: 5));
           await tester.pump();
           expect(_captionText('Next'), findsOneWidget);
-          expect(_captionText('First second\nthird fourth'), findsNothing);
+          expect(revealedCaption, findsNothing);
 
           await tester.tap(find.text(AppStrings.trainingViewTranscript));
           await tester.pump();
@@ -170,6 +180,8 @@ Future<http.Response> _lessonResponse(http.Request request) async {
     };
   } else if (endpoint == ApiEndPoints.lmsPublicLink('description')) {
     response = {'active': false};
+  } else if (endpoint == ApiEndPoints.latestBackgroundJob) {
+    response = {'job': null};
   } else {
     throw StateError('Unexpected API request: $endpoint');
   }
