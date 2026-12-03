@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
-import 'package:sparrowkaizen/core/constants/app_colors.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/widgets/fast_circular_progress.dart';
-import 'package:sparrowkaizen/features/compliance/domain/entities/compliance_track_item_detail.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/pages/training/compliance_video_screen.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/providers/compliance_video_controller.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/widgets/compliance_video_player.dart';
+import 'package:kaizenteams/core/constants/app_colors.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/widgets/fast_circular_progress.dart';
+import 'package:kaizenteams/features/compliance/domain/entities/compliance_track_item_detail.dart';
+import 'package:kaizenteams/features/compliance/presentation/pages/training/compliance_video_screen.dart';
+import 'package:kaizenteams/features/compliance/presentation/providers/compliance_video_controller.dart';
+import 'package:kaizenteams/features/compliance/presentation/widgets/compliance_video_player.dart';
 
 void main() {
   testWidgets('moves the purple highlight with playback and backward seeks', (

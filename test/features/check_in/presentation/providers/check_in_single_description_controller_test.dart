@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/features/check_in/data/models/audit_description_audit_model.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/audit_description_audit.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/subordinate_profile_job.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/check_in_controller.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/check_in_media_upload_controller.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/check_in_single_description_controller.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/features/check_in/data/models/audit_description_audit_model.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/audit_description_audit.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/subordinate_profile_job.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/check_in_controller.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/check_in_media_upload_controller.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/check_in_single_description_controller.dart';
 
 import '../../support/single_description_fixtures.dart';
 

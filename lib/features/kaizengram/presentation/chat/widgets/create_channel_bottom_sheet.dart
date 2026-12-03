@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:sparrowkaizen/core/widgets/paid_features_unavailable_dialog.dart';
+import 'package:kaizenteams/core/widgets/paid_features_unavailable_dialog.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/widgets/app_text_view.dart';
@@ -9,7 +9,7 @@ import '../../../../../core/widgets/app_keyboard_bottom_sheet_surface.dart';
 import '../../widgets/kaizengram_notifier_state.dart';
 import '../providers/kaizengram_chat_controller.dart';
 import 'chat_module_ui.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
 
 class CreateChannelBottomSheet extends StatefulWidget {
   const CreateChannelBottomSheet({super.key, required this.controller});

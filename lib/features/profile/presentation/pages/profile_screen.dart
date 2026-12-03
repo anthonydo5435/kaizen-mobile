@@ -4,10 +4,10 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import 'package:sparrowkaizen/core/utils/custom_functions.dart';
-import 'package:sparrowkaizen/core/widgets/fast_circular_progress.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
-import 'package:sparrowkaizen/features/profile/presentation/providers/profile_controller.dart';
+import 'package:kaizenteams/core/utils/custom_functions.dart';
+import 'package:kaizenteams/core/widgets/fast_circular_progress.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/features/profile/presentation/providers/profile_controller.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_strings.dart';

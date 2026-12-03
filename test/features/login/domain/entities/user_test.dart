@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
 
 import '../../support/user_detail_fixtures.dart';
 

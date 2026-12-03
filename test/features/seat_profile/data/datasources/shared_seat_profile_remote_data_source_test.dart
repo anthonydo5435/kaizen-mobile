@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/network/api_processor.dart';
-import 'package:sparrowkaizen/features/seat_profile/data/datasources/seat_profile_remote_data_source.dart';
+import 'package:kaizenteams/core/network/api_processor.dart';
+import 'package:kaizenteams/features/seat_profile/data/datasources/seat_profile_remote_data_source.dart';
 
 void main() {
   test('shared seat profile uses the public content endpoint', () async {

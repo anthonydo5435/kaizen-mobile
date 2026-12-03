@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:sparrowkaizen/core/constants/app_colors.dart';
+import 'package:kaizenteams/core/constants/app_colors.dart';
 
 import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/widgets/app_button.dart';

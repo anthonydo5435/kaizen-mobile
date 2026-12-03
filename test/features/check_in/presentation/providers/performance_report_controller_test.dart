@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/audit_member.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/performance_report.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/check_in_controller.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/performance_report_controller.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/audit_member.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/performance_report.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/check_in_controller.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/performance_report_controller.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
 
 import '../../support/performance_report_fixtures.dart';
 

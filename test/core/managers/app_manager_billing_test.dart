@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/managers/models/company_details.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/managers/models/company_details.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

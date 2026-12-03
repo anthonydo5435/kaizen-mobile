@@ -1,8 +1,8 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/compliance/data/repositories/compliance_document_media_repository_impl.dart';
-import 'package:sparrowkaizen/features/compliance/domain/repositories/compliance_document_media_repository.dart';
-import 'package:sparrowkaizen/features/kaizengram/presentation/kaizengram_message_attachment.dart';
+import 'package:kaizenteams/features/compliance/data/repositories/compliance_document_media_repository_impl.dart';
+import 'package:kaizenteams/features/compliance/domain/repositories/compliance_document_media_repository.dart';
+import 'package:kaizenteams/features/kaizengram/presentation/kaizengram_message_attachment.dart';
 
 void main() {
   late FilePickerPlatform originalPicker;

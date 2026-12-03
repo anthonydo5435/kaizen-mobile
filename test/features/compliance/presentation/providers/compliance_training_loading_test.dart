@@ -1,20 +1,20 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/compliance/domain/entities/compliance_quiz.dart';
-import 'package:sparrowkaizen/features/compliance/domain/entities/compliance_quiz_result.dart';
-import 'package:sparrowkaizen/features/compliance/domain/entities/compliance_track_item_detail.dart';
-import 'package:sparrowkaizen/features/compliance/domain/entities/learning_module_detail_track.dart';
-import 'package:sparrowkaizen/features/compliance/domain/repositories/compliance_repository.dart';
-import 'package:sparrowkaizen/features/compliance/domain/usecases/get_compliance_quiz_result_usecase.dart';
-import 'package:sparrowkaizen/features/compliance/domain/usecases/get_compliance_quiz_usecase.dart';
-import 'package:sparrowkaizen/features/compliance/domain/usecases/get_compliance_track_item_detail_usecase.dart';
-import 'package:sparrowkaizen/features/compliance/domain/usecases/get_compliance_tracks_usecase.dart';
-import 'package:sparrowkaizen/features/compliance/domain/usecases/pause_compliance_quiz_usecase.dart';
-import 'package:sparrowkaizen/features/compliance/domain/usecases/start_compliance_quiz_usecase.dart';
-import 'package:sparrowkaizen/features/compliance/domain/usecases/submit_compliance_quiz_usecase.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/providers/compliance_quiz_controller.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/providers/compliance_training_controller.dart';
+import 'package:kaizenteams/features/compliance/domain/entities/compliance_quiz.dart';
+import 'package:kaizenteams/features/compliance/domain/entities/compliance_quiz_result.dart';
+import 'package:kaizenteams/features/compliance/domain/entities/compliance_track_item_detail.dart';
+import 'package:kaizenteams/features/compliance/domain/entities/learning_module_detail_track.dart';
+import 'package:kaizenteams/features/compliance/domain/repositories/compliance_repository.dart';
+import 'package:kaizenteams/features/compliance/domain/usecases/get_compliance_quiz_result_usecase.dart';
+import 'package:kaizenteams/features/compliance/domain/usecases/get_compliance_quiz_usecase.dart';
+import 'package:kaizenteams/features/compliance/domain/usecases/get_compliance_track_item_detail_usecase.dart';
+import 'package:kaizenteams/features/compliance/domain/usecases/get_compliance_tracks_usecase.dart';
+import 'package:kaizenteams/features/compliance/domain/usecases/pause_compliance_quiz_usecase.dart';
+import 'package:kaizenteams/features/compliance/domain/usecases/start_compliance_quiz_usecase.dart';
+import 'package:kaizenteams/features/compliance/domain/usecases/submit_compliance_quiz_usecase.dart';
+import 'package:kaizenteams/features/compliance/presentation/providers/compliance_quiz_controller.dart';
+import 'package:kaizenteams/features/compliance/presentation/providers/compliance_training_controller.dart';
 
 void main() {
   test('starts video detail and track requests together', () async {

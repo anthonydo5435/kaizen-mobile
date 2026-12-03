@@ -4,11 +4,11 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/features/compliance/data/repositories/compliance_document_media_repository_impl.dart';
-import 'package:sparrowkaizen/features/compliance/domain/repositories/compliance_document_media_repository.dart';
-import 'package:sparrowkaizen/features/compliance/domain/usecases/pick_compliance_document_file_usecase.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/providers/compliance_document_media_controller.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/features/compliance/data/repositories/compliance_document_media_repository_impl.dart';
+import 'package:kaizenteams/features/compliance/domain/repositories/compliance_document_media_repository.dart';
+import 'package:kaizenteams/features/compliance/domain/usecases/pick_compliance_document_file_usecase.dart';
+import 'package:kaizenteams/features/compliance/presentation/providers/compliance_document_media_controller.dart';
 
 void main() {
   late _ImagePicker picker;

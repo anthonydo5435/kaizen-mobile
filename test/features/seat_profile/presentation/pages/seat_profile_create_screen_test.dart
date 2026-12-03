@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/managers/models/company_billing_details.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/core/widgets/app_ai_generate_button.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
-import 'package:sparrowkaizen/features/seat_profile/presentation/models/seat_profile_form_initial_data.dart';
-import 'package:sparrowkaizen/features/seat_profile/presentation/pages/seat_profile_create_screen.dart';
-import 'package:sparrowkaizen/features/seat_profile/presentation/pages/seat_profile_manage_categories_sheet.dart';
-import 'package:sparrowkaizen/features/seat_profile/presentation/providers/seat_profile_create_controller.dart';
-import 'package:sparrowkaizen/routes/app_router.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/managers/models/company_billing_details.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/widgets/app_ai_generate_button.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/features/seat_profile/presentation/models/seat_profile_form_initial_data.dart';
+import 'package:kaizenteams/features/seat_profile/presentation/pages/seat_profile_create_screen.dart';
+import 'package:kaizenteams/features/seat_profile/presentation/pages/seat_profile_manage_categories_sheet.dart';
+import 'package:kaizenteams/features/seat_profile/presentation/providers/seat_profile_create_controller.dart';
+import 'package:kaizenteams/routes/app_router.dart';
 
 import '../../support/seat_profile_create_fixtures.dart';
 

@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/managers/models/company_billing_details.dart';
-import 'package:sparrowkaizen/core/constants/app_colors.dart';
-import 'package:sparrowkaizen/core/widgets/app_button.dart';
-import 'package:sparrowkaizen/core/widgets/app_gradient_action_button.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/pages/check_in_single_description.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/check_in_controller.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/audit_description_audit.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/managers/models/company_billing_details.dart';
+import 'package:kaizenteams/core/constants/app_colors.dart';
+import 'package:kaizenteams/core/widgets/app_button.dart';
+import 'package:kaizenteams/core/widgets/app_gradient_action_button.dart';
+import 'package:kaizenteams/features/check_in/presentation/pages/check_in_single_description.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/check_in_controller.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/audit_description_audit.dart';
 
 import '../../support/single_description_fixtures.dart';
 

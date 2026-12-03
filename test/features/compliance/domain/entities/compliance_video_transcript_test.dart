@@ -1,6 +1,6 @@
 // ignore_for_file: depend_on_referenced_packages
 
-import 'package:sparrowkaizen/features/compliance/domain/entities/compliance_video_transcript.dart';
+import 'package:kaizenteams/features/compliance/domain/entities/compliance_video_transcript.dart';
 import 'package:test/test.dart';
 
 void main() {

@@ -6,11 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_sop_editor_controller.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_sop_engine_controller.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_tab_navigation_controller.dart';
-import 'package:sparrowkaizen/features/training/presentation/widgets/training_tab_view.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_sop_editor_controller.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_sop_engine_controller.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_tab_navigation_controller.dart';
+import 'package:kaizenteams/features/training/presentation/widgets/training_tab_view.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 // The WebView package's platform test API is already installed transitively.
 // ignore: depend_on_referenced_packages

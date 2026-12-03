@@ -2,25 +2,25 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/widgets/app_button.dart';
-import 'package:sparrowkaizen/core/widgets/app_overlay_close_button.dart';
-import 'package:sparrowkaizen/core/widgets/fast_circular_progress.dart';
-import 'package:sparrowkaizen/features/training/domain/repositories/training_library_repository.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/entities/department.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/entities/seat_profile_detail.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/repositories/seat_profile_repository.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/usecases/get_seat_profiles_usecase.dart';
-import 'package:sparrowkaizen/features/training/domain/entities/training_library_module.dart';
-import 'package:sparrowkaizen/features/training/domain/entities/training_library_page.dart';
-import 'package:sparrowkaizen/features/training/domain/usecases/get_training_library_modules_usecase.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_library_controller.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_library_lesson_visibility_controller.dart';
-import 'package:sparrowkaizen/features/training/presentation/widgets/training_library_department_selection_sheet.dart';
-import 'package:sparrowkaizen/features/training/presentation/widgets/training_library_lesson_visibility_sheet.dart';
-import 'package:sparrowkaizen/features/training/presentation/widgets/training_library_seat_selection_sheet.dart';
-import 'package:sparrowkaizen/features/training/presentation/widgets/training_library_selection_sheet.dart';
-import 'package:sparrowkaizen/features/training/presentation/widgets/training_selection_step_field.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/widgets/app_button.dart';
+import 'package:kaizenteams/core/widgets/app_overlay_close_button.dart';
+import 'package:kaizenteams/core/widgets/fast_circular_progress.dart';
+import 'package:kaizenteams/features/training/domain/repositories/training_library_repository.dart';
+import 'package:kaizenteams/features/seat_profile/domain/entities/department.dart';
+import 'package:kaizenteams/features/seat_profile/domain/entities/seat_profile_detail.dart';
+import 'package:kaizenteams/features/seat_profile/domain/repositories/seat_profile_repository.dart';
+import 'package:kaizenteams/features/seat_profile/domain/usecases/get_seat_profiles_usecase.dart';
+import 'package:kaizenteams/features/training/domain/entities/training_library_module.dart';
+import 'package:kaizenteams/features/training/domain/entities/training_library_page.dart';
+import 'package:kaizenteams/features/training/domain/usecases/get_training_library_modules_usecase.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_library_controller.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_library_lesson_visibility_controller.dart';
+import 'package:kaizenteams/features/training/presentation/widgets/training_library_department_selection_sheet.dart';
+import 'package:kaizenteams/features/training/presentation/widgets/training_library_lesson_visibility_sheet.dart';
+import 'package:kaizenteams/features/training/presentation/widgets/training_library_seat_selection_sheet.dart';
+import 'package:kaizenteams/features/training/presentation/widgets/training_library_selection_sheet.dart';
+import 'package:kaizenteams/features/training/presentation/widgets/training_selection_step_field.dart';
 
 void main() {
   for (final selectSeat in [true, false]) {

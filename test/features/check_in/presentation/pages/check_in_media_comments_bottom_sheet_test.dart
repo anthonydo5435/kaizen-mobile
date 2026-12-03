@@ -5,11 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/network/api_processor.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/audit_description_audit.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/pages/check_in_media_comments_bottom_sheet.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/network/api_processor.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/audit_description_audit.dart';
+import 'package:kaizenteams/features/check_in/presentation/pages/check_in_media_comments_bottom_sheet.dart';
 
 void main() {
   final saved = <Map<String, dynamic>>[];

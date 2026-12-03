@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/widgets/fast_circular_progress.dart';
-import 'package:sparrowkaizen/features/training/domain/entities/seat_description_training.dart';
-import 'package:sparrowkaizen/features/training/presentation/pages/shared_lesson_details_screen.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_module_controller.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/widgets/fast_circular_progress.dart';
+import 'package:kaizenteams/features/training/domain/entities/seat_description_training.dart';
+import 'package:kaizenteams/features/training/presentation/pages/shared_lesson_details_screen.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_module_controller.dart';
 
 import '../../fixtures/tiptap_sop_fixture.dart';
 

@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/widgets/fast_circular_progress.dart';
-import 'package:sparrowkaizen/core/widgets/paid_features_unavailable_dialog.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/pages/training/certificate_screen.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/pages/training/quiz_result_dialogue.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/widgets/fast_circular_progress.dart';
+import 'package:kaizenteams/core/widgets/paid_features_unavailable_dialog.dart';
+import 'package:kaizenteams/features/compliance/presentation/pages/training/certificate_screen.dart';
+import 'package:kaizenteams/features/compliance/presentation/pages/training/quiz_result_dialogue.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_strings.dart';

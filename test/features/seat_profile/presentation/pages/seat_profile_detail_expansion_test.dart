@@ -7,22 +7,22 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/constants/app_colors.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/managers/models/company_billing_details.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/core/widgets/app_overlay_close_button.dart';
-import 'package:sparrowkaizen/core/widgets/app_swipe_reveal_action.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/entities/department.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/entities/seat_profile_detail.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/usecases/get_seat_profiles_usecase.dart';
-import 'package:sparrowkaizen/features/seat_profile/presentation/pages/seat_profile_descriptions_screen.dart';
-import 'package:sparrowkaizen/features/seat_profile/presentation/pages/seat_profile_detail_screen.dart';
-import 'package:sparrowkaizen/features/seat_profile/presentation/pages/shared_seat_profile_screen.dart';
-import 'package:sparrowkaizen/features/seat_profile/presentation/providers/seat_profile_detail_controller.dart';
-import 'package:sparrowkaizen/routes/app_router.dart';
+import 'package:kaizenteams/core/constants/app_colors.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/managers/models/company_billing_details.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/widgets/app_overlay_close_button.dart';
+import 'package:kaizenteams/core/widgets/app_swipe_reveal_action.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/features/seat_profile/domain/entities/department.dart';
+import 'package:kaizenteams/features/seat_profile/domain/entities/seat_profile_detail.dart';
+import 'package:kaizenteams/features/seat_profile/domain/usecases/get_seat_profiles_usecase.dart';
+import 'package:kaizenteams/features/seat_profile/presentation/pages/seat_profile_descriptions_screen.dart';
+import 'package:kaizenteams/features/seat_profile/presentation/pages/seat_profile_detail_screen.dart';
+import 'package:kaizenteams/features/seat_profile/presentation/pages/shared_seat_profile_screen.dart';
+import 'package:kaizenteams/features/seat_profile/presentation/providers/seat_profile_detail_controller.dart';
+import 'package:kaizenteams/routes/app_router.dart';
 
 void main() {
   setUp(() async {

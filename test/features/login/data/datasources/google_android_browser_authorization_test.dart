@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/login/data/datasources/google_authorization_data_source.dart';
-import 'package:sparrowkaizen/features/login/data/datasources/google_oauth_configuration.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/google_authorization.dart';
+import 'package:kaizenteams/features/login/data/datasources/google_authorization_data_source.dart';
+import 'package:kaizenteams/features/login/data/datasources/google_oauth_configuration.dart';
+import 'package:kaizenteams/features/login/domain/entities/google_authorization.dart';
 
 const _browser = MethodChannel('kaizenteams/google_browser_authorization');
 

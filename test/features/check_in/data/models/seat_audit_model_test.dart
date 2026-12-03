@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/check_in/data/models/audit_details_model.dart';
-import 'package:sparrowkaizen/features/check_in/data/models/seat_audit_model.dart';
+import 'package:kaizenteams/features/check_in/data/models/audit_details_model.dart';
+import 'package:kaizenteams/features/check_in/data/models/seat_audit_model.dart';
 
 void main() {
   test(

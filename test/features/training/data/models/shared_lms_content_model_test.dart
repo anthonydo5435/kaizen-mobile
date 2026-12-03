@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/training/data/models/shared_lms_content_model.dart';
+import 'package:kaizenteams/features/training/data/models/shared_lms_content_model.dart';
 
 void main() {
   test(

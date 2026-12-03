@@ -7,7 +7,7 @@ import '../../widgets/kaizengram_notifier_state.dart';
 import '../providers/kaizengram_chat_controller.dart';
 import 'chat_module_ui.dart';
 import 'chat_user_initial_avatar.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
 
 class AddPeopleBottomSheet extends StatefulWidget {
   const AddPeopleBottomSheet({super.key, required this.controller});

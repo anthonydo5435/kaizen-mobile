@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sparrowkaizen/features/training/presentation/widgets/training_library_lesson_search_bar.dart';
+import 'package:kaizenteams/features/training/presentation/widgets/training_library_lesson_search_bar.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_strings.dart';

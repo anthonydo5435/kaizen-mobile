@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/network/api_endpoints.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/check_in_media_comment_video_controller.dart';
+import 'package:kaizenteams/core/network/api_endpoints.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/check_in_media_comment_video_controller.dart';
 import 'package:video_player/video_player.dart';
 
 void main() {

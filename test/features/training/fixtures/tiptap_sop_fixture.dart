@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/utils/custom_functions.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_sop_editor_controller.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_sop_engine_controller.dart';
+import 'package:kaizenteams/core/utils/custom_functions.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_sop_editor_controller.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_sop_engine_controller.dart';
 import 'package:tiptap_flutter/tiptap_flutter.dart';
 
 /// Exercises the Training document surface without a native WebView in tests.

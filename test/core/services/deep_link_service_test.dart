@@ -5,13 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/core/services/deep_link_service.dart';
-import 'package:sparrowkaizen/features/auth/presentation/pages/forgot_password_screen.dart';
-import 'package:sparrowkaizen/features/auth/presentation/pages/set_password_screen.dart';
-import 'package:sparrowkaizen/features/auth/presentation/providers/set_password_controller.dart';
-import 'package:sparrowkaizen/routes/app_router.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/services/deep_link_service.dart';
+import 'package:kaizenteams/features/auth/presentation/pages/forgot_password_screen.dart';
+import 'package:kaizenteams/features/auth/presentation/pages/set_password_screen.dart';
+import 'package:kaizenteams/features/auth/presentation/providers/set_password_controller.dart';
+import 'package:kaizenteams/routes/app_router.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

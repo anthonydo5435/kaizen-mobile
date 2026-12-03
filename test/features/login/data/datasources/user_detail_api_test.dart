@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/network/api_endpoints.dart';
-import 'package:sparrowkaizen/core/network/api_error.dart';
-import 'package:sparrowkaizen/core/network/api_processor.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/features/login/data/datasources/auth_remote_data_source.dart';
-import 'package:sparrowkaizen/features/login/data/repositories/auth_repository_impl.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/login_response.dart';
-import 'package:sparrowkaizen/features/login/domain/usecases/login_session_usecase.dart';
-import 'package:sparrowkaizen/features/onboarding/presentation/providers/onboarding_controller.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/network/api_endpoints.dart';
+import 'package:kaizenteams/core/network/api_error.dart';
+import 'package:kaizenteams/core/network/api_processor.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/features/login/data/datasources/auth_remote_data_source.dart';
+import 'package:kaizenteams/features/login/data/repositories/auth_repository_impl.dart';
+import 'package:kaizenteams/features/login/domain/entities/login_response.dart';
+import 'package:kaizenteams/features/login/domain/usecases/login_session_usecase.dart';
+import 'package:kaizenteams/features/onboarding/presentation/providers/onboarding_controller.dart';
 
 import '../../support/user_detail_fixtures.dart';
 

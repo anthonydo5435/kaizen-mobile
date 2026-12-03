@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_module_controller.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_module_controller.dart';
 
 void main() {
   const firstParagraph = 'Standard Operating Procedure';

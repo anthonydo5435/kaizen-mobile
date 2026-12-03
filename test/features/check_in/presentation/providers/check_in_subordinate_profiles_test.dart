@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/features/check_in/data/models/audit_details_model.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/audit_details.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/seat_audit.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/subordinate_profile_job.dart';
-import 'package:sparrowkaizen/features/check_in/domain/repositories/audit_repository.dart';
-import 'package:sparrowkaizen/features/check_in/domain/usecases/get_audit_details_usecase.dart';
-import 'package:sparrowkaizen/features/check_in/domain/usecases/get_audit_overview_usecase.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/check_in_controller.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/features/check_in/data/models/audit_details_model.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/audit_details.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/seat_audit.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/subordinate_profile_job.dart';
+import 'package:kaizenteams/features/check_in/domain/repositories/audit_repository.dart';
+import 'package:kaizenteams/features/check_in/domain/usecases/get_audit_details_usecase.dart';
+import 'package:kaizenteams/features/check_in/domain/usecases/get_audit_overview_usecase.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/check_in_controller.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

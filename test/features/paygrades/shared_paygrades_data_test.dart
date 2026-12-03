@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/network/api_error.dart';
-import 'package:sparrowkaizen/core/network/api_processor.dart';
-import 'package:sparrowkaizen/features/paygrades/data/datasources/paygrade_remote_data_source.dart';
-import 'package:sparrowkaizen/features/paygrades/data/models/shared_paygrades_content_model.dart';
-import 'package:sparrowkaizen/features/paygrades/data/repositories/paygrade_repository_impl.dart';
-import 'package:sparrowkaizen/features/paygrades/domain/usecases/get_paygrades_usecase.dart';
+import 'package:kaizenteams/core/network/api_error.dart';
+import 'package:kaizenteams/core/network/api_processor.dart';
+import 'package:kaizenteams/features/paygrades/data/datasources/paygrade_remote_data_source.dart';
+import 'package:kaizenteams/features/paygrades/data/models/shared_paygrades_content_model.dart';
+import 'package:kaizenteams/features/paygrades/data/repositories/paygrade_repository_impl.dart';
+import 'package:kaizenteams/features/paygrades/domain/usecases/get_paygrades_usecase.dart';
 
 import 'shared_paygrades_fixture.dart';
 

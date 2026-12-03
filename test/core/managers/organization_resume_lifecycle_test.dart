@@ -5,17 +5,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/managers/models/company_details.dart';
-import 'package:sparrowkaizen/core/network/api_endpoints.dart';
-import 'package:sparrowkaizen/core/network/api_processor.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/core/services/deep_link_service.dart';
-import 'package:sparrowkaizen/core/widgets/billing_banner.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
-import 'package:sparrowkaizen/main.dart';
-import 'package:sparrowkaizen/routes/app_router.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/managers/models/company_details.dart';
+import 'package:kaizenteams/core/network/api_endpoints.dart';
+import 'package:kaizenteams/core/network/api_processor.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/services/deep_link_service.dart';
+import 'package:kaizenteams/core/widgets/billing_banner.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/main.dart';
+import 'package:kaizenteams/routes/app_router.dart';
 
 void main() {
   final requests = <String>[];

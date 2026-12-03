@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../core/widgets/app_confirmation_dialog.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
 
 class DeleteChannelConfirmationDialog extends StatelessWidget {
   const DeleteChannelConfirmationDialog({super.key, required this.channelName});

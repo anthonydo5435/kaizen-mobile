@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/entities/department.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/entities/seat_profile_creation_result.dart';
-import 'package:sparrowkaizen/features/seat_profile/presentation/providers/seat_profile_create_controller.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/features/seat_profile/domain/entities/department.dart';
+import 'package:kaizenteams/features/seat_profile/domain/entities/seat_profile_creation_result.dart';
+import 'package:kaizenteams/features/seat_profile/presentation/providers/seat_profile_create_controller.dart';
 
 import '../../support/seat_profile_create_fixtures.dart';
 

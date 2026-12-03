@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
-import 'package:sparrowkaizen/features/training/domain/entities/lms_public_link.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_share_controller.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/features/training/domain/entities/lms_public_link.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_share_controller.dart';
 
 import '../../fixtures/training_share_fixture.dart';
 

@@ -2,9 +2,9 @@
 
 import 'dart:async';
 
-import 'package:sparrowkaizen/features/check_in/domain/entities/audit_description_audit.dart';
-import 'package:sparrowkaizen/features/check_in/domain/repositories/audit_repository.dart';
-import 'package:sparrowkaizen/features/check_in/domain/usecases/submit_description_audit_usecase.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/audit_description_audit.dart';
+import 'package:kaizenteams/features/check_in/domain/repositories/audit_repository.dart';
+import 'package:kaizenteams/features/check_in/domain/usecases/submit_description_audit_usecase.dart';
 import 'package:test/test.dart';
 
 void main() {

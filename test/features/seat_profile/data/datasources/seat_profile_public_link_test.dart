@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/network/api_endpoints.dart';
-import 'package:sparrowkaizen/core/network/api_error.dart';
-import 'package:sparrowkaizen/core/network/api_processor.dart';
-import 'package:sparrowkaizen/features/seat_profile/data/datasources/seat_profile_remote_data_source.dart';
-import 'package:sparrowkaizen/features/seat_profile/data/repositories/seat_profile_repository_impl.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/usecases/get_seat_profiles_usecase.dart';
+import 'package:kaizenteams/core/network/api_endpoints.dart';
+import 'package:kaizenteams/core/network/api_error.dart';
+import 'package:kaizenteams/core/network/api_processor.dart';
+import 'package:kaizenteams/features/seat_profile/data/datasources/seat_profile_remote_data_source.dart';
+import 'package:kaizenteams/features/seat_profile/data/repositories/seat_profile_repository_impl.dart';
+import 'package:kaizenteams/features/seat_profile/domain/usecases/get_seat_profiles_usecase.dart';
 
 void main() {
   late _Executor executor;

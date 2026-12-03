@@ -1,15 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/utils/custom_functions.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/audit_description_audit.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/quarterly_audit.dart';
-import 'package:sparrowkaizen/features/check_in/domain/repositories/audit_repository.dart';
-import 'package:sparrowkaizen/features/check_in/domain/usecases/get_audit_overview_usecase.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/check_in_controller.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/check_in_description_card_controller.dart';
-import 'package:sparrowkaizen/features/training/domain/entities/seat_description_training_route.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/utils/custom_functions.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/audit_description_audit.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/quarterly_audit.dart';
+import 'package:kaizenteams/features/check_in/domain/repositories/audit_repository.dart';
+import 'package:kaizenteams/features/check_in/domain/usecases/get_audit_overview_usecase.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/check_in_controller.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/check_in_description_card_controller.dart';
+import 'package:kaizenteams/features/training/domain/entities/seat_description_training_route.dart';
 
 void main() {
   late _Repository repository;

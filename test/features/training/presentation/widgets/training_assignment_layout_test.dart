@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/training/presentation/widgets/training_assignment_layout.dart';
+import 'package:kaizenteams/features/training/presentation/widgets/training_assignment_layout.dart';
 
 void main() {
   testWidgets('scrolling the description keeps assignment details in place', (tester) async {

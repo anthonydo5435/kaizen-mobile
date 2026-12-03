@@ -3,10 +3,10 @@ import 'dart:io';
 import 'dart:ui' show Size;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/services/file_uploader.dart';
-import 'package:sparrowkaizen/features/training/domain/repositories/training_library_repository.dart';
-import 'package:sparrowkaizen/features/training/domain/entities/seat_description_training.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_module_controller.dart';
+import 'package:kaizenteams/core/services/file_uploader.dart';
+import 'package:kaizenteams/features/training/domain/repositories/training_library_repository.dart';
+import 'package:kaizenteams/features/training/domain/entities/seat_description_training.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_module_controller.dart';
 // Use the existing native player interface for upload duration inspection.
 // ignore: depend_on_referenced_packages
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sparrowkaizen/features/compliance/domain/entities/learning_module_detail_track.dart';
+import 'package:kaizenteams/features/compliance/domain/entities/learning_module_detail_track.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_strings.dart';

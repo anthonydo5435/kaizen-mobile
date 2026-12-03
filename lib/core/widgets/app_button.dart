@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sparrowkaizen/core/widgets/fast_circular_progress.dart';
+import 'package:kaizenteams/core/widgets/fast_circular_progress.dart';
 
 import '../constants/app_colors.dart';
 import 'app_text_view.dart';

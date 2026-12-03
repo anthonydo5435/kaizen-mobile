@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-import 'package:sparrowkaizen/core/widgets/fast_circular_progress.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/pages/check_in_select_team_member_filter_sheet.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/widgets/check_in_evaluation_chart_widget.dart';
-import 'package:sparrowkaizen/routes/app_router.dart';
+import 'package:kaizenteams/core/widgets/fast_circular_progress.dart';
+import 'package:kaizenteams/features/check_in/presentation/pages/check_in_select_team_member_filter_sheet.dart';
+import 'package:kaizenteams/features/check_in/presentation/widgets/check_in_evaluation_chart_widget.dart';
+import 'package:kaizenteams/routes/app_router.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_strings.dart';

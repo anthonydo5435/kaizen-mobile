@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/features/seat_profile/data/models/seat_profile_detail_model.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/entities/seat_profile_detail.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/usecases/get_seat_profiles_usecase.dart';
-import 'package:sparrowkaizen/features/seat_profile/presentation/pages/shared_seat_profile_screen.dart';
-import 'package:sparrowkaizen/routes/app_router.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/features/seat_profile/data/models/seat_profile_detail_model.dart';
+import 'package:kaizenteams/features/seat_profile/domain/entities/seat_profile_detail.dart';
+import 'package:kaizenteams/features/seat_profile/domain/usecases/get_seat_profiles_usecase.dart';
+import 'package:kaizenteams/features/seat_profile/presentation/pages/shared_seat_profile_screen.dart';
+import 'package:kaizenteams/routes/app_router.dart';
 
 void main() {
   testWidgets(

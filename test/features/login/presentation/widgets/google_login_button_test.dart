@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/widgets/fast_circular_progress.dart';
-import 'package:sparrowkaizen/features/login/presentation/pages/login_screen.dart';
-import 'package:sparrowkaizen/features/login/presentation/widgets/google_login_button.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/widgets/fast_circular_progress.dart';
+import 'package:kaizenteams/features/login/presentation/pages/login_screen.dart';
+import 'package:kaizenteams/features/login/presentation/widgets/google_login_button.dart';
 
 void main() {
   testWidgets('Google button starts sign-in and blocks taps while loading', (tester) async {

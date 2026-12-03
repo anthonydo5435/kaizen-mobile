@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/network/api_endpoints.dart';
-import 'package:sparrowkaizen/core/network/api_error.dart';
-import 'package:sparrowkaizen/core/network/api_processor.dart';
-import 'package:sparrowkaizen/features/training/data/datasources/training_library_remote_data_source.dart';
-import 'package:sparrowkaizen/features/training/data/repositories/training_library_repository_impl.dart';
+import 'package:kaizenteams/core/network/api_endpoints.dart';
+import 'package:kaizenteams/core/network/api_error.dart';
+import 'package:kaizenteams/core/network/api_processor.dart';
+import 'package:kaizenteams/features/training/data/datasources/training_library_remote_data_source.dart';
+import 'package:kaizenteams/features/training/data/repositories/training_library_repository_impl.dart';
 
 void main() {
   late _Executor executor;

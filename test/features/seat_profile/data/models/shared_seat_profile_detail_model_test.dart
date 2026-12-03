@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/seat_profile/data/models/seat_profile_detail_model.dart';
+import 'package:kaizenteams/features/seat_profile/data/models/seat_profile_detail_model.dart';
 
 void main() {
   test('maps shared seat profile categories and descriptions', () {

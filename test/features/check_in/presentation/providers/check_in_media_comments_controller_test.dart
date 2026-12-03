@@ -3,12 +3,12 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/audit_description_audit.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/description_comments_response.dart';
-import 'package:sparrowkaizen/features/check_in/domain/repositories/audit_repository.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/check_in_media_comments_controller.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/check_in_media_upload_controller.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/audit_description_audit.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/description_comments_response.dart';
+import 'package:kaizenteams/features/check_in/domain/repositories/audit_repository.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/check_in_media_comments_controller.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/check_in_media_upload_controller.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

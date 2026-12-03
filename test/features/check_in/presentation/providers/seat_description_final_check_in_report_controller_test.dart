@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/seat_description_audit_report_comments.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/seat_description_final_audit_report.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/check_in_controller.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/seat_description_final_check_in_report_controller.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user_hierarchy_membership.dart';
-import 'package:sparrowkaizen/features/training/domain/entities/seat_description_training_route.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/seat_description_audit_report_comments.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/seat_description_final_audit_report.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/check_in_controller.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/seat_description_final_check_in_report_controller.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/features/login/domain/entities/user_hierarchy_membership.dart';
+import 'package:kaizenteams/features/training/domain/entities/seat_description_training_route.dart';
 
 import '../../support/final_check_in_report_fixtures.dart';
 

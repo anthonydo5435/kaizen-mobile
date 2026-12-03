@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sparrowkaizen/core/widgets/fast_circular_progress.dart';
+import 'package:kaizenteams/core/widgets/fast_circular_progress.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_strings.dart';

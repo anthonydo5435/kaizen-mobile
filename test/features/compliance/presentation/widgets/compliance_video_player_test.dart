@@ -6,12 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/widgets/app_back_button.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/pages/training/compliance_full_screen_video_view.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/providers/compliance_video_controller.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/widgets/compliance_video_player.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/widgets/compliance_video_transcript_panel.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/widgets/app_back_button.dart';
+import 'package:kaizenteams/features/compliance/presentation/pages/training/compliance_full_screen_video_view.dart';
+import 'package:kaizenteams/features/compliance/presentation/providers/compliance_video_controller.dart';
+import 'package:kaizenteams/features/compliance/presentation/widgets/compliance_video_player.dart';
+import 'package:kaizenteams/features/compliance/presentation/widgets/compliance_video_transcript_panel.dart';
 import 'package:video_player/video_player.dart';
 // Use video_player's existing platform interface to simulate native playback.
 // ignore: depend_on_referenced_packages

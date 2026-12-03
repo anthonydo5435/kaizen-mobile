@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sparrowkaizen/core/utils/custom_functions.dart';
+import 'package:kaizenteams/core/utils/custom_functions.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_strings.dart';

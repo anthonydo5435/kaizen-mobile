@@ -1,6 +1,6 @@
 // ignore_for_file: depend_on_referenced_packages
 
-import 'package:sparrowkaizen/features/check_in/domain/entities/audit_description_audit.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/audit_description_audit.dart';
 import 'package:test/test.dart';
 
 void main() {

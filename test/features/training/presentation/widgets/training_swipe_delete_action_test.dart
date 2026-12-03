@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/features/training/presentation/widgets/training_option_delete_dialog.dart';
-import 'package:sparrowkaizen/features/training/presentation/widgets/training_swipe_delete_action.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/features/training/presentation/widgets/training_option_delete_dialog.dart';
+import 'package:kaizenteams/features/training/presentation/widgets/training_swipe_delete_action.dart';
 
 void main() {
   Future<void> mountRow(WidgetTester tester, {required VoidCallback? onDelete}) async {

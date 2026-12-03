@@ -4,17 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/managers/models/company_billing_details.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/core/widgets/fast_circular_progress.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/entities/department.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/entities/seat_profile_detail.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/usecases/get_seat_profiles_usecase.dart';
-import 'package:sparrowkaizen/features/seat_profile/presentation/pages/seat_profile_detail_screen.dart';
-import 'package:sparrowkaizen/features/seat_profile/presentation/pages/shared_seat_profile_screen.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/managers/models/company_billing_details.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/widgets/fast_circular_progress.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/features/seat_profile/domain/entities/department.dart';
+import 'package:kaizenteams/features/seat_profile/domain/entities/seat_profile_detail.dart';
+import 'package:kaizenteams/features/seat_profile/domain/usecases/get_seat_profiles_usecase.dart';
+import 'package:kaizenteams/features/seat_profile/presentation/pages/seat_profile_detail_screen.dart';
+import 'package:kaizenteams/features/seat_profile/presentation/pages/shared_seat_profile_screen.dart';
 
 void main() {
   setUp(() async {

@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/features/training/domain/entities/shared_lms_content.dart';
-import 'package:sparrowkaizen/features/training/domain/repositories/shared_lms_repository.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/shared_lms_controller.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/features/training/domain/entities/shared_lms_content.dart';
+import 'package:kaizenteams/features/training/domain/repositories/shared_lms_repository.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/shared_lms_controller.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

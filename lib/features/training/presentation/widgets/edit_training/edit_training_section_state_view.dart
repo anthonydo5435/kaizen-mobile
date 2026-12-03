@@ -1,4 +1,4 @@
-part of 'package:sparrowkaizen/features/training/presentation/pages/edit_training_screen.dart';
+part of 'package:kaizenteams/features/training/presentation/pages/edit_training_screen.dart';
 
 extension _EditTrainingSectionViewStateView on _EditTrainingSectionViewState {
   Widget _buildBody(TrainingModuleController controller) {

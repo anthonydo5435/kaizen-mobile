@@ -6,17 +6,17 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/core/widgets/app_bottom_nav_bar.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/audit_member_status.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/pages/check_in_screen.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/pages/performance_snapshot_screen.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/check_in_controller.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/performance_snapshot_controller.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/widgets/check_in_member_card.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/widgets/app_bottom_nav_bar.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/audit_member_status.dart';
+import 'package:kaizenteams/features/check_in/presentation/pages/check_in_screen.dart';
+import 'package:kaizenteams/features/check_in/presentation/pages/performance_snapshot_screen.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/check_in_controller.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/performance_snapshot_controller.dart';
+import 'package:kaizenteams/features/check_in/presentation/widgets/check_in_member_card.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
 
 void main() {
   setUp(() async {

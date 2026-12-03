@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/widgets/app_confirmation_dialog.dart';
 import '../providers/kaizengram_chat_controller.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
 
 class RemoveUserConfirmationDialog extends StatelessWidget {
   const RemoveUserConfirmationDialog({super.key, required this.user});

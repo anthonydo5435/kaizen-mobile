@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/widgets/app_swipe_reveal_action.dart';
+import 'package:kaizenteams/core/widgets/app_swipe_reveal_action.dart';
 
 void main() {
   testWidgets('existing single action closes on selection and ignores right swipes', (

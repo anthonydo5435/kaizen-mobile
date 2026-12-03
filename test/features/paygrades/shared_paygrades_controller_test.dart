@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/features/paygrades/data/models/shared_paygrades_content_model.dart';
-import 'package:sparrowkaizen/features/paygrades/domain/entities/shared_paygrades_content.dart';
-import 'package:sparrowkaizen/features/paygrades/domain/usecases/get_paygrades_usecase.dart';
-import 'package:sparrowkaizen/features/paygrades/presentation/providers/paygrade_detail_controller.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/features/paygrades/data/models/shared_paygrades_content_model.dart';
+import 'package:kaizenteams/features/paygrades/domain/entities/shared_paygrades_content.dart';
+import 'package:kaizenteams/features/paygrades/domain/usecases/get_paygrades_usecase.dart';
+import 'package:kaizenteams/features/paygrades/presentation/providers/paygrade_detail_controller.dart';
 
 import 'shared_paygrades_fixture.dart';
 

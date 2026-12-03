@@ -1,7 +1,7 @@
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/managers/app_manager_remote_data_source.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/core/utils/auth_controller.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/managers/app_manager_remote_data_source.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/utils/auth_controller.dart';
 
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/network/api_error.dart';

@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/navigation/app_menu_type.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/core/widgets/app_back_button.dart';
-import 'package:sparrowkaizen/core/widgets/app_bottom_nav_bar.dart';
-import 'package:sparrowkaizen/core/widgets/app_drawer.dart';
-import 'package:sparrowkaizen/core/widgets/drawer_main_screen.dart';
-import 'package:sparrowkaizen/routes/app_router.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/navigation/app_menu_type.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/widgets/app_back_button.dart';
+import 'package:kaizenteams/core/widgets/app_bottom_nav_bar.dart';
+import 'package:kaizenteams/core/widgets/app_drawer.dart';
+import 'package:kaizenteams/core/widgets/drawer_main_screen.dart';
+import 'package:kaizenteams/routes/app_router.dart';
 
 void main() {
   test('LMS is the authenticated landing page in both API modes', () async {

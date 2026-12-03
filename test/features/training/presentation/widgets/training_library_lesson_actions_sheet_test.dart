@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/features/training/presentation/widgets/training_library_lesson_actions_sheet.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/features/training/presentation/widgets/training_library_lesson_actions_sheet.dart';
 
 void main() {
   testWidgets('actions appear in design order and return the selected action', (

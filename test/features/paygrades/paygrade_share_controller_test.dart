@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
-import 'package:sparrowkaizen/features/paygrades/domain/usecases/get_paygrades_usecase.dart';
-import 'package:sparrowkaizen/features/paygrades/presentation/providers/paygrade_share_controller.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/features/paygrades/domain/usecases/get_paygrades_usecase.dart';
+import 'package:kaizenteams/features/paygrades/presentation/providers/paygrade_share_controller.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

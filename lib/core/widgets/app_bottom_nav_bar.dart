@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sparrowkaizen/core/widgets/liquid_glass_nav_bar.dart';
+import 'package:kaizenteams/core/widgets/liquid_glass_nav_bar.dart';
 
 import '../constants/app_strings.dart';
 import '../navigation/app_bottom_nav_item.dart';

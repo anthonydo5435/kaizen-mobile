@@ -16,7 +16,7 @@ import 'chat_mention_text.dart';
 import 'chat_mention_text_editing_controller.dart';
 import 'chat_user_initial_avatar.dart';
 import 'chat_video_preview.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
 
 const double _chatComposerCornerRadius = 12;
 const double _chatComposerControlHeight = 48;

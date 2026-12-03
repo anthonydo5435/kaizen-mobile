@@ -1,6 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:sparrowkaizen/core/widgets/fast_circular_progress.dart';
+import 'package:kaizenteams/core/widgets/fast_circular_progress.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/app_text_view.dart';

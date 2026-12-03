@@ -1,13 +1,13 @@
 // ignore_for_file: depend_on_referenced_packages
 
 import 'package:test/test.dart';
-import 'package:sparrowkaizen/core/utils/app_permission_utils.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/organization_hierarchy_job.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/organization_hierarchy_node.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/organization_hierarchy_profile.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user_hierarchy_membership.dart';
-import 'package:sparrowkaizen/features/organizations/domain/entities/organization.dart';
+import 'package:kaizenteams/core/utils/app_permission_utils.dart';
+import 'package:kaizenteams/features/login/domain/entities/organization_hierarchy_job.dart';
+import 'package:kaizenteams/features/login/domain/entities/organization_hierarchy_node.dart';
+import 'package:kaizenteams/features/login/domain/entities/organization_hierarchy_profile.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/features/login/domain/entities/user_hierarchy_membership.dart';
+import 'package:kaizenteams/features/organizations/domain/entities/organization.dart';
 
 void main() {
   group('AppPermissionUtils.canEditDepartments', () {

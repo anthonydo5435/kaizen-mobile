@@ -2,7 +2,7 @@
 
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/providers/compliance_video_controller.dart';
+import 'package:kaizenteams/features/compliance/presentation/providers/compliance_video_controller.dart';
 
 void main() {
   test('paces whole words over the cue while retaining spacing and breaks', () {

@@ -1,11 +1,11 @@
 // ignore_for_file: depend_on_referenced_packages
 
-import 'package:sparrowkaizen/core/network/api_processor.dart';
-import 'package:sparrowkaizen/features/training/data/datasources/training_library_remote_data_source.dart';
-import 'package:sparrowkaizen/features/training/data/models/training_library_page_model.dart';
-import 'package:sparrowkaizen/features/training/data/models/training_library_module_model.dart';
-import 'package:sparrowkaizen/features/training/data/repositories/training_library_repository_impl.dart';
-import 'package:sparrowkaizen/features/training/domain/usecases/get_training_library_modules_usecase.dart';
+import 'package:kaizenteams/core/network/api_processor.dart';
+import 'package:kaizenteams/features/training/data/datasources/training_library_remote_data_source.dart';
+import 'package:kaizenteams/features/training/data/models/training_library_page_model.dart';
+import 'package:kaizenteams/features/training/data/models/training_library_module_model.dart';
+import 'package:kaizenteams/features/training/data/repositories/training_library_repository_impl.dart';
+import 'package:kaizenteams/features/training/domain/usecases/get_training_library_modules_usecase.dart';
 import 'package:test/test.dart';
 
 import '../../fixtures/training_library_fixtures.dart';

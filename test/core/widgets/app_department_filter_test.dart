@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/widgets/app_department_filter_strip.dart';
-import 'package:sparrowkaizen/core/widgets/app_department_selection_sheet.dart';
-import 'package:sparrowkaizen/core/widgets/app_overlay_close_button.dart';
-import 'package:sparrowkaizen/core/widgets/app_selection_sheet.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/widgets/app_department_filter_strip.dart';
+import 'package:kaizenteams/core/widgets/app_department_selection_sheet.dart';
+import 'package:kaizenteams/core/widgets/app_overlay_close_button.dart';
+import 'package:kaizenteams/core/widgets/app_selection_sheet.dart';
 
 const _departments = <AppDepartmentFilterItem>[
   AppDepartmentFilterItem(id: 'all', name: AppStrings.categoryAll),

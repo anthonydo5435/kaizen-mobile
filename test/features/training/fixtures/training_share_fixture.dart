@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/training/domain/entities/lms_public_link.dart';
-import 'package:sparrowkaizen/features/training/domain/entities/seat_description_training.dart';
-import 'package:sparrowkaizen/features/training/domain/repositories/training_library_repository.dart';
+import 'package:kaizenteams/features/training/domain/entities/lms_public_link.dart';
+import 'package:kaizenteams/features/training/domain/entities/seat_description_training.dart';
+import 'package:kaizenteams/features/training/domain/repositories/training_library_repository.dart';
 
 List<SeatDescriptionTrainingModule> shareLessons([int count = 3]) =>
     List.generate(

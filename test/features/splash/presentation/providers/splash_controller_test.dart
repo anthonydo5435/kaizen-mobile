@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/managers/app_manager_remote_data_source.dart';
-import 'package:sparrowkaizen/core/network/api_error.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/core/services/deep_link_service.dart';
-import 'package:sparrowkaizen/features/login/data/datasources/auth_remote_data_source.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
-import 'package:sparrowkaizen/features/organizations/domain/entities/organization.dart';
-import 'package:sparrowkaizen/features/splash/presentation/providers/splash_controller.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/managers/app_manager_remote_data_source.dart';
+import 'package:kaizenteams/core/network/api_error.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/services/deep_link_service.dart';
+import 'package:kaizenteams/features/login/data/datasources/auth_remote_data_source.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/features/organizations/domain/entities/organization.dart';
+import 'package:kaizenteams/features/splash/presentation/providers/splash_controller.dart';
 
 void main() {
   setUp(() async {

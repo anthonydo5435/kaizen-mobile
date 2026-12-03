@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
 
 import '../../../../core/network/api_endpoints.dart';
 import '../../../../core/network/api_error.dart';

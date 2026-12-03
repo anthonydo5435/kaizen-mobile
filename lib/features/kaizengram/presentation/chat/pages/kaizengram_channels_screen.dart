@@ -14,7 +14,7 @@ import '../widgets/chat_module_ui.dart';
 import '../widgets/chat_user_initial_avatar.dart';
 import '../widgets/create_channel_bottom_sheet.dart';
 import 'kaizengram_chat_screen.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
 
 class KaizengramChannelsScreen extends StatelessWidget {
   const KaizengramChannelsScreen({super.key, this.controller});

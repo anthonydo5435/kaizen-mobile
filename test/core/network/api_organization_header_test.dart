@@ -4,14 +4,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/network/api_endpoints.dart';
-import 'package:sparrowkaizen/core/network/api_http_client.dart';
-import 'package:sparrowkaizen/core/network/api_processor.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/core/services/file_uploader.dart';
-import 'package:sparrowkaizen/features/check_in/data/datasources/audit_remote_data_source.dart';
-import 'package:sparrowkaizen/features/organizations/domain/entities/organization.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/network/api_endpoints.dart';
+import 'package:kaizenteams/core/network/api_http_client.dart';
+import 'package:kaizenteams/core/network/api_processor.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/services/file_uploader.dart';
+import 'package:kaizenteams/features/check_in/data/datasources/audit_remote_data_source.dart';
+import 'package:kaizenteams/features/organizations/domain/entities/organization.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

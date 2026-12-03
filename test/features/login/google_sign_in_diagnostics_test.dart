@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/login/google_sign_in_diagnostics.dart';
+import 'package:kaizenteams/features/login/google_sign_in_diagnostics.dart';
 
 void main() {
   final messages = <String>[];

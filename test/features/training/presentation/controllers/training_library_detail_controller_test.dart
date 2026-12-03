@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/features/training/domain/repositories/training_library_repository.dart';
-import 'package:sparrowkaizen/features/training/data/models/training_library_module_model.dart';
-import 'package:sparrowkaizen/features/training/domain/entities/training_library_module.dart';
-import 'package:sparrowkaizen/features/training/domain/entities/training_library_page.dart';
-import 'package:sparrowkaizen/features/training/domain/usecases/get_training_library_modules_usecase.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_library_detail_controller.dart';
-import 'package:sparrowkaizen/features/training/presentation/models/training_library_lesson_action.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/features/training/domain/repositories/training_library_repository.dart';
+import 'package:kaizenteams/features/training/data/models/training_library_module_model.dart';
+import 'package:kaizenteams/features/training/domain/entities/training_library_module.dart';
+import 'package:kaizenteams/features/training/domain/entities/training_library_page.dart';
+import 'package:kaizenteams/features/training/domain/usecases/get_training_library_modules_usecase.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_library_detail_controller.dart';
+import 'package:kaizenteams/features/training/presentation/models/training_library_lesson_action.dart';
 
 import '../../fixtures/training_library_fixtures.dart';
 

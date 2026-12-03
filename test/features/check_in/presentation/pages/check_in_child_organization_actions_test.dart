@@ -6,17 +6,17 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/managers/app_manager.dart';
-import 'package:sparrowkaizen/core/managers/models/company_billing_details.dart';
-import 'package:sparrowkaizen/core/network/api_endpoints.dart';
-import 'package:sparrowkaizen/core/network/api_processor.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/core/utils/custom_functions.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/pages/check_in_descriptions_list_screen.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/pages/check_in_media_comments_bottom_sheet.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/pages/check_in_single_description.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/managers/app_manager.dart';
+import 'package:kaizenteams/core/managers/models/company_billing_details.dart';
+import 'package:kaizenteams/core/network/api_endpoints.dart';
+import 'package:kaizenteams/core/network/api_processor.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/utils/custom_functions.dart';
+import 'package:kaizenteams/features/check_in/presentation/pages/check_in_descriptions_list_screen.dart';
+import 'package:kaizenteams/features/check_in/presentation/pages/check_in_media_comments_bottom_sheet.dart';
+import 'package:kaizenteams/features/check_in/presentation/pages/check_in_single_description.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
 
 void main() {
   final requests = <http.Request>[];

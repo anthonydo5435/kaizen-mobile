@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/features/compliance/domain/entities/compliance_document.dart';
-import 'package:sparrowkaizen/features/compliance/domain/entities/picked_compliance_document_file.dart';
-import 'package:sparrowkaizen/features/compliance/domain/repositories/compliance_document_media_repository.dart';
-import 'package:sparrowkaizen/features/compliance/domain/repositories/compliance_repository.dart';
-import 'package:sparrowkaizen/features/compliance/domain/usecases/pick_compliance_document_file_usecase.dart';
-import 'package:sparrowkaizen/features/compliance/domain/usecases/upload_compliance_document_usecase.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/providers/compliance_document_expiry_controller.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/providers/compliance_document_media_controller.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/providers/compliance_document_upload_controller.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/features/compliance/domain/entities/compliance_document.dart';
+import 'package:kaizenteams/features/compliance/domain/entities/picked_compliance_document_file.dart';
+import 'package:kaizenteams/features/compliance/domain/repositories/compliance_document_media_repository.dart';
+import 'package:kaizenteams/features/compliance/domain/repositories/compliance_repository.dart';
+import 'package:kaizenteams/features/compliance/domain/usecases/pick_compliance_document_file_usecase.dart';
+import 'package:kaizenteams/features/compliance/domain/usecases/upload_compliance_document_usecase.dart';
+import 'package:kaizenteams/features/compliance/presentation/providers/compliance_document_expiry_controller.dart';
+import 'package:kaizenteams/features/compliance/presentation/providers/compliance_document_media_controller.dart';
+import 'package:kaizenteams/features/compliance/presentation/providers/compliance_document_upload_controller.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

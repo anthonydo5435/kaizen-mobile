@@ -1,4 +1,4 @@
-part of 'package:sparrowkaizen/features/kaizengram/presentation/pages/kaizengram_screen.dart';
+part of 'package:kaizenteams/features/kaizengram/presentation/pages/kaizengram_screen.dart';
 
 class _CreateSocialPostBottomSheet extends StatefulWidget {
   const _CreateSocialPostBottomSheet({

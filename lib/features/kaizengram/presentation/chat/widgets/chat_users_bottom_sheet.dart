@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sparrowkaizen/core/widgets/paid_features_unavailable_dialog.dart';
+import 'package:kaizenteams/core/widgets/paid_features_unavailable_dialog.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/widgets/app_text_view.dart';
@@ -8,7 +8,7 @@ import 'add_people_dialog.dart';
 import 'chat_module_ui.dart';
 import 'chat_user_initial_avatar.dart';
 import 'remove_user_confirmation_dialog.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
 
 class KaizengramChatUsersBottomSheet extends StatelessWidget {
   const KaizengramChatUsersBottomSheet({super.key, required this.controller});

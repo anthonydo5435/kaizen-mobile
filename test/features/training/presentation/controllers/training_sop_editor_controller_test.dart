@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_sop_editor_controller.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_sop_editor_controller.dart';
 import 'package:tiptap_flutter/tiptap_flutter.dart';
 
 void main() {

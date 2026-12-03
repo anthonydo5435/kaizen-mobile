@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/pages/training/next_quiz_video_screen.dart';
+import 'package:kaizenteams/features/compliance/presentation/pages/training/next_quiz_video_screen.dart';
 
 import '../core/managers/app_manager.dart';
 import '../core/navigation/app_menu_type.dart';

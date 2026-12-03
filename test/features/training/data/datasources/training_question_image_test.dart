@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/network/api_processor.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/core/services/file_uploader.dart';
-import 'package:sparrowkaizen/features/training/data/datasources/training_library_remote_data_source.dart';
-import 'package:sparrowkaizen/features/training/data/repositories/training_library_repository_impl.dart';
-import 'package:sparrowkaizen/features/training/domain/entities/seat_description_training.dart';
+import 'package:kaizenteams/core/network/api_processor.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/services/file_uploader.dart';
+import 'package:kaizenteams/features/training/data/datasources/training_library_remote_data_source.dart';
+import 'package:kaizenteams/features/training/data/repositories/training_library_repository_impl.dart';
+import 'package:kaizenteams/features/training/domain/entities/seat_description_training.dart';
 
 const _imageId = 'f2a25f92-c7a0-4f0d-8e48-d97b3ee83c20';
 const _imageUrl = 'https://example.com/picture.jpg';

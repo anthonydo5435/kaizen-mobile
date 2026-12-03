@@ -1,7 +1,7 @@
 // ignore_for_file: depend_on_referenced_packages
 
 import 'package:test/test.dart';
-import 'package:sparrowkaizen/features/training/presentation/models/view_training_tab_access.dart';
+import 'package:kaizenteams/features/training/presentation/models/view_training_tab_access.dart';
 
 void main() {
   for (final canView in [false, true]) {

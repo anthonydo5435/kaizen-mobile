@@ -3,8 +3,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_library_thumbnail_controller.dart';
-import 'package:sparrowkaizen/features/training/presentation/widgets/training_library_module_card.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_library_thumbnail_controller.dart';
+import 'package:kaizenteams/features/training/presentation/widgets/training_library_module_card.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

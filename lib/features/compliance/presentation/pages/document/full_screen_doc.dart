@@ -4,9 +4,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pdfrx/pdfrx.dart';
-import 'package:sparrowkaizen/core/constants/app_colors.dart';
-import 'package:sparrowkaizen/core/utils/custom_functions.dart';
-import 'package:sparrowkaizen/core/widgets/fast_circular_progress.dart';
+import 'package:kaizenteams/core/constants/app_colors.dart';
+import 'package:kaizenteams/core/utils/custom_functions.dart';
+import 'package:kaizenteams/core/widgets/fast_circular_progress.dart';
 
 import '../../../../../core/constants/app_strings.dart';
 

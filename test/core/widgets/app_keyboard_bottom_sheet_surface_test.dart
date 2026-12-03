@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/core/widgets/app_keyboard_bottom_sheet_surface.dart';
+import 'package:kaizenteams/core/widgets/app_keyboard_bottom_sheet_surface.dart';
 
 void main() {
   testWidgets('fills the lower corners only while the keyboard is visible', (

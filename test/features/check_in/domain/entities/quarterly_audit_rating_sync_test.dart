@@ -1,7 +1,7 @@
 // ignore_for_file: depend_on_referenced_packages
 
-import 'package:sparrowkaizen/features/check_in/domain/entities/quarterly_audit.dart';
-import 'package:sparrowkaizen/features/training/domain/entities/seat_description_training_route.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/quarterly_audit.dart';
+import 'package:kaizenteams/features/training/domain/entities/seat_description_training_route.dart';
 import 'package:test/test.dart';
 
 void main() {

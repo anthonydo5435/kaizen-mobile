@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/check_in/domain/usecases/resolve_performance_report_min_date.dart';
+import 'package:kaizenteams/features/check_in/domain/usecases/resolve_performance_report_min_date.dart';
 
 import '../../support/performance_report_fixtures.dart';
 

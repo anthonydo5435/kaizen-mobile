@@ -6,11 +6,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
-import 'package:sparrowkaizen/core/constants/app_colors.dart';
-import 'package:sparrowkaizen/core/constants/app_strings.dart';
-import 'package:sparrowkaizen/core/widgets/app_back_button.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/pages/training/compliance_full_screen_video_view.dart';
-import 'package:sparrowkaizen/features/compliance/presentation/providers/compliance_video_controller.dart';
+import 'package:kaizenteams/core/constants/app_colors.dart';
+import 'package:kaizenteams/core/constants/app_strings.dart';
+import 'package:kaizenteams/core/widgets/app_back_button.dart';
+import 'package:kaizenteams/features/compliance/presentation/pages/training/compliance_full_screen_video_view.dart';
+import 'package:kaizenteams/features/compliance/presentation/providers/compliance_video_controller.dart';
 import 'package:video_player/video_player.dart';
 // ignore: depend_on_referenced_packages
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';

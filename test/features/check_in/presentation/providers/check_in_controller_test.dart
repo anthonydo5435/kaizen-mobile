@@ -2,15 +2,15 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/audit_main_list.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/audit_member_status.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/audit_profile.dart';
-import 'package:sparrowkaizen/features/check_in/domain/entities/audit_job_option.dart';
-import 'package:sparrowkaizen/features/check_in/domain/repositories/audit_repository.dart';
-import 'package:sparrowkaizen/features/check_in/domain/usecases/get_audit_overview_usecase.dart';
-import 'package:sparrowkaizen/features/check_in/presentation/providers/check_in_controller.dart';
-import 'package:sparrowkaizen/features/login/domain/entities/user.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/audit_main_list.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/audit_member_status.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/audit_profile.dart';
+import 'package:kaizenteams/features/check_in/domain/entities/audit_job_option.dart';
+import 'package:kaizenteams/features/check_in/domain/repositories/audit_repository.dart';
+import 'package:kaizenteams/features/check_in/domain/usecases/get_audit_overview_usecase.dart';
+import 'package:kaizenteams/features/check_in/presentation/providers/check_in_controller.dart';
+import 'package:kaizenteams/features/login/domain/entities/user.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

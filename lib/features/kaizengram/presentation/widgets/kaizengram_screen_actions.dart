@@ -1,4 +1,4 @@
-part of 'package:sparrowkaizen/features/kaizengram/presentation/pages/kaizengram_screen.dart';
+part of 'package:kaizenteams/features/kaizengram/presentation/pages/kaizengram_screen.dart';
 
 extension _KaizenGramViewStateActions on _KaizenGramViewState {
   Future<void> _openNotifications(BuildContext context) async {

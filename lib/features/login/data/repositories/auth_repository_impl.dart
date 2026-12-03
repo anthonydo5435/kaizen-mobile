@@ -1,4 +1,4 @@
-import 'package:sparrowkaizen/core/preference/app_preference.dart';
+import 'package:kaizenteams/core/preference/app_preference.dart';
 
 import '../../domain/entities/login_response.dart';
 import '../../domain/entities/google_authorization.dart';

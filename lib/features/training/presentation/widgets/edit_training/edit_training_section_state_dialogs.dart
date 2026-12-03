@@ -1,4 +1,4 @@
-part of 'package:sparrowkaizen/features/training/presentation/pages/edit_training_screen.dart';
+part of 'package:kaizenteams/features/training/presentation/pages/edit_training_screen.dart';
 
 extension _EditTrainingSectionViewStateDialogs
     on _EditTrainingSectionViewState {

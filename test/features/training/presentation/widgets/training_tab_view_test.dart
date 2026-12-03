@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/training/presentation/controllers/training_tab_navigation_controller.dart';
-import 'package:sparrowkaizen/features/training/presentation/widgets/training_tab_view.dart';
+import 'package:kaizenteams/features/training/presentation/controllers/training_tab_navigation_controller.dart';
+import 'package:kaizenteams/features/training/presentation/widgets/training_tab_view.dart';
 
 void main() {
   late TrainingTabNavigationController navigation;

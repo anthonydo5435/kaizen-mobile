@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/entities/department.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/entities/seat_profile_category_draft.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/entities/seat_profile_creation_result.dart';
-import 'package:sparrowkaizen/features/seat_profile/domain/usecases/get_seat_profiles_usecase.dart';
-import 'package:sparrowkaizen/features/seat_profile/presentation/models/seat_profile_form_initial_data.dart';
+import 'package:kaizenteams/features/seat_profile/domain/entities/department.dart';
+import 'package:kaizenteams/features/seat_profile/domain/entities/seat_profile_category_draft.dart';
+import 'package:kaizenteams/features/seat_profile/domain/entities/seat_profile_creation_result.dart';
+import 'package:kaizenteams/features/seat_profile/domain/usecases/get_seat_profiles_usecase.dart';
+import 'package:kaizenteams/features/seat_profile/presentation/models/seat_profile_form_initial_data.dart';
 
 const createDepartment = Department(id: 'operations', name: 'Operations');
 const otherCreateDepartment = Department(id: 'finance', name: 'Finance');
