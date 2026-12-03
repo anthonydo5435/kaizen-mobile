@@ -702,18 +702,6 @@ class _CheckInDescriptionsListViewState
     final filtersState = controller.descriptionFilters;
     final date = controller.state.quarterlyAuditDate ?? widget.date;
     final categories = controller.descriptionCategoryOptions(audit, date: date);
-    final milestoneOptions = controller.descriptionMilestoneOptions(
-      audit,
-      date: date,
-    );
-    final auditTimingOptions = controller.descriptionAuditTimingOptions(
-      audit,
-      date: date,
-    );
-    final auditTypeOptions = controller.descriptionAuditTypeOptions(
-      audit,
-      date: date,
-    );
 
     return Container(
       key: const ValueKey('filter-options'),
@@ -733,25 +721,26 @@ class _CheckInDescriptionsListViewState
             options: categories,
             selectedValues: filtersState.selectedCategories,
             onTap: controller.toggleDescriptionCategory,
+            scrollHorizontally: true,
           ),
           const SizedBox(height: 16),
           _buildFilterGroup(
             label: AppStrings.auditDescriptionMilestones,
-            options: milestoneOptions,
+            options: AppStrings.auditMilestoneFilterOptions,
             selectedValues: filtersState.selectedMilestones,
             onTap: controller.toggleDescriptionMilestone,
           ),
           const SizedBox(height: 16),
           _buildFilterGroup(
             label: AppStrings.auditDescriptionTiming,
-            options: auditTimingOptions,
+            options: AppStrings.auditTimingOptions,
             selectedValues: filtersState.selectedAuditTimings,
             onTap: controller.toggleDescriptionAuditTiming,
           ),
           const SizedBox(height: 16),
           _buildFilterGroup(
             label: AppStrings.auditDescriptionType,
-            options: auditTypeOptions,
+            options: AppStrings.auditTypeOptions,
             selectedValues: filtersState.selectedAuditTypes,
             onTap: controller.toggleDescriptionAuditType,
           ),
@@ -833,7 +822,14 @@ class _CheckInDescriptionsListViewState
     required List<String> options,
     required Set<String> selectedValues,
     required ValueChanged<String> onTap,
+    bool scrollHorizontally = false,
   }) {
+    Widget buildChip(String option) => _buildFilterChip(
+      option,
+      isSelected: selectedValues.contains(option),
+      onTap: () => onTap(option),
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -843,46 +839,55 @@ class _CheckInDescriptionsListViewState
           fontWeight: FontWeight.w700,
         ),
         const SizedBox(height: 10),
-        SizedBox(
-          height: 32,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: options.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 8),
-            itemBuilder: (context, index) {
-              final option = options[index];
-              final isSelected = selectedValues.contains(option);
-              return InkWell(
-                borderRadius: BorderRadius.circular(50),
-                onTap: () => onTap(option),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 180),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    color: isSelected ? AppColors.orange2 : Colors.transparent,
-                    borderRadius: BorderRadius.circular(50),
-                    border: Border.all(
-                      color: isSelected
-                          ? AppColors.orange2
-                          : AppColors.textPrimary,
-                    ),
-                  ),
-                  child: Center(
-                    child: AppTextView.body3(
-                      option,
-                      color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              );
-            },
+        if (scrollHorizontally)
+          SizedBox(
+            height: 32,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: options.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 8),
+              itemBuilder: (_, index) => buildChip(options[index]),
+            ),
+          )
+        else
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: options.map(buildChip).toList(growable: false),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildFilterChip(
+    String option, {
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(50),
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        constraints: const BoxConstraints(minHeight: 32),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.orange2 : Colors.transparent,
+          borderRadius: BorderRadius.circular(50),
+          border: Border.all(
+            color: isSelected ? AppColors.orange2 : AppColors.textPrimary,
           ),
         ),
-      ],
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: AppTextView.body3(
+            option,
+            color: AppColors.textPrimary,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
     );
   }
 

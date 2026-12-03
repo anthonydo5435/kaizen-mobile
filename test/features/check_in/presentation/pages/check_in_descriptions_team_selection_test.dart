@@ -111,6 +111,98 @@ void main() {
     return observer;
   }
 
+  testWidgets('fixed description filters wrap and filter API descriptions', (
+    tester,
+  ) async {
+    audits['a'] = {
+      ..._audit('a'),
+      'descriptions': [
+        {
+          'uuid': 'a-first',
+          'category': 'category',
+          'description': 'Interview task',
+          'milestone_day': null,
+          'audit_factor_type': 'interview',
+          'audit_details': {'has_audit': true},
+        },
+        {
+          'uuid': 'a-second',
+          'category': 'category',
+          'description': 'Survey task',
+          'milestone_day': 60,
+          'audit_factor_type': ' survey ',
+        },
+      ],
+    };
+    await http.runWithClient(() async {
+      await mount(tester, date: CustomFunctions.apiDateString());
+      tester.view.physicalSize = const Size(320, 844);
+      await tester.pumpAndSettle();
+
+      final openFilters = find.byIcon(Icons.filter_alt_rounded);
+      final closeFilters = find.byIcon(Icons.close_rounded);
+
+      Future<void> tapVisible(Finder target) async {
+        await tester.ensureVisible(target);
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+
+      await tapVisible(openFilters);
+      final panel = find.byKey(const ValueKey('filter-options'));
+      final groups = find.descendant(of: panel, matching: find.byType(Wrap));
+      final labels = [
+        ['None', '30 days', '60 days', '90 days'],
+        ['Available', 'Wait', 'Overdue', 'In Progress'],
+        ['Examination', 'Administrative', 'Observation', 'Interview', 'Survey'],
+      ];
+      expect(groups, findsNWidgets(labels.length));
+      for (var index = 0; index < labels.length; index++) {
+        final texts = find.descendant(
+          of: groups.at(index),
+          matching: find.byType(Text),
+        );
+        expect(
+          tester.widgetList<Text>(texts).map((text) => text.data),
+          labels[index],
+        );
+      }
+      expect(
+        tester.getTopLeft(find.text('Survey')).dy,
+        greaterThan(tester.getTopLeft(find.text('Examination')).dy),
+      );
+
+      for (final (option, matchingTask) in [
+        ('None', 'Interview task'),
+        ('60 days', 'Survey task'),
+        ('In Progress', 'Interview task'),
+        ('Interview', 'Interview task'),
+        ('Survey', 'Survey task'),
+        ('Wait', null),
+      ]) {
+        await tapVisible(find.text(option));
+        await tapVisible(closeFilters);
+        final cards = find.byType(CheckInDescriptionCard);
+        if (matchingTask == null) {
+          expect(cards, findsNothing);
+          expect(
+            find.text(AppStrings.auditNoMatchingDescriptions),
+            findsOneWidget,
+          );
+        } else {
+          expect(cards, findsOneWidget);
+          expect(
+            find.descendant(of: cards, matching: find.text(matchingTask)),
+            findsOneWidget,
+          );
+        }
+        await tapVisible(openFilters);
+        await tapVisible(find.text(option));
+      }
+      expect(tester.takeException(), isNull);
+    }, () => client);
+  });
+
   testWidgets(
     'mirrored list counters ignore taps while the card still opens locked details',
     (tester) async {

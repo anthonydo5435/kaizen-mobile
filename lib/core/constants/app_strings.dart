@@ -625,18 +625,30 @@ class AppStrings {
   static const String auditSeatProfile = 'Seat Profile';
   static const String auditApplyFilters = 'Apply Filters';
   static const String auditSearchSeatProfile = 'Search Seat Profile';
-  static const List<String> auditMilestoneOptions = <String>['30 Days', '60 Days', '90 Days'];
+  static const String auditMilestoneNone = 'None';
+  static const List<String> auditMilestoneOptions = <String>['30 days', '60 days', '90 days'];
+  static const List<String> auditMilestoneFilterOptions = <String>[
+    auditMilestoneNone,
+    ...auditMilestoneOptions,
+  ];
+  static String auditMilestoneDays(String days) => '$days days';
   static String auditMilestoneCardLabel(String milestone) => '${milestone.split(' ').first} Day';
+  static const String auditTimingAvailable = 'Available';
+  static const String auditTimingWait = 'Wait';
+  static const String auditTimingOverdue = 'Overdue';
+  static const String auditTimingInProgress = 'In Progress';
   static const List<String> auditTimingOptions = <String>[
-    'Available',
-    'Wait',
-    'Overdue',
-    'Inprogress',
+    auditTimingAvailable,
+    auditTimingWait,
+    auditTimingOverdue,
+    auditTimingInProgress,
   ];
   static const List<String> auditTypeOptions = <String>[
-    'Examination',
-    'Observation',
-    'Administrative',
+    seatProfileCheckInExamination,
+    seatProfileCheckInAdministrative,
+    seatProfileCheckInObservation,
+    seatProfileCheckInInterview,
+    seatProfileCheckInSurvey,
   ];
   static const String complianceLearningTrack = 'Learning Tracks';
   static const String complianceDocument = 'Document';
@@ -1208,9 +1220,9 @@ class AppStrings {
   static const String auditDescriptionsTitle = 'Descriptions';
   static const String auditDescriptionFilterOptions = 'Filter Options';
   static const String auditDescriptionCategories = 'Categories';
-  static const String auditDescriptionMilestones = 'Milestons';
-  static const String auditDescriptionTiming = 'Audit Timing';
-  static const String auditDescriptionType = 'Audit Type';
+  static const String auditDescriptionMilestones = 'Milestone';
+  static const String auditDescriptionTiming = 'Check-in Timing';
+  static const String auditDescriptionType = 'Check-in Type';
   static const String auditDescriptionClearFilters = 'Clear All';
   static const String auditDescriptionShowAuditedOnly = 'Show Audited Only';
   static String auditDescriptionPagePosition(int current, int total) => 'Page $current of $total';

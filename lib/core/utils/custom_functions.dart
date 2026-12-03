@@ -287,40 +287,40 @@ class CustomFunctions {
   }
 
   static String normalizeAuditMilestone(String value) {
-    final digits = value.replaceAll(RegExp(r'[^0-9]'), '');
-    if (digits == '30' || digits == '60' || digits == '90') {
-      return '$digits Days';
+    final trimmed = value.trim();
+    if (trimmed.isEmpty ||
+        trimmed.toLowerCase() == AppStrings.auditMilestoneNone.toLowerCase()) {
+      return AppStrings.auditMilestoneNone;
     }
 
-    return value.trim().isEmpty ? 'Unknown' : value.trim();
+    final digits = trimmed.replaceAll(RegExp(r'[^0-9]'), '');
+    if (digits == '30' || digits == '60' || digits == '90') {
+      return AppStrings.auditMilestoneDays(digits);
+    }
+
+    return trimmed;
   }
 
   static String normalizeAuditType(String value) {
-    final normalized = value.trim().toLowerCase();
-    if (normalized == 'examination') {
-      return 'Examination';
-    }
-    if (normalized == 'observation') {
-      return 'Observation';
-    }
-    if (normalized == 'administrative') {
-      return 'Administrative';
-    }
-
-    return value.trim().isEmpty ? 'Unknown' : value.trim();
+    final trimmed = value.trim();
+    final normalized = trimmed.toLowerCase();
+    return AppStrings.auditTypeOptions.firstWhere(
+      (option) => option.toLowerCase() == normalized,
+      orElse: () => trimmed.isEmpty ? 'Unknown' : trimmed,
+    );
   }
 
   static String resolveAuditTiming(QuarterlyAuditDescription description) {
     if (description.hasAudit) {
-      return 'Inprogress';
+      return AppStrings.auditTimingInProgress;
     }
     if (isDateBeforeToday(description.lastAuditDate)) {
-      return 'Overdue';
+      return AppStrings.auditTimingOverdue;
     }
     if (description.pass <= 0 && description.noPass <= 0) {
-      return 'Available';
+      return AppStrings.auditTimingAvailable;
     }
-    return 'Wait';
+    return AppStrings.auditTimingWait;
   }
 
   static bool shouldShowAuditDescription(

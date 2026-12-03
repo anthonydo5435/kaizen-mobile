@@ -306,8 +306,8 @@ void main() {
       final audit = _audit();
       checkInController.toggleDescriptionFilterOptions();
       checkInController.toggleDescriptionCategory('Responsibilities');
-      checkInController.toggleDescriptionMilestone('30 Days');
-      checkInController.toggleDescriptionAuditTiming('Inprogress');
+      checkInController.toggleDescriptionMilestone('30 days');
+      checkInController.toggleDescriptionAuditTiming('In Progress');
       checkInController.toggleDescriptionAuditType('Observation');
       checkInController.toggleShowAuditedDescriptionsOnly();
       checkInController.updateDescriptionSearchQuery('  FIRST  ');
@@ -321,19 +321,6 @@ void main() {
         'Responsibilities',
         'Skills',
       ]);
-      expect(
-        checkInController.descriptionMilestoneOptions(audit, date: today),
-        ['30 Days', '60 Days'],
-      );
-      expect(
-        checkInController.descriptionAuditTimingOptions(audit, date: today),
-        ['Available', 'Inprogress'],
-      );
-      expect(
-        checkInController.descriptionAuditTypeOptions(audit, date: today),
-        ['Examination', 'Observation'],
-      );
-
       checkInController.updateDescriptionSearchQuery('second');
       expect(
         checkInController.filteredDescriptions(audit, date: today),
